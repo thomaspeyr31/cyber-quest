@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cyber Quest">
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<title>Cyber Quest — Révisions sécurité cloud</title>
+<meta name="claude:search" content="Jeu de révision en cybersécurité et cloud, en français, qui fonctionne hors ligne. On traverse 9 zones de quiz (réseau, cryptographie, AWS, IAM, identité, DevSecOps, Kubernetes, attaques, gouvernance) avec des cœurs, de l'XP, des boss et des badges. Inclut des flashcards et un parcours d'anglais technique façon Duolingo. Interface sombre bleu et violet, pensée pour l'iPhone et le Mac.">
+<style>
+:root{--bg:#0b1020;--panel:#131a2e;--panel2:#1b2440;--line:#2a3558;--txt:#e6ebff;--mut:#8e9ac0;--acc:#60a5fa;--ok:#22c55e;--ko:#ef4444;--gold:#facc15}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#1e2a5a 0%,transparent 60%),radial-gradient(900px 500px at 110% 10%,#3b1d5e 0%,transparent 55%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:none}
+.wrap{max-width:980px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+button,.tok,.opt,.node{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html{-webkit-text-size-adjust:100%}
+.savebox{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.savebox button{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px}
+textarea.code{width:100%;height:110px;background:#0e1428;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:.5px}
+.logo .sq{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#9333ea);display:grid;place-items:center;font-size:20px;box-shadow:0 6px 24px #2563eb55}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--panel);border:1px solid var(--line);padding:7px 12px;border-radius:99px;font-size:14px;display:flex;gap:6px;align-items:center}
+.chip b{color:var(--gold)}
+.iconbtn{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:7px 11px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#6d28d9);border-radius:18px;padding:22px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero h1{margin:0 0 6px;font-size:26px}
+.hero p{margin:0;opacity:.85}
+.xpbar{height:10px;background:#ffffff22;border-radius:99px;margin-top:14px;overflow:hidden}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#fb923c);border-radius:99px;transition:width .6s}
+.xplab{font-size:13px;opacity:.85;margin-top:6px;display:flex;justify-content:space-between}
+h2.sec{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);margin:24px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lvl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;position:relative;transition:transform .15s,border-color .15s}
+.lvl:hover{transform:translateY(-3px);border-color:var(--c)}
+.lvl .ic{font-size:30px}
+.lvl .nm{font-weight:700;margin:8px 0 2px;font-size:17px}
+.lvl .bs{font-size:13px;color:var(--mut)}
+.lvl .st{position:absolute;top:14px;right:14px;font-size:16px;letter-spacing:2px}
+.lvl .bar{height:5px;background:var(--line);border-radius:9px;margin-top:12px;overflow:hidden}
+.lvl .bar i{display:block;height:100%;background:var(--c)}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.mode{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left}
+.mode:hover{border-color:var(--acc)}
+.mode .t{font-weight:700;font-size:17px;margin:6px 0 4px}
+.mode .d{font-size:13px;color:var(--mut)}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;opacity:.35}
+.badge.on{opacity:1;border-color:var(--gold)}
+/* game */
+.ghead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ghead .back{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.prog{flex:1;height:10px;background:var(--panel);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;background:var(--c,var(--acc));transition:width .4s}
+.hearts{font-size:20px;letter-spacing:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.qtype{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--c,var(--acc));font-weight:700}
+.qtext{font-size:21px;font-weight:650;margin:8px 0 18px;line-height:1.35}
+.opts{display:grid;gap:10px}
+.opt{background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;font-size:16px;display:flex;gap:12px;align-items:center}
+.opt:hover:not(:disabled){border-color:var(--c,var(--acc))}
+.opt .k{width:28px;height:28px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.opt.sel{border-color:var(--c,var(--acc));background:#1e2b52}
+.opt.good{border-color:var(--ok);background:#0f3a24}
+.opt.bad{border-color:var(--ko);background:#3f1418}
+.vf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vf .opt{justify-content:center;font-size:20px;font-weight:700;padding:22px}
+.order-pool,.order-built{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;border-radius:14px}
+.order-built{background:#0e1428;border:2px dashed var(--line);margin-bottom:12px;flex-direction:column}
+.tok{background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;text-align:left}
+.order-built .tok{display:flex;gap:10px;align-items:center}
+.order-built .tok span{width:24px;height:24px;border-radius:7px;background:var(--c,var(--acc));color:#0b1020;font-weight:800;display:grid;place-items:center;font-size:13px}
+.tok.good{border-color:var(--ok)}.tok.bad{border-color:var(--ko)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .col{display:grid;gap:8px;align-content:start}
+.match .tok{width:100%}
+.tok.sel{border-color:var(--c,var(--acc));background:#1e2b52}
+.tok.done{opacity:.95}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.btn{background:var(--c,var(--acc));color:#0b1020;font-weight:800;padding:12px 22px;border-radius:12px;font-size:16px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.5;display:none}
+.fb.show{display:block;animation:pop .25s}
+.fb.ok{background:#0f3a24;border:1px solid var(--ok)}
+.fb.ko{background:#3f1418;border:1px solid var(--ko)}
+.fb b{display:block;font-size:17px;margin-bottom:4px}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+.combo{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:92vw;text-align:center;box-shadow:0 8px 30px #0008;background:var(--gold);color:#0b1020;font-weight:900;padding:8px 18px;border-radius:99px;font-size:18px;display:none;z-index:5}
+.combo.show{display:block;animation:pop .3s}
+.end{text-align:center;padding:30px 20px}
+.end .big{font-size:64px}
+.end h2{font-size:28px;margin:8px 0}
+.end .stars{font-size:44px;letter-spacing:6px;margin:10px 0}
+.end .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.boss{display:flex;align-items:center;gap:12px;background:#0e1428;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px}
+.boss .hp{flex:1;height:12px;background:#3f1418;border-radius:99px;overflow:hidden}
+.boss .hp i{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#f97316);transition:width .4s}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--gold)}
+/* flashcards */
+.flip{perspective:1200px;height:320px;margin-bottom:14px}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:26px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);overflow:auto}
+.front{background:linear-gradient(135deg,#1b2440,#131a2e)}
+.back{background:linear-gradient(135deg,#14324a,#131a2e);transform:rotateY(180deg)}
+.face .lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.face .tx{font-size:20px;line-height:1.45}
+.back .tx{font-size:16px}
+.sel-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sel-row button{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
+.sel-row button.on{border-color:var(--acc);background:#1e2b52}
+.muted{color:var(--mut);font-size:14px}
+.path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:8px 0 6px}
+.node{width:88px;height:88px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;position:relative;font-weight:700}
+.node .nb{font-size:28px;line-height:1}.node .nl{font-size:11px}
+.node.open{background:#22c55e;color:#052e16;box-shadow:0 7px 0 #15803d;animation:pulse 1.6s infinite}
+.node.ok{background:#facc15;color:#422006;box-shadow:0 7px 0 #a16207}
+.node.lock{background:#273152;color:#8e9ac0;box-shadow:0 7px 0 #1a2240;cursor:not-allowed}
+.node:active:not(.lock){transform:translateY(4px);box-shadow:0 3px 0 #15803d}
+@keyframes pulse{0%,100%{outline:0 solid #22c55e55}50%{outline:10px solid #22c55e22}}
+.spk{background:#1e3a5f;border:1px solid #2b5585;border-radius:10px;padding:4px 9px;font-size:16px;vertical-align:middle}
+.bigspk{background:#22c55e;color:#052e16;border-radius:18px;width:96px;height:72px;font-size:34px;box-shadow:0 6px 0 #15803d}
+.bigspk.small{width:64px;font-size:24px;background:#86efac}
+.newword{display:flex;align-items:center;gap:12px;font-size:36px;font-weight:800;margin-top:10px}
+.ex{background:#0e1428;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.5}
+.inp{width:100%;background:#0e1428;border:2px solid var(--line);border-radius:14px;padding:16px;font-size:20px;color:var(--txt);outline:none}
+.inp:focus{border-color:#22c55e}.inp.good{border-color:var(--ok)}.inp.bad{border-color:var(--ko)}
+.lexrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.lexrow:last-child{border-bottom:none}
+.mode.en{background:linear-gradient(135deg,#14532d,#0e7490);border-color:#22c55e}
+.rev{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;background:linear-gradient(135deg,#083344,#0f172a);border:1px solid #155e75;border-radius:18px;padding:18px;margin-bottom:6px}
+.rev-k{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#67e8f9;font-weight:700}
+.rev-n{font-size:22px;margin:6px 0 2px}.rev-n b{color:#22d3ee;font-size:28px}
+.rev-sub{color:var(--mut);font-size:14px}
+.mbar{height:8px;background:#ffffff14;border-radius:99px;margin:10px 0 14px;overflow:hidden}.mbar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#22c55e)}
+.rev-act{display:flex;gap:8px;flex-wrap:wrap}.rev .btn{--c:#22d3ee}
+.fcb{display:flex;gap:6px;align-items:flex-end;height:110px;margin-top:10px}
+.fcc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+.fcc i{display:block;width:100%;background:#22d3ee55;border-top:2px solid #22d3ee;border-radius:6px 6px 0 0;min-height:2px}
+.fcc span{font-size:12px;font-weight:700}.fcc em{font-size:10px;color:var(--mut);font-style:normal}
+@media (max-width:640px){.rev{grid-template-columns:1fr}}
+.foot{margin-top:30px;text-align:center;color:var(--mut);font-size:12px}
+@media (max-width:600px){.qtext{font-size:18px}.match{grid-template-columns:1fr 1fr}.hero h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="combo" id="combo"></div>
+<div class="wrap" id="app"></div>
+<script>
+const LEVELS = [
+{ id:1, name:"Réseau", icon:"🌐", color:"#38bdf8", boss:"Le Sniffer", qs:[
+ {t:"qcm", q:"À quelle couche OSI travaille un routeur ?", o:["Couche 2 Liaison","Couche 3 Réseau","Couche 4 Transport","Couche 7 Application"], a:1, e:"Le routeur fait passer les paquets d'un réseau à l'autre grâce aux adresses IP : couche 3. Le switch, lui, travaille en couche 2 avec les adresses MAC."},
+ {t:"qcm", q:"Combien d'adresses utilisables dans un subnet /26 sur AWS ?", o:["64","62","59","58"], a:2, e:"Un /26 = 2^(32-26) = 64 adresses. AWS réserve 5 adresses par subnet : 64 - 5 = 59."},
+ {t:"order", q:"Remets dans l'ordre ce qui se passe quand tu tapes une URL :", items:["Résolution DNS","SYN","SYN-ACK","ACK","Handshake TLS","Requête HTTP GET"], e:"DNS d'abord, puis la connexion TCP en 3 temps, puis TLS, et seulement ensuite la requête HTTP chiffrée."},
+ {t:"qcm", q:"Quel protocole utilise principalement UDP ?", o:["SSH","HTTPS (HTTP/1.1)","DNS","SMTP"], a:2, e:"Le DNS utilise surtout UDP/53 (et TCP/53 pour les longues réponses). SSH, HTTP/1.1 et SMTP utilisent TCP."},
+ {t:"match", q:"Associe chaque port à son service :", pairs:[["22","SSH"],["53","DNS"],["88","Kerberos"],["3389","RDP"],["5432","PostgreSQL"]], e:"Ports à connaître par cœur : 22 SSH, 53 DNS, 88 Kerberos, 3389 RDP, 5432 PostgreSQL."},
+ {t:"vf", q:"DNSSEC chiffre les requêtes DNS pour qu'on ne puisse pas les lire.", a:false, e:"Faux : DNSSEC signe les réponses (authenticité). Ce sont DoT et DoH qui chiffrent le transport (confidentialité)."},
+ {t:"qcm", q:"Un scan nmap SYN reçoit un RST. Que signifie-t-il ?", o:["Port ouvert","Port fermé","Port filtré par un pare-feu","Hôte éteint"], a:1, e:"SYN-ACK = ouvert, RST = fermé, aucune réponse = filtré par un pare-feu."},
+ {t:"qcm", q:"Quelle plage n'est PAS une plage privée RFC 1918 ?", o:["10.0.0.0/8","172.16.0.0/12","192.168.0.0/16","169.254.0.0/16"], a:3, e:"169.254.0.0/16 est la plage APIPA (lien local), utilisée aussi par le service de métadonnées AWS. Les 3 autres sont les plages privées RFC 1918."},
+ {t:"vf", q:"Le NAT est une mesure de sécurité suffisante pour remplacer un pare-feu.", a:false, e:"Faux : le NAT masque les adresses mais ne filtre rien. Il ne remplace pas un pare-feu."},
+ {t:"qcm", q:"Quelle attaque consiste à se faire passer pour la passerelle sur le réseau local ?", o:["SYN flood","ARP spoofing","VLAN hopping","Kerberoasting"], a:1, e:"ARP n'authentifie rien : l'attaquant répond « je suis la passerelle » et intercepte le trafic. Parade : Dynamic ARP Inspection et chiffrement."},
+ {t:"order", q:"Remets l'échange DHCP dans l'ordre :", items:["Discover","Offer","Request","Ack"], e:"DORA : Discover, Offer, Request, Ack."},
+ {t:"qcm", q:"Un pare-feu stateless…", o:["Laisse passer automatiquement les réponses","Juge chaque paquet isolément","Inspecte le contenu HTTP","Ne filtre que l'IPv6"], a:1, e:"Le stateless ne suit pas les connexions : il faut écrire les règles d'aller ET de retour (ports éphémères)."},
+]},
+{ id:2, name:"Crypto & TLS", icon:"🔐", color:"#a78bfa", boss:"Le Faussaire", qs:[
+ {t:"qcm", q:"Quel algorithme est adapté au stockage des mots de passe ?", o:["SHA-256","MD5","Argon2","Base64"], a:2, e:"Argon2 (ou bcrypt, scrypt) est lent volontairement et utilise un sel. SHA-256 est trop rapide, MD5 est cassé, Base64 n'est qu'un encodage."},
+ {t:"vf", q:"Base64 est un algorithme de chiffrement.", a:false, e:"Faux : c'est un encodage, réversible par tout le monde, sans aucune sécurité."},
+ {t:"match", q:"Associe chaque outil à son objectif :", pairs:[["AES-GCM","Confidentialité + intégrité"],["SHA-256","Empreinte (intégrité)"],["Signature RSA/ECDSA","Authenticité"],["ECDHE","Échange de clés"]], e:"Le symétrique chiffre, le hachage donne une empreinte, la signature prouve l'auteur, Diffie-Hellman crée un secret commun."},
+ {t:"qcm", q:"Pour signer un message, on utilise…", o:["La clé publique du destinataire","Sa propre clé privée","Sa propre clé publique","La clé de session"], a:1, e:"On signe avec SA clé privée ; tout le monde vérifie avec la clé publique."},
+ {t:"qcm", q:"Que garantit la forward secrecy ?", o:["Qu'un certificat ne peut pas expirer","Que le vol futur de la clé privée ne déchiffre pas les anciennes sessions","Que le serveur est honnête","Que le DNS est signé"], a:1, e:"Grâce aux clés ECDHE éphémères, chaque session a sa propre clé : voler la clé privée plus tard ne sert à rien pour le passé."},
+ {t:"order", q:"Remets la chaîne de confiance dans l'ordre, de la plus haute à la plus basse :", items:["Autorité racine (Root CA)","CA intermédiaire","Certificat du serveur"], e:"La racine signe l'intermédiaire, qui signe le certificat du serveur. La racine est dans le magasin de confiance du navigateur."},
+ {t:"qcm", q:"Quel mode de chiffrement AES faut-il éviter ?", o:["GCM","ECB","CTR","CCM"], a:1, e:"ECB chiffre des blocs identiques en chiffrés identiques : les motifs restent visibles. GCM est le bon choix (chiffrement authentifié)."},
+ {t:"vf", q:"Un certificat TLS valide prouve que le site est honnête.", a:false, e:"Faux : il prouve seulement que tu parles bien au nom de domaine indiqué. Un site de phishing peut avoir un certificat valide."},
+ {t:"qcm", q:"Dans le chiffrement enveloppe de KMS, qu'est-ce qui chiffre directement les données ?", o:["La clé KMS maîtresse","Une data key","Le certificat ACM","Le mot de passe root"], a:1, e:"Une data key chiffre les données localement ; elle est elle-même chiffrée par la clé KMS qui ne quitte jamais le HSM."},
+ {t:"qcm", q:"Quel en-tête force le navigateur à n'utiliser que HTTPS ?", o:["CSP","HSTS","CORS","X-Frame-Options"], a:1, e:"HSTS (Strict-Transport-Security) empêche le retour vers HTTP et les attaques de downgrade."},
+ {t:"vf", q:"Dans TLS, c'est le chiffrement symétrique qui chiffre les données échangées.", a:true, e:"Vrai : l'asymétrique sert à authentifier et à créer la clé de session ; ensuite AES-GCM ou ChaCha20 chiffre les données."},
+ {t:"qcm", q:"Le mTLS, c'est…", o:["TLS sur mobile","TLS où le client présente aussi un certificat","TLS sans certificat","Une version obsolète de TLS"], a:1, e:"TLS mutuel : chaque partie prouve son identité par certificat. Utilisé entre microservices et pour les VPN."},
+]},
+{ id:3, name:"Réseau AWS", icon:"☁️", color:"#fb923c", boss:"Le Port Ouvert", qs:[
+ {t:"qcm", q:"Qu'est-ce qui rend un subnet « public » ?", o:["Une IP publique sur chaque instance","Une route 0.0.0.0/0 vers une Internet Gateway","Une NACL ouverte","Un Security Group ouvert"], a:1, e:"C'est uniquement la table de routage : une route par défaut vers l'IGW."},
+ {t:"match", q:"Associe chaque caractéristique au bon pare-feu :", pairs:[["Stateful","Security Group"],["Stateless","NACL"],["S'applique au subnet","NACL "],["Règles Allow uniquement","Security Group "]], e:"SG : stateful, par interface, Allow seulement. NACL : stateless, par subnet, Allow et Deny."},
+ {t:"qcm", q:"Où doit-on placer une NAT Gateway ?", o:["Dans le subnet privé","Dans le subnet public","Hors du VPC","Dans le subnet de la base de données"], a:1, e:"La NAT Gateway a besoin d'une route vers l'IGW : elle vit dans le subnet public et sert les subnets privés."},
+ {t:"qcm", q:"Quelle méthode d'administration n'ouvre AUCUN port entrant ?", o:["Bastion SSH","SSM Session Manager","RDP direct","Telnet"], a:1, e:"L'agent SSM ouvre lui-même une connexion sortante vers le service SSM : aucun port entrant, accès par IAM, sessions journalisées."},
+ {t:"vf", q:"Un VPC Peering est transitif : si A est relié à B et B à C, alors A joint C.", a:false, e:"Faux : le peering n'est pas transitif. Pour beaucoup de VPC, on utilise un Transit Gateway."},
+ {t:"qcm", q:"Quel endpoint permet d'accéder à S3 gratuitement sans passer par Internet ?", o:["Interface endpoint","Gateway endpoint","NAT Gateway","Direct Connect"], a:1, e:"Les Gateway endpoints (S3 et DynamoDB) sont gratuits et s'ajoutent comme une route."},
+ {t:"qcm", q:"Pourquoi référencer le Security Group de l'ALB plutôt que son IP ?", o:["C'est moins cher","Les IP changent, le SG suit automatiquement les instances","Les IP sont interdites dans un SG","Pour activer le chiffrement"], a:1, e:"Avec l'autoscaling, les IP bougent. Référencer le SG autorise exactement les bonnes ressources, sans maintenance."},
+ {t:"qcm", q:"Que bloque IMDSv2 ?", o:["Les attaques DDoS","Le vol d'identifiants IAM via une faille SSRF","Les scans de ports","Les injections SQL"], a:1, e:"IMDSv2 exige un jeton obtenu par une requête PUT, ce qu'une SSRF classique ne sait pas faire."},
+ {t:"order", q:"Architecture 3 tiers : remets les couches dans l'ordre, d'Internet vers les données :", items:["Internet","ALB (subnet public)","Application (subnet privé)","Base RDS (subnet privé sans Internet)"], e:"Chaque tier n'accepte que le tier juste au-dessus."},
+ {t:"vf", q:"Avec une NACL, il faut autoriser les ports éphémères pour le trafic de retour.", a:true, e:"Vrai : la NACL est stateless, sans les ports 1024-65535 au retour, les réponses sont bloquées."},
+ {t:"qcm", q:"Quel service journalise qui parle à qui dans un VPC ?", o:["CloudTrail","VPC Flow Logs","AWS Config","Macie"], a:1, e:"Les Flow Logs enregistrent IP, ports et décisions (accepté/rejeté). CloudTrail journalise les appels d'API."},
+ {t:"qcm", q:"Quel service est un pare-feu applicatif devant un ALB ?", o:["AWS WAF","AWS Shield Standard","GuardDuty","Inspector"], a:0, e:"AWS WAF filtre les requêtes HTTP (SQLi, XSS, bots, rate limiting). Shield protège contre le DDoS."},
+]},
+{ id:4, name:"IAM", icon:"🪪", color:"#f472b6", boss:"L'Escaladeur", qs:[
+ {t:"qcm", q:"Un Allow d'une policy d'identité et un Deny explicite d'une SCP s'appliquent. Résultat ?", o:["Autorisé","Refusé","Ça dépend de l'ordre","Autorisé seulement avec MFA"], a:1, e:"Un Deny explicite gagne toujours, d'où qu'il vienne."},
+ {t:"vf", q:"Une SCP peut accorder des droits à un compte.", a:false, e:"Faux : SCP et permission boundary ne font que plafonner. Seules les policies d'identité ou de ressource accordent."},
+ {t:"qcm", q:"Quelle identité fournit des identifiants temporaires ?", o:["Utilisateur IAM","Groupe IAM","Rôle IAM","Compte root"], a:2, e:"Le rôle est endossé via STS et donne des clés temporaires : c'est la bonne pratique."},
+ {t:"qcm", q:"Quelle permission permet de lancer une instance avec un rôle admin et de voler ses droits ?", o:["s3:GetObject","iam:PassRole","ec2:DescribeInstances","logs:PutLogEvents"], a:1, e:"iam:PassRole (avec ec2:RunInstances) permet d'attacher un rôle puissant à une ressource qu'on contrôle. À restreindre à des rôles précis."},
+ {t:"order", q:"Remets l'évaluation IAM dans l'ordre :", items:["Deny explicite ?","SCP autorise ?","Policy de ressource / d'identité autorise ?","Permission boundary autorise ?","Autorisé"], e:"Tout est refusé par défaut, un Deny bloque tout, puis chaque plafond doit autoriser."},
+ {t:"match", q:"Associe chaque type de policy à son rôle :", pairs:[["SCP","Plafond d'un compte entier"],["Permission boundary","Plafond d'une identité"],["Bucket policy","Policy de ressource"],["Trust policy","Qui peut endosser un rôle"]], e:"La trust policy est une policy de ressource attachée au rôle."},
+ {t:"qcm", q:"Comment GitHub Actions s'authentifie-t-il sur AWS sans clé ?", o:["Avec un utilisateur IAM et des clés en secret","Avec un jeton OIDC et AssumeRoleWithWebIdentity","Avec le compte root","Avec un certificat ACM"], a:1, e:"GitHub émet un JWT OIDC, AWS le vérifie et donne des identifiants temporaires. La trust policy filtre sur le dépôt et la branche (claim sub)."},
+ {t:"qcm", q:"Quelle condition limite les actions à la région de Paris ?", o:["aws:SourceIp","aws:RequestedRegion","aws:MultiFactorAuthPresent","aws:SecureTransport"], a:1, e:"aws:RequestedRegion = eu-west-3, comme dans ton projet nc-iam-stagiaire."},
+ {t:"vf", q:"Le compte root doit être utilisé pour les tâches quotidiennes d'administration.", a:false, e:"Faux : MFA matériel, aucune clé d'accès, et utilisation uniquement pour les rares tâches qui l'exigent."},
+ {t:"qcm", q:"Quel outil génère une policy à partir des actions réellement utilisées ?", o:["IAM Access Analyzer","GuardDuty","Trusted Advisor","Macie"], a:0, e:"Access Analyzer analyse CloudTrail pour proposer le moindre privilège, et détecte les accès externes."},
+ {t:"qcm", q:"Côté AWS dans le modèle de responsabilité partagée, sur EC2, qui patche l'OS ?", o:["AWS","Le client","Les deux à parts égales","Personne"], a:1, e:"Sur EC2 (IaaS), l'OS est ta responsabilité. AWS gère le matériel et l'hyperviseur."},
+ {t:"qcm", q:"L'ABAC, c'est…", o:["Des droits selon des attributs (tags)","Un antivirus AWS","Un type de chiffrement","Une SCP obligatoire"], a:0, e:"Attribute-Based Access Control : ex. une équipe n'agit que sur les ressources portant son tag."},
+]},
+{ id:5, name:"Identité", icon:"👤", color:"#34d399", boss:"Le Voleur de Tickets", qs:[
+ {t:"qcm", q:"OAuth2 sert principalement à…", o:["L'authentification","L'autorisation déléguée","Le chiffrement","La journalisation"], a:1, e:"OAuth2 délègue un accès (access token). C'est OIDC qui ajoute l'authentification (ID token)."},
+ {t:"vf", q:"Le contenu d'un JWT est chiffré et illisible sans la clé.", a:false, e:"Faux : un JWT est signé, pas chiffré. N'importe qui lit le payload en base64."},
+ {t:"order", q:"Remets les échanges Kerberos dans l'ordre :", items:["Authentification auprès du KDC (AS)","Réception du TGT","Demande d'un ticket de service (TGS)","Présentation du ticket au service (AP)"], e:"Le mot de passe ne circule jamais : tout repose sur des tickets chiffrés et horodatés."},
+ {t:"qcm", q:"Quel facteur MFA résiste au phishing ?", o:["SMS","TOTP","Notification push","FIDO2 / passkey"], a:3, e:"La clé FIDO2 signe un défi lié au vrai nom de domaine : sur un faux site, elle ne répond pas."},
+ {t:"qcm", q:"Le Kerberoasting cible…", o:["Les comptes de service avec un SPN","Le DNS","Les certificats TLS","Les sauvegardes"], a:0, e:"On demande un ticket de service chiffré avec le hash du compte de service, puis on le casse hors ligne. Parade : mots de passe longs, gMSA."},
+ {t:"match", q:"Associe chaque protocole à son jeton :", pairs:[["SAML 2.0","Assertion XML signée"],["OpenID Connect","ID token (JWT)"],["OAuth 2.0","Access token"],["Kerberos","TGT puis ticket de service"]], e:"SAML pour le SSO d'entreprise, OAuth2 pour l'autorisation, OIDC pour l'authentification moderne."},
+ {t:"qcm", q:"Où stocker un jeton de session côté navigateur pour le protéger du vol par XSS ?", o:["localStorage","Cookie HttpOnly; Secure; SameSite","Dans l'URL","sessionStorage"], a:1, e:"Un cookie HttpOnly n'est pas accessible au JavaScript, donc pas volable par XSS. Ajoute une protection CSRF."},
+ {t:"qcm", q:"Dans AGDLP, à qui donne-t-on les permissions ?", o:["Aux comptes","Aux groupes globaux","Aux groupes de domaine local","Aux OU"], a:2, e:"Comptes → groupes Globaux → groupes de Domaine Local → Permissions."},
+ {t:"vf", q:"Une API doit vérifier le claim aud d'un JWT.", a:true, e:"Vrai : sinon un jeton émis pour une autre application serait accepté."},
+ {t:"qcm", q:"Le Golden Ticket repose sur le vol…", o:["Du hash du compte krbtgt","D'un cookie de session","D'une clé SSH","D'un certificat Let's Encrypt"], a:0, e:"Avec le hash de krbtgt, l'attaquant forge des TGT valides pour n'importe qui."},
+ {t:"qcm", q:"Quel flux OAuth2 est recommandé pour une application web ou mobile ?", o:["Implicit","Password","Authorization Code + PKCE","Aucun"], a:2, e:"Authorization Code + PKCE est le standard ; Implicit et Password sont obsolètes."},
+ {t:"qcm", q:"Le « AAA », c'est…", o:["Authentication, Authorization, Accounting","Access, Audit, Alert","AES, Argon2, AWS","Admin, Agent, Auditor"], a:0, e:"Authentification, autorisation, traçabilité."},
+]},
+{ id:6, name:"DevSecOps", icon:"⚙️", color:"#facc15", boss:"La Dépendance Piégée", qs:[
+ {t:"match", q:"Associe chaque contrôle à son outil :", pairs:[["Secrets","Gitleaks"],["SAST","Semgrep"],["Scan IaC","Checkov"],["Scan d'image","Trivy"],["DAST","OWASP ZAP"]], e:"Chaque famille de contrôle a son outil et son moment dans le pipeline."},
+ {t:"qcm", q:"Le shift-left consiste à…", o:["Déployer plus souvent","Détecter les failles le plus tôt possible","Mettre la sécurité à la fin","Utiliser moins de tests"], a:1, e:"Une faille trouvée dans la PR coûte bien moins cher qu'en production."},
+ {t:"qcm", q:"Un développeur a poussé une clé AWS sur GitHub. Première action ?", o:["Supprimer le commit","Révoquer et remplacer la clé","Rendre le dépôt privé","Prévenir l'équipe la semaine suivante"], a:1, e:"La clé est compromise dès qu'elle est poussée : on la révoque d'abord, puis on vérifie CloudTrail et on nettoie l'historique."},
+ {t:"order", q:"Remets les étapes du pipeline dans l'ordre :", items:["Hook pre-commit (Gitleaks)","Pull request (SAST, SCA, Checkov, plan)","Build (image + Trivy)","Déploiement (OIDC, apply)","Exploitation (CloudTrail, GuardDuty)"], e:"C'est la chaîne de TaskFlow."},
+ {t:"vf", q:"Le state Terraform peut contenir des secrets en clair.", a:true, e:"Vrai : d'où un backend S3 chiffré, versionné, verrouillé et à accès restreint."},
+ {t:"qcm", q:"Un score CVSS de 9,3 est…", o:["Low","Medium","High","Critical"], a:3, e:"Critical = 9,0 à 10 ; High = 7,0 à 8,9."},
+ {t:"qcm", q:"Qu'est-ce qu'un SBOM ?", o:["Un outil de scan réseau","L'inventaire des composants d'une application","Un type de pare-feu","Un format de log"], a:1, e:"Software Bill of Materials : savoir en quelques minutes si une nouvelle CVE vous touche."},
+ {t:"qcm", q:"Comment épingler une action GitHub de façon sûre ?", o:["Par le tag @v1","Par le SHA du commit","Par @main","Sans version"], a:1, e:"Un tag peut être déplacé par un attaquant ; un SHA est immuable."},
+ {t:"vf", q:"Le SAST exécute l'application pour trouver des failles.", a:false, e:"Faux : le SAST analyse le code sans l'exécuter. C'est le DAST qui attaque l'application en fonctionnement."},
+ {t:"qcm", q:"Quelle différence entre scan IaC et CSPM ?", o:["Aucune","L'IaC scanne le code, le CSPM le compte réel en continu","Le CSPM scanne le code","L'IaC ne concerne que Docker"], a:1, e:"Checkov vérifie Terraform avant déploiement ; AWS Config / Security Hub vérifient le compte réel, y compris les changements manuels."},
+ {t:"qcm", q:"Quelle est la 3e catégorie de l'OWASP Top 10 2025 ?", o:["Injection","Chaîne d'approvisionnement logicielle","XSS","SSRF"], a:1, e:"A03 : Software Supply Chain Failures, d'où SBOM, signatures et versions épinglées."},
+ {t:"qcm", q:"Pourquoi verrouiller le state Terraform ?", o:["Pour le chiffrer","Pour empêcher deux apply simultanés","Pour accélérer le plan","Pour le rendre public"], a:1, e:"Le verrou (DynamoDB ou natif S3) évite la corruption par deux exécutions concurrentes."},
+]},
+{ id:7, name:"Kubernetes", icon:"☸️", color:"#60a5fa", boss:"Le Pod Privilégié", qs:[
+ {t:"qcm", q:"Quel composant stocke tout l'état du cluster ?", o:["kubelet","etcd","kube-proxy","scheduler"], a:1, e:"etcd est la base clé-valeur du cluster, Secrets compris : à chiffrer et protéger."},
+ {t:"vf", q:"Un Secret Kubernetes est chiffré par défaut.", a:false, e:"Faux : il est seulement encodé en base64. Il faut activer le chiffrement d'etcd (KMS) ou externaliser."},
+ {t:"match", q:"Associe chaque objet à son rôle :", pairs:[["Deployment","Garde N réplicas d'un pod"],["Service","Adresse stable vers des pods"],["Ingress","Entrée HTTP(S) externe"],["DaemonSet","Un pod par nœud"],["Namespace","Cloisonnement logique"]], e:"Les objets de base à citer en entretien."},
+ {t:"qcm", q:"Sans NetworkPolicy, que se passe-t-il ?", o:["Aucun pod ne communique","Tous les pods peuvent se joindre","Seuls les pods du même namespace communiquent","Le cluster refuse de démarrer"], a:1, e:"Par défaut, tout parle à tout : on pose un default deny puis on ouvre flux par flux."},
+ {t:"qcm", q:"Quel est le point d'entrée unique du cluster ?", o:["etcd","kube-apiserver","kubelet","containerd"], a:1, e:"Toute commande passe par l'API server, qui authentifie, applique le RBAC et l'admission."},
+ {t:"qcm", q:"Comment un pod EKS accède à S3 sans clé ?", o:["Clés dans un Secret","IRSA ou EKS Pod Identity","Variables d'environnement","Compte root"], a:1, e:"Le ServiceAccount est associé à un rôle IAM : identifiants temporaires, comme l'OIDC GitHub."},
+ {t:"vf", q:"Monter le socket Docker dans un conteneur est sans danger.", a:false, e:"Faux : /var/run/docker.sock donne le contrôle complet de l'hôte."},
+ {t:"qcm", q:"Le niveau Pod Security Standards le plus strict s'appelle…", o:["privileged","baseline","restricted","secure"], a:2, e:"restricted impose non-root, pas d'élévation, capabilities retirées, seccomp."},
+ {t:"qcm", q:"Qu'est-ce qui isole un conteneur des autres processus ?", o:["Les namespaces Linux","Le DNS","Le TLS","Le BIOS"], a:0, e:"Namespaces (visibilité), cgroups (ressources), capabilities, seccomp, AppArmor/SELinux."},
+ {t:"qcm", q:"Quel outil refuse les pods non conformes à l'admission ?", o:["Kyverno","Gitleaks","Wireshark","Terraform"], a:0, e:"Kyverno ou OPA Gatekeeper : image non signée, root, registre non autorisé → refusé."},
+ {t:"order", q:"Ordre d'un build Docker multi-stage sécurisé :", items:["Image de build avec les outils","Compilation de l'application","Image finale minimale (distroless)","Copie du binaire seul","USER non-root"], e:"On ne garde que le strict nécessaire dans l'image finale."},
+ {t:"qcm", q:"Quel outil audite un cluster selon le benchmark CIS ?", o:["kube-bench","nmap","Certbot","Restic"], a:0, e:"kube-bench vérifie la configuration du cluster ; Falco détecte les comportements suspects à l'exécution."},
+]},
+{ id:8, name:"Attaques & SOC", icon:"🛡️", color:"#f87171", boss:"Le Mineur Fantôme", qs:[
+ {t:"qcm", q:"Quelle est la catégorie A01 de l'OWASP Top 10 2025 ?", o:["Injection","Contrôle d'accès défaillant","Mauvaise configuration","Cryptographie"], a:1, e:"A01 : Broken Access Control, qui inclut désormais la SSRF."},
+ {t:"match", q:"Associe chaque attaque à sa parade :", pairs:[["Injection SQL","Requêtes paramétrées"],["XSS","Échappement + CSP"],["CSRF","Jeton anti-CSRF + SameSite"],["SSRF vers métadonnées","IMDSv2"]], e:"Chaque attaque web a sa parade de référence."},
+ {t:"order", q:"Phases de la réponse à incident (NIST) :", items:["Préparation","Détection et analyse","Confinement, éradication, reprise","Retour d'expérience"], e:"Le cycle NIST en 4 phases."},
+ {t:"qcm", q:"Une EC2 mine de la crypto. Premier geste de confinement ?", o:["Supprimer l'instance","Remplacer son SG par un SG vide","Redémarrer l'instance","Changer de région"], a:1, e:"On isole sans détruire les preuves, puis snapshot, révocation du rôle, analyse CloudTrail."},
+ {t:"vf", q:"Un IDS bloque les attaques en ligne.", a:false, e:"Faux : l'IDS détecte et alerte ; c'est l'IPS qui bloque."},
+ {t:"qcm", q:"Quel service AWS détecte des comportements suspects (minage, IP malveillantes) ?", o:["GuardDuty","S3","Route 53","ACM"], a:0, e:"GuardDuty est la détection gérée d'AWS."},
+ {t:"qcm", q:"Dans ATT&CK, une tactique décrit…", o:["Le comment","Le pourquoi (l'objectif)","L'outil utilisé","La victime"], a:1, e:"Tactique = objectif (persister, s'étendre…), technique = comment."},
+ {t:"qcm", q:"Quelle action d'un attaquant doit déclencher une alerte immédiate ?", o:["ListBuckets","StopLogging sur CloudTrail","DescribeInstances","GetCallerIdentity"], a:1, e:"Désactiver CloudTrail = évasion de la défense : alerte critique."},
+ {t:"match", q:"Associe chaque niveau SOC à son rôle :", pairs:[["N1","Trie les alertes"],["N2","Investigue"],["N3 / CERT","Incidents majeurs, forensic"]], e:"Le SOC fonctionne par escalade."},
+ {t:"qcm", q:"Quel outil centralise et corrèle les journaux ?", o:["SIEM","WAF","VPN","CDN"], a:0, e:"Splunk, Elastic, Sentinel, Wazuh… Le SOAR automatise la réponse."},
+ {t:"vf", q:"Il faut éteindre une machine compromise immédiatement.", a:false, e:"Faux : on perd les preuves en mémoire. On isole d'abord (réseau), on collecte, puis on reconstruit."},
+ {t:"qcm", q:"Le XSS permet surtout…", o:["De lire la base de données directement","D'exécuter du JavaScript dans le navigateur d'une victime","De saturer le serveur","De casser TLS"], a:1, e:"Typiquement pour voler une session : d'où cookies HttpOnly et CSP."},
+]},
+{ id:9, name:"Gouvernance", icon:"📜", color:"#c084fc", boss:"L'Auditeur", qs:[
+ {t:"qcm", q:"Quelle norme est certifiable ?", o:["ISO 27001","ISO 27002","EBIOS RM","NIST CSF"], a:0, e:"ISO 27001 définit les exigences du SMSI et se certifie. 27002 est un guide."},
+ {t:"order", q:"Remets la roue PDCA dans l'ordre :", items:["Plan","Do","Check","Act"], e:"Planifier, mettre en œuvre, vérifier, améliorer : en boucle."},
+ {t:"order", q:"Les 5 ateliers EBIOS RM dans l'ordre :", items:["Cadrage et socle de sécurité","Sources de risque","Scénarios stratégiques","Scénarios opérationnels","Traitement du risque"], e:"Du périmètre jusqu'au plan d'action."},
+ {t:"qcm", q:"Délai de notification d'une violation de données à la CNIL (RGPD) ?", o:["24 h","48 h","72 h","1 mois"], a:2, e:"72 h après en avoir pris connaissance."},
+ {t:"match", q:"NIS2 : associe chaque étape à son délai :", pairs:[["Alerte précoce","24 h"],["Notification","72 h"],["Rapport final","1 mois"]], e:"Les trois jalons de notification NIS2."},
+ {t:"qcm", q:"Combien de mesures dans l'Annexe A d'ISO 27001:2022 ?", o:["114","93","42","20"], a:1, e:"93 mesures en 4 thèmes (114 dans l'ancienne version 2013)."},
+ {t:"match", q:"Associe chaque terme à sa définition :", pairs:[["RTO","Durée d'interruption max"],["RPO","Perte de données max"],["Risque résiduel","Ce qui reste après les mesures"]], e:"RPO fixe la fréquence des sauvegardes, RTO la vitesse de restauration."},
+ {t:"vf", q:"Une certification ISO 27001 garantit qu'il n'y a plus aucun risque.", a:false, e:"Faux : elle prouve qu'un système de gestion des risques fonctionne, pas l'absence de risque."},
+ {t:"qcm", q:"Qui doit accepter formellement le risque résiduel ?", o:["Le stagiaire","L'auditeur","La direction","AWS"], a:2, e:"Le risque se décide au niveau de la direction."},
+ {t:"qcm", q:"La règle de sauvegarde 3-2-1, c'est…", o:["3 copies, 2 supports, 1 hors site","3 jours, 2 semaines, 1 mois","3 serveurs, 2 régions, 1 cloud","3 admins, 2 MFA, 1 clé"], a:0, e:"Idéalement avec une copie immuable ou hors ligne contre les rançongiciels."},
+ {t:"qcm", q:"Les 4 façons de traiter un risque sont : réduire, transférer, éviter et…", o:["Ignorer","Accepter","Cacher","Externaliser le blâme"], a:1, e:"Accepter, formellement, par la direction."},
+ {t:"qcm", q:"Quel organisme est le régulateur NIS2 en France ?", o:["CNIL","ANSSI","ARCEP","AMF"], a:1, e:"L'ANSSI. La CNIL est l'autorité du RGPD."},
+]},
+];
+
+const EXTRA = {
+1:[
+ {t:"qcm", q:"Combien d'adresses contient un /28 ?", o:["8","16","32","28"], a:1, e:"2^(32-28) = 16 adresses (14 utilisables en réseau classique, 11 sur AWS)."},
+ {t:"qcm", q:"Quel enregistrement DNS désigne le serveur de messagerie d'un domaine ?", o:["A","CNAME","MX","PTR"], a:2, e:"MX = Mail eXchanger. A = IPv4, CNAME = alias, PTR = résolution inverse."},
+ {t:"qcm", q:"Quel drapeau TCP coupe brutalement une connexion ?", o:["FIN","RST","PSH","ACK"], a:1, e:"RST coupe immédiatement ; FIN ferme proprement."},
+ {t:"vf", q:"Le DNS peut utiliser TCP sur le port 53.", a:true, e:"Vrai : pour les réponses longues et les transferts de zone."},
+ {t:"qcm", q:"Quel protocole sert à découvrir le chemin des paquets jusqu'à une destination ?", o:["ARP","traceroute (ICMP/UDP)","DHCP","NTP"], a:1, e:"traceroute envoie des paquets avec un TTL croissant et note chaque routeur traversé."},
+ {t:"qcm", q:"Où place-t-on un serveur web exposé à Internet dans un réseau d'entreprise ?", o:["Dans le LAN des utilisateurs","Dans la DMZ","Sur le contrôleur de domaine","Dans le VLAN de la direction"], a:1, e:"La DMZ isole les serveurs exposés du réseau interne."},
+ {t:"match", q:"Associe chaque code HTTP à sa signification :", pairs:[["200","Succès"],["301","Redirection permanente"],["401","Non authentifié"],["403","Interdit"],["500","Erreur serveur"]], e:"2xx succès, 3xx redirection, 4xx erreur client, 5xx erreur serveur."},
+ {t:"qcm", q:"Quel VPN a été conçu avec très peu de code et des algorithmes modernes imposés ?", o:["PPTP","IPsec","WireGuard","L2TP"], a:2, e:"WireGuard : simple, rapide, UDP, clés publiques. Port par défaut 51820."},
+],
+2:[
+ {t:"qcm", q:"Quelle taille de clé RSA est le minimum acceptable aujourd'hui ?", o:["512 bits","1024 bits","2048 bits","256 bits"], a:2, e:"2048 bits minimum, 3072 conseillé. Les courbes elliptiques offrent la même sécurité avec des clés plus courtes."},
+ {t:"qcm", q:"Quel type de clé SSH est recommandé ?", o:["DSA","RSA 1024","Ed25519","MD5"], a:2, e:"Ed25519 : rapide, sûr, clés courtes. ssh-keygen -t ed25519."},
+ {t:"vf", q:"MD5 et SHA-1 sont encore sûrs pour signer des certificats.", a:false, e:"Faux : des collisions sont réalisables, ils sont bannis."},
+ {t:"qcm", q:"À quoi sert le sel dans le hachage d'un mot de passe ?", o:["À accélérer le hachage","À rendre les rainbow tables inutiles","À chiffrer le mot de passe","À compresser le hash"], a:1, e:"Un sel unique par utilisateur : deux mots de passe identiques donnent des hash différents."},
+ {t:"qcm", q:"Que vérifie OCSP ?", o:["La date du certificat","La révocation d'un certificat en ligne","Le nom de domaine","La longueur de la clé"], a:1, e:"OCSP interroge l'autorité pour savoir si un certificat a été révoqué (alternative aux listes CRL)."},
+ {t:"qcm", q:"Quel protocole automatise l'obtention de certificats Let's Encrypt ?", o:["ACME","SCEP","LDAP","SNMP"], a:0, e:"ACME, utilisé par Certbot."},
+ {t:"match", q:"Associe chaque service AWS à son rôle :", pairs:[["KMS","Gérer des clés de chiffrement"],["ACM","Certificats TLS gratuits"],["Secrets Manager","Stocker et faire tourner des secrets"],["CloudHSM","HSM dédié"]], e:"Les briques cryptographiques d'AWS."},
+ {t:"qcm", q:"Quelle triade résume les objectifs de sécurité ?", o:["CIA : confidentialité, intégrité, disponibilité","AAA","OSI","PDCA"], a:0, e:"Confidentiality, Integrity, Availability."},
+],
+3:[
+ {t:"qcm", q:"Une zone de disponibilité (AZ), c'est…", o:["Un pays","Un ou plusieurs datacenters isolés dans une région","Un VPC","Un compte AWS"], a:1, e:"On répartit sur au moins 2 AZ pour la haute disponibilité."},
+ {t:"qcm", q:"Combien de NAT Gateway pour un VPC résilient sur 3 AZ ?", o:["1","2","3","0"], a:2, e:"Une par AZ : si l'AZ de l'unique NAT tombe, plus aucune sortie."},
+ {t:"qcm", q:"Quel service relie un réseau sur site à AWS par un lien physique dédié ?", o:["Site-to-Site VPN","Direct Connect","Transit Gateway","CloudFront"], a:1, e:"Direct Connect : débit stable, mais non chiffré par défaut."},
+ {t:"vf", q:"Par défaut, un Security Group autorise tout le trafic sortant.", a:true, e:"Vrai : entrant tout refusé, sortant tout autorisé par défaut."},
+ {t:"qcm", q:"Quel service protège contre les DDoS, gratuitement et automatiquement ?", o:["AWS Shield Standard","AWS WAF","GuardDuty","Macie"], a:0, e:"Shield Standard est activé pour tous ; Shield Advanced est payant."},
+ {t:"qcm", q:"Quelle condition de bucket policy n'accepte que le trafic venant d'un endpoint précis ?", o:["aws:SourceVpce","aws:SourceIp","aws:RequestedRegion","aws:PrincipalTag"], a:0, e:"aws:SourceVpce restreint le bucket à un VPC endpoint."},
+ {t:"qcm", q:"Quel outil permet un SSH natif vers une instance privée, sans bastion ?", o:["EC2 Instance Connect Endpoint","CloudShell public","NAT Gateway","Route 53"], a:0, e:"EICE crée un tunnel privé, contrôlé par IAM et tracé dans CloudTrail."},
+ {t:"match", q:"Associe chaque solution d'interconnexion à sa particularité :", pairs:[["VPC Peering","Non transitif"],["Transit Gateway","Hub-and-spoke"],["Site-to-Site VPN","Tunnel IPsec par Internet"],["PrivateLink","Exposer un service en privé"]], e:"Choisir selon le nombre de réseaux et le besoin."},
+],
+4:[
+ {t:"qcm", q:"Quelle commande répond à « qui suis-je ? » dans AWS ?", o:["aws sts get-caller-identity","aws iam whoami","aws s3 ls","aws ec2 describe-me"], a:0, e:"Indispensable pour vérifier quel rôle ou utilisateur est actif."},
+ {t:"qcm", q:"Dans une policy, quel élément n'apparaît que dans les policies de ressource ?", o:["Effect","Action","Principal","Condition"], a:2, e:"Principal désigne qui accède à la ressource ; dans une policy d'identité, c'est implicite."},
+ {t:"vf", q:"Un groupe IAM peut être désigné comme Principal.", a:false, e:"Faux : un groupe n'est pas une identité, juste un conteneur de policies."},
+ {t:"qcm", q:"Quelle condition exige le MFA ?", o:["aws:MultiFactorAuthPresent","aws:SecureTransport","aws:SourceVpc","aws:CurrentTime"], a:0, e:"Souvent avec BoolIfExists = false dans un Deny."},
+ {t:"qcm", q:"Quelle est la frontière d'isolation la plus forte dans AWS ?", o:["Le VPC","Le compte AWS","Le Security Group","Le tag"], a:1, e:"Un compte par environnement, regroupés dans AWS Organizations."},
+ {t:"qcm", q:"Combien de temps durent typiquement des identifiants STS ?", o:["Toujours 10 ans","De 15 minutes à quelques heures","Exactement 1 jour","Ils n'expirent pas"], a:1, e:"C'est leur force : une fuite a une durée de vie limitée."},
+ {t:"match", q:"Associe chaque permission à son abus :", pairs:[["iam:CreatePolicyVersion","Réécrire sa policy en *:*"],["iam:AttachUserPolicy","S'attacher AdministratorAccess"],["iam:UpdateAssumeRolePolicy","Pouvoir endosser un rôle"],["lambda:UpdateFunctionCode","Exécuter du code avec un rôle puissant"]], e:"Les chemins d'élévation de privilèges classiques."},
+ {t:"qcm", q:"Quel outil simule le résultat d'une policy sans rien exécuter ?", o:["IAM Policy Simulator","GuardDuty","CloudFormation","Inspector"], a:0, e:"aws iam simulate-principal-policy en ligne de commande."},
+],
+5:[
+ {t:"qcm", q:"Quel claim JWT indique l'expiration ?", o:["iss","sub","aud","exp"], a:3, e:"iss = émetteur, sub = sujet, aud = destinataire, exp = expiration."},
+ {t:"qcm", q:"Le flux OAuth2 pour une communication machine à machine s'appelle…", o:["Authorization Code","Client Credentials","Implicit","Device Code"], a:1, e:"Pas d'utilisateur : l'application s'authentifie avec ses propres identifiants."},
+ {t:"vf", q:"Le SMS est le second facteur le plus sûr.", a:false, e:"Faux : c'est le plus faible (SIM swapping). FIDO2 est le plus sûr."},
+ {t:"qcm", q:"La « fatigue MFA » vise…", o:["Les clés FIDO2","Les notifications push","Les certificats","Les mots de passe"], a:1, e:"L'attaquant envoie des demandes en boucle jusqu'à ce que la victime accepte."},
+ {t:"qcm", q:"Quel port utilise LDAPS ?", o:["389","636","88","445"], a:1, e:"389 = LDAP, 636 = LDAPS, 88 = Kerberos, 445 = SMB."},
+ {t:"qcm", q:"Pourquoi Kerberos exige-t-il des horloges synchronisées ?", o:["Pour le chiffrement AES","Parce que les tickets sont horodatés","Pour le DNS","Pour les GPO"], a:1, e:"Un trop grand décalage d'horloge fait rejeter les tickets : NTP est indispensable."},
+ {t:"match", q:"Associe chaque attaque AD à sa parade :", pairs:[["Pass-the-Hash","Désactiver NTLM, LAPS"],["Password spraying","MFA, mots de passe forts"],["AS-REP roasting","Pré-authentification activée"],["Golden Ticket","Protéger les DC, changer krbtgt"]], e:"Les attaques AD et leur réponse."},
+ {t:"qcm", q:"PKCE sert à…", o:["Protéger le code d'autorisation contre l'interception","Chiffrer le JWT","Remplacer le MFA","Signer les assertions SAML"], a:0, e:"Le client prouve qu'il est bien celui qui a lancé la demande."},
+],
+6:[
+ {t:"qcm", q:"Que fait `trivy image --exit-code 1 --severity HIGH,CRITICAL` ?", o:["Corrige les failles","Fait échouer le pipeline si une faille HIGH/CRITICAL existe","Supprime l'image","Signe l'image"], a:1, e:"C'est la barrière de sécurité de ton build TaskFlow."},
+ {t:"qcm", q:"Quel outil génère un SBOM ?", o:["Syft","Nmap","Certbot","Wireshark"], a:0, e:"syft mon-image -o spdx-json."},
+ {t:"vf", q:"Supprimer un secret dans un nouveau commit suffit à le faire disparaître.", a:false, e:"Faux : il reste dans l'historique Git. Il faut le révoquer."},
+ {t:"qcm", q:"Quel outil signe les images de conteneur ?", o:["cosign","Checkov","Semgrep","Restic"], a:0, e:"cosign (projet Sigstore)."},
+ {t:"qcm", q:"Que signifie une dérive (drift) en IaC ?", o:["Un bug Terraform","Un écart entre le code et l'infrastructure réelle","Une mise à jour automatique","Une erreur réseau"], a:1, e:"Souvent dû à une modification manuelle dans la console."},
+ {t:"qcm", q:"Quel danger présente `${{ github.event.pull_request.title }}` dans un script run ?", o:["Aucun","Injection de commande","Fuite de mémoire","Lenteur"], a:1, e:"Le titre est contrôlé par l'attaquant : passe-le par une variable d'environnement."},
+ {t:"match", q:"Associe chaque score CVSS à sa gravité :", pairs:[["3.1","Low"],["5.4","Medium"],["7.8","High"],["9.8","Critical"]], e:"Low < 4, Medium < 7, High < 9, Critical ≥ 9."},
+ {t:"qcm", q:"Le catalogue CISA KEV liste…", o:["Les failles activement exploitées","Les licences open source","Les ports dangereux","Les fournisseurs cloud"], a:0, e:"Utile pour prioriser au-delà du seul score CVSS, avec l'EPSS."},
+],
+7:[
+ {t:"qcm", q:"Quel objet garantit un pod sur chaque nœud ?", o:["Deployment","DaemonSet","StatefulSet","Job"], a:1, e:"Idéal pour les agents de logs ou de sécurité."},
+ {t:"qcm", q:"Quelle commande vérifie si un ServiceAccount peut lire les Secrets ?", o:["kubectl auth can-i","kubectl get rights","kubectl rbac check","kubectl whoami"], a:0, e:"kubectl auth can-i list secrets --as system:serviceaccount:ns:sa"},
+ {t:"vf", q:"On peut utiliser le tag latest en production sans risque.", a:false, e:"Faux : on ne sait plus ce qui tourne ; on fige par digest."},
+ {t:"qcm", q:"Quel outil détecte les comportements suspects dans les conteneurs à l'exécution ?", o:["Falco","Terraform","Certbot","Gitleaks"], a:0, e:"Falco surveille les appels système (shell lancé dans un conteneur, etc.)."},
+ {t:"qcm", q:"À quoi sert `automountServiceAccountToken: false` ?", o:["Accélérer le pod","Ne pas monter de jeton d'API inutile dans le pod","Désactiver le réseau","Chiffrer etcd"], a:1, e:"Un pod compromis n'aura pas de jeton pour parler à l'API."},
+ {t:"qcm", q:"Quel outil crée un cluster Kubernetes local dans Docker ?", o:["kind","kubectl","helm","etcdctl"], a:0, e:"kind = Kubernetes IN Docker, parfait pour ton projet."},
+ {t:"match", q:"Associe chaque mécanisme Linux à son rôle :", pairs:[["namespaces","Ce que le conteneur voit"],["cgroups","Limites CPU et mémoire"],["capabilities","Découpage des pouvoirs root"],["seccomp","Filtre des appels système"]], e:"Les briques d'isolation des conteneurs."},
+ {t:"qcm", q:"Pourquoi fixer des limites CPU et mémoire ?", o:["Pour la beauté du YAML","Pour qu'un pod n'affame pas tout le nœud","Pour activer TLS","C'est obligatoire pour démarrer"], a:1, e:"Sans limites, un pod (ou une attaque) peut épuiser les ressources du nœud."},
+],
+8:[
+ {t:"qcm", q:"Quel est l'impact typique d'une IDOR ?", o:["Accéder aux données d'un autre en changeant un identifiant","Saturer le serveur","Casser TLS","Voler une clé SSH"], a:0, e:"Insecure Direct Object Reference : contrôle d'accès manquant sur l'objet."},
+ {t:"qcm", q:"Quel service AWS trouve des données personnelles dans S3 ?", o:["Macie","Inspector","Shield","Detective"], a:0, e:"Macie classe les données sensibles ; Inspector cherche les vulnérabilités."},
+ {t:"vf", q:"La Cyber Kill Chain est plus détaillée que MITRE ATT&CK.", a:false, e:"Faux : ATT&CK est bien plus détaillé (tactiques et techniques)."},
+ {t:"qcm", q:"Que fait un SOAR ?", o:["Automatise la réponse via des playbooks","Remplace le pare-feu","Chiffre les disques","Scanne le code"], a:0, e:"Ex. isoler une instance ou désactiver un compte automatiquement."},
+ {t:"qcm", q:"Clé AWS compromise : que fait-on de la clé en premier ?", o:["La supprimer","La désactiver","La partager à l'équipe","Rien"], a:1, e:"On la désactive (on la garde pour l'enquête), puis on révoque les sessions."},
+ {t:"qcm", q:"Le password spraying consiste à…", o:["Tester un mot de passe courant sur beaucoup de comptes","Tester beaucoup de mots de passe sur un compte","Voler un hash","Intercepter le Wi-Fi"], a:0, e:"Il évite le verrouillage de compte : on le détecte par les échecs répartis."},
+ {t:"match", q:"Associe chaque tactique ATT&CK à un exemple cloud :", pairs:[["Persistance","Nouvelle clé d'accès"],["Évasion","Désactiver CloudTrail"],["Exfiltration","Copier un bucket vers un autre compte"],["Impact","Minage de cryptomonnaie"]], e:"Penser en tactiques aide à construire la détection."},
+ {t:"qcm", q:"Quel IDS/IPS open source est utilisé par AWS Network Firewall pour ses règles ?", o:["Suricata","Nessus","Metasploit","Burp"], a:0, e:"Les règles stateful de Network Firewall suivent le format Suricata."},
+],
+9:[
+ {t:"qcm", q:"Quel document liste les mesures ISO 27001 appliquées et justifie les exclusions ?", o:["La PSSI","La Déclaration d'applicabilité","Le PCA","Le registre RGPD"], a:1, e:"Statement of Applicability : l'une des premières pièces vues en audit."},
+ {t:"qcm", q:"Amende RGPD maximale ?", o:["1 M€","20 M€ ou 4 % du CA mondial","10 M€ ou 2 %","Aucune"], a:1, e:"Le plus élevé des deux montants."},
+ {t:"qcm", q:"Les 6 fonctions du NIST CSF 2.0 commencent par…", o:["Gouverner","Détecter","Chiffrer","Auditer"], a:0, e:"Gouverner, Identifier, Protéger, Détecter, Répondre, Rétablir."},
+ {t:"vf", q:"Un certificat ISO 27001 est valable 3 ans avec des audits de surveillance annuels.", a:true, e:"Vrai."},
+ {t:"qcm", q:"Le PRA sert à…", o:["Continuer pendant la crise","Reprendre l'activité après un sinistre","Former les utilisateurs","Chiffrer les données"], a:1, e:"PCA = continuer pendant, PRA = reprendre après."},
+ {t:"qcm", q:"Quel guide ANSSI propose 42 mesures de base ?", o:["Guide d'hygiène informatique","EBIOS RM","SecNumCloud","RGS"], a:0, e:"Un excellent point de départ pour une PME."},
+ {t:"match", q:"Associe chaque texte à son secteur ou objet :", pairs:[["DORA","Secteur financier"],["RGPD","Données personnelles"],["Cyber Resilience Act","Produits numériques"],["SecNumCloud","Cloud de confiance"]], e:"Les grands cadres européens et français."},
+ {t:"qcm", q:"Dans EBIOS RM, pourquoi étudier l'écosystème (atelier 3) ?", o:["Parce que les prestataires sont souvent le maillon faible","Pour le marketing","Pour calculer le RTO","Ce n'est pas utile"], a:0, e:"Les attaquants passent souvent par un fournisseur moins protégé."},
+],
+};
+LEVELS.forEach(L=>{ if(EXTRA[L.id]) L.qs.push(...EXTRA[L.id]); });
+
+const FLASH=[{"lvl": 1, "q": "Que se passe-t-il quand tu tapes une URL dans ton navigateur ?", "a": "Le navigateur cherche l'IP dans son cache, puis interroge le résolveur DNS (racine, TLD, autoritaire). Il ouvre une connexion TCP en 3 temps sur le port 443, puis négocie TLS : vérification du certificat et échange de clés. Il envoie enfin la requête HTTP chiffrée et reçoit la page. Cite les couches au passage."}, {"lvl": 1, "q": "DNSSEC et DoT, c'est la même chose ?", "a": "Non. DNSSEC signe les réponses : il garantit leur authenticité, pas leur confidentialité. DoT et DoH chiffrent le transport : personne ne lit tes requêtes. Les deux sont complémentaires, comme dans ton projet Nordis."}, {"lvl": 1, "q": "Quelle différence entre un pare-feu stateful et stateless ?", "a": "Le stateless juge chaque paquet isolément : il faut écrire les règles d'aller et de retour. Le stateful garde une table des connexions et autorise automatiquement les réponses. Sur AWS, les Security Groups sont stateful, les NACL stateless."}, {"lvl": 1, "q": "Qu'est-ce qu'un SYN flood et comment s'en protéger ?", "a": "L'attaquant envoie des milliers de SYN sans répondre aux SYN-ACK : la table des connexions semi-ouvertes sature. Parades : SYN cookies, rate limiting, protection anti-DDoS en amont (AWS Shield, CDN)."}, {"lvl": 1, "q": "Combien d'adresses utilisables dans un /26 ? Et sur AWS ?", "a": "64 adresses au total, 62 utilisables en réseau classique (réseau et broadcast exclus). Sur AWS, 59, car AWS réserve 5 adresses par subnet."}, {"lvl": 1, "q": "À quoi sert une DMZ ?", "a": "À isoler les serveurs exposés à Internet du réseau interne. Si un serveur de la DMZ est compromis, l'attaquant doit encore franchir un second pare-feu pour atteindre le réseau interne."}, {"lvl": 1, "q": "Pourquoi l'ARP est-il vulnérable ?", "a": "ARP n'authentifie rien : n'importe quelle machine peut répondre « je suis la passerelle ». L'attaquant reçoit alors le trafic des victimes (MITM). Parades : Dynamic ARP Inspection, segmentation, et surtout chiffrement de bout en bout."}, {"lvl": 1, "q": "IPsec ou WireGuard pour un VPN ?", "a": "IPsec est le standard historique, très répandu entre équipements (site-à-site), mais complexe à configurer. WireGuard est récent, avec peu de code, des algorithmes modernes imposés et de bonnes performances : idéal pour l'accès distant. Les deux chiffrent au niveau réseau."}, {"lvl": 2, "q": "Quelle différence entre chiffrement, hachage et encodage ?", "a": "Le chiffrement est réversible avec une clé et protège la confidentialité. Le hachage est à sens unique et sert à l'intégrité et au stockage des mots de passe. L'encodage est un changement de format réversible par tous, sans sécurité."}, {"lvl": 2, "q": "Pourquoi TLS utilise-t-il à la fois de l'asymétrique et du symétrique ?", "a": "L'asymétrique est lent mais permet d'authentifier le serveur et de créer un secret commun sans l'envoyer. Le symétrique est rapide : une fois la clé de session établie, c'est lui qui chiffre toutes les données."}, {"lvl": 2, "q": "Pourquoi bcrypt plutôt que SHA-256 pour les mots de passe ?", "a": "SHA-256 est conçu pour être rapide : on teste des milliards de mots de passe par seconde. bcrypt et Argon2 sont lents volontairement et intègrent un sel unique, ce qui rend la force brute très coûteuse et les rainbow tables inutiles."}, {"lvl": 2, "q": "Comment le navigateur sait-il qu'un certificat est valide ?", "a": "Il remonte la chaîne jusqu'à une racine présente dans son magasin, vérifie chaque signature, que le nom du site figure dans le SAN, que les dates sont valides et que le certificat n'est pas révoqué."}, {"lvl": 2, "q": "Qu'est-ce que la forward secrecy ?", "a": "Chaque session utilise des clés ECDHE éphémères. Si la clé privée du serveur fuit un jour, les sessions passées enregistrées par un attaquant restent indéchiffrables."}, {"lvl": 2, "q": "Signer et chiffrer, quelle différence ?", "a": "Chiffrer avec la clé publique du destinataire garantit que lui seul lira. Signer avec sa propre clé privée prouve qui est l'auteur et que le message n'a pas été modifié, mais tout le monde peut le lire."}, {"lvl": 2, "q": "Qu'est-ce que le chiffrement enveloppe de KMS ?", "a": "Une data key chiffre les données localement ; cette data key est elle-même chiffrée par une clé KMS qui ne quitte jamais le HSM. On peut ainsi chiffrer de gros volumes sans les envoyer à KMS, et révoquer l'accès en contrôlant la clé maîtresse."}, {"lvl": 2, "q": "Qu'est-ce que le mTLS et quand l'utiliser ?", "a": "Le TLS mutuel exige un certificat côté client en plus du serveur. Chaque partie prouve son identité. On l'utilise entre microservices, pour les VPN et pour les API sensibles, en complément ou à la place des jetons."}, {"lvl": 3, "q": "Quelle différence entre un Security Group et une NACL ?", "a": "Le Security Group est stateful, s'applique à une interface réseau et n'a que des règles Allow. La NACL est stateless, s'applique au subnet, accepte des Deny et s'évalue dans l'ordre des numéros. On fait le contrôle fin avec les SG ; la NACL sert de filet de sécurité."}, {"lvl": 3, "q": "Qu'est-ce qui rend un subnet public ?", "a": "Uniquement sa table de routage : une route 0.0.0.0/0 vers une Internet Gateway. Une instance doit en plus avoir une IP publique pour être joignable."}, {"lvl": 3, "q": "Comment administrer une instance sans IP publique ni port ouvert ?", "a": "Avec SSM Session Manager : l'agent ouvre une connexion sortante vers SSM, l'accès passe par IAM et chaque session est journalisée. Alternative : EC2 Instance Connect Endpoint. C'est ce que j'ai mis en place dans mon projet aws-private-vm-access."}, {"lvl": 3, "q": "Comment une instance privée accède-t-elle à S3 sans passer par Internet ?", "a": "Par un Gateway endpoint S3 ajouté à la table de routage du subnet privé. On peut ensuite restreindre le bucket à cet endpoint avec la condition aws:SourceVpce."}, {"lvl": 3, "q": "Pourquoi référencer un Security Group plutôt qu'une IP ?", "a": "Les IP changent avec l'autoscaling et les redéploiements. Référencer le SG de l'ALB autorise toutes ses instances, et uniquement elles, sans maintenance."}, {"lvl": 3, "q": "VPC Peering ou Transit Gateway ?", "a": "Le peering suffit pour relier deux ou trois VPC, mais il n'est pas transitif. Au-delà, le Transit Gateway centralise le routage et permet d'isoler finement les VPC entre eux grâce à ses tables de routage."}, {"lvl": 3, "q": "Qu'est-ce qu'IMDSv2 et pourquoi l'imposer ?", "a": "C'est la version sécurisée du service de métadonnées. Il exige un jeton obtenu par une requête PUT, ce qu'une faille SSRF classique ne peut pas faire. Cela empêche un attaquant de voler les identifiants temporaires du rôle de l'instance."}, {"lvl": 3, "q": "Comment investiguer un trafic suspect dans un VPC ?", "a": "Activer et analyser les VPC Flow Logs (IP sources, ports, connexions rejetées), croiser avec GuardDuty et CloudTrail, puis isoler l'instance en remplaçant son Security Group par un SG vide."}, {"lvl": 4, "q": "Quelle différence entre un utilisateur IAM et un rôle ?", "a": "L'utilisateur a des identifiants permanents (mot de passe, clés d'accès). Le rôle est endossé et fournit des identifiants temporaires via STS : moins de risque en cas de fuite, aucune clé à faire tourner. On privilégie les rôles pour les machines et le SSO pour les humains."}, {"lvl": 4, "q": "Explique la logique d'évaluation d'une requête IAM.", "a": "Tout est refusé par défaut. Si un Deny explicite s'applique, c'est refusé. Sinon, la requête doit être autorisée par les SCP, puis par une policy d'identité ou de ressource, et rester dans la permission boundary et la session policy. Il suffit d'un seul Deny pour tout bloquer."}, {"lvl": 4, "q": "Comment GitHub Actions déploie-t-il sur AWS sans clé ?", "a": "GitHub émet un jeton OIDC signé. AWS le vérifie et appelle AssumeRoleWithWebIdentity ; la trust policy du rôle n'accepte que le bon dépôt et la bonne branche grâce au claim sub. C'est ce que j'ai mis en place dans TaskFlow."}, {"lvl": 4, "q": "Pourquoi iam:PassRole est-il dangereux ?", "a": "Il permet d'attacher un rôle à une ressource que l'on contrôle, comme une instance EC2 ou une fonction Lambda. Si on peut passer un rôle admin, on récupère ses droits. Il faut le limiter à des rôles précis."}, {"lvl": 4, "q": "SCP ou permission boundary : laquelle choisir ?", "a": "La SCP plafonne un compte entier ou une OU, y compris le root, via AWS Organizations. La boundary plafonne une identité dans un compte, par exemple les rôles créés par les développeurs. Aucune n'accorde de droit."}, {"lvl": 4, "q": "Comment appliquer le moindre privilège sur un compte existant trop permissif ?", "a": "Analyser l'usage réel avec CloudTrail et IAM Access Analyzer, générer des policies à partir des actions effectivement utilisées, retirer les services jamais accédés, puis ajouter des conditions et des alertes sur les modifications IAM."}, {"lvl": 4, "q": "Qu'est-ce que l'ABAC ?", "a": "L'Attribute-Based Access Control : on autorise selon des tags, par exemple « un développeur de l'équipe A ne peut agir que sur les ressources taguées équipe=A ». Cela évite d'écrire une policy par ressource."}, {"lvl": 4, "q": "Comment sécuriser le compte root ?", "a": "MFA matériel, aucune clé d'accès, adresse e-mail dédiée et protégée, utilisation uniquement pour les rares tâches qui l'exigent, et alerte CloudWatch à chaque connexion root."}, {"lvl": 5, "q": "Quelle différence entre authentification et autorisation ?", "a": "L'authentification vérifie l'identité (qui es-tu ?), l'autorisation vérifie les droits (as-tu le droit de faire ceci ?). On s'authentifie une fois, puis chaque action est autorisée ou non."}, {"lvl": 5, "q": "Quelle différence entre OAuth2 et OpenID Connect ?", "a": "OAuth2 délègue un accès à une API via un access token : c'est de l'autorisation. OIDC ajoute un ID token (JWT) qui décrit l'utilisateur : c'est de l'authentification. Pour un bouton « Se connecter avec… », il faut OIDC."}, {"lvl": 5, "q": "Un JWT est-il sécurisé si quelqu'un le lit ?", "a": "Le lire ne permet pas de le modifier, car la signature casserait. Mais il ne faut jamais y mettre de secret, et un jeton volé reste utilisable jusqu'à expiration : d'où des durées courtes et un stockage en cookie HttpOnly."}, {"lvl": 5, "q": "Explique Kerberos simplement.", "a": "L'utilisateur prouve son identité au contrôleur de domaine et reçoit un TGT. Avec ce TGT, il demande des tickets pour chaque service. Le service vérifie le ticket sans recontacter le DC. Le mot de passe ne circule jamais."}, {"lvl": 5, "q": "Qu'est-ce que le Kerberoasting ?", "a": "Tout utilisateur du domaine peut demander un ticket de service pour un compte ayant un SPN. Ce ticket est chiffré avec le hash du mot de passe du compte de service : l'attaquant le casse hors ligne. Parade : mots de passe très longs ou gMSA."}, {"lvl": 5, "q": "Pourquoi FIDO2 est-il plus sûr que le TOTP ?", "a": "Un code TOTP peut être saisi sur un faux site et rejoué immédiatement. Une clé FIDO2 signe un défi lié au vrai nom de domaine : sur un site de phishing, la signature ne correspond pas."}, {"lvl": 5, "q": "Qu'est-ce que le modèle AGDLP ?", "a": "On place les comptes dans des groupes globaux par métier, ces groupes dans des groupes de domaine local par ressource, et on donne les permissions aux groupes de domaine local. On gère ainsi les droits sans modifier les ressources."}, {"lvl": 5, "q": "Comment protéger les comptes à privilèges ?", "a": "Comptes d'administration séparés, MFA résistant au phishing, élévation temporaire, postes d'administration dédiés, journalisation de toutes les actions et revues d'accès régulières."}, {"lvl": 6, "q": "Qu'est-ce que le shift-left ?", "a": "Déplacer les contrôles de sécurité au plus tôt dans le cycle : dans l'IDE, au commit, dans la PR. Une faille trouvée tôt coûte beaucoup moins cher à corriger et ne part jamais en production."}, {"lvl": 6, "q": "SAST, DAST et SCA : quelle différence ?", "a": "Le SAST analyse ton code source sans l'exécuter. Le DAST attaque l'application en fonctionnement, de l'extérieur. Le SCA compare les dépendances tierces aux bases de CVE. Les trois sont complémentaires."}, {"lvl": 6, "q": "Un développeur a commité une clé AWS. Que fais-tu ?", "a": "D'abord révoquer et remplacer la clé immédiatement, car elle est compromise dès qu'elle est poussée. Ensuite vérifier dans CloudTrail si elle a été utilisée, nettoyer l'historique Git, et ajouter Gitleaks en pre-commit et dans la CI pour que cela ne se reproduise pas."}, {"lvl": 6, "q": "Comment sécuriser un pipeline GitHub Actions ?", "a": "OIDC au lieu de clés statiques, permissions minimales, actions épinglées par SHA, environnements protégés pour la production, aucun secret pour les PR de forks, et pas d'interpolation de données non fiables dans les scripts."}, {"lvl": 6, "q": "Pourquoi faut-il protéger le state Terraform ?", "a": "Il contient l'inventaire de l'infrastructure et parfois des secrets. Il doit être chiffré, versionné pour revenir en arrière en cas de corruption, et verrouillé pour éviter deux apply simultanés."}, {"lvl": 6, "q": "Qu'est-ce qu'un SBOM et à quoi sert-il ?", "a": "C'est l'inventaire de tous les composants d'une application, versions comprises. Quand une faille comme Log4Shell sort, il permet de savoir en quelques minutes quelles applications sont touchées."}, {"lvl": 6, "q": "Comment éviter que les outils de sécurité ralentissent les équipes ?", "a": "Commencer en mode rapport, régler les faux positifs, ne bloquer que les niveaux HIGH et CRITICAL, donner aux développeurs des retours clairs directement dans la PR, et mesurer le temps de correction plutôt que le nombre d'alertes."}, {"lvl": 6, "q": "Quelle différence entre un scan IaC et un CSPM ?", "a": "Le scan IaC vérifie le code avant déploiement. Le CSPM, comme AWS Config ou Security Hub, vérifie le compte réel en continu, y compris les changements faits à la main dans la console."}, {"lvl": 7, "q": "Quelle différence entre un conteneur et une VM ?", "a": "La VM embarque un OS complet sur un hyperviseur : isolation forte mais lourde. Le conteneur partage le noyau de l'hôte : léger et rapide, mais l'isolation est plus faible et une évasion donne accès à l'hôte."}, {"lvl": 7, "q": "Quels sont les composants du control plane Kubernetes ?", "a": "L'API server (point d'entrée, authentification, RBAC, admission), etcd (stockage de l'état), le scheduler (placement des pods) et le controller-manager (boucles de réconciliation). Sur les nœuds : kubelet, kube-proxy et le runtime."}, {"lvl": 7, "q": "Un Secret Kubernetes est-il chiffré ?", "a": "Non, par défaut il est seulement encodé en base64 dans etcd. Il faut activer le chiffrement au repos avec KMS, restreindre sa lecture par RBAC, ou externaliser vers Secrets Manager."}, {"lvl": 7, "q": "Pourquoi ne pas lancer un conteneur en root ou en privileged ?", "a": "Le conteneur partage le noyau de l'hôte. En root, et surtout en privileged, une faille dans l'application peut mener à la prise de contrôle du nœud, puis du cluster."}, {"lvl": 7, "q": "Que se passe-t-il sans NetworkPolicy ?", "a": "Tous les pods de tous les namespaces peuvent se joindre. Un pod compromis peut attaquer la base de données d'une autre équipe : c'est le mouvement latéral. On pose un default deny puis on ouvre le strict nécessaire."}, {"lvl": 7, "q": "Comment un pod EKS accède-t-il à S3 sans clé ?", "a": "Avec IRSA ou EKS Pod Identity : le ServiceAccount du pod est associé à un rôle IAM, et le pod reçoit des identifiants temporaires. C'est la même logique que l'OIDC de GitHub Actions."}, {"lvl": 7, "q": "Comment empêcher le déploiement d'images non conformes ?", "a": "Un contrôleur d'admission comme Kyverno ou OPA Gatekeeper refuse les pods dont l'image ne vient pas du registre autorisé, n'est pas signée, tourne en root ou n'a pas de limites."}, {"lvl": 7, "q": "Comment durcir une image Docker ?", "a": "Image de base minimale, build multi-stage, utilisateur non-root, versions figées par digest, aucun secret dans les couches, scan Trivy dans la CI et sur le registre, exécution en lecture seule avec les capabilities retirées."}, {"lvl": 8, "q": "Une instance EC2 mine de la cryptomonnaie. Que fais-tu ?", "a": "Confiner en remplaçant son Security Group par un SG vide, préserver les preuves avec un snapshot des disques, révoquer les sessions du rôle IAM attaché, analyser CloudTrail et les Flow Logs pour trouver le point d'entrée, puis reconstruire proprement depuis Terraform."}, {"lvl": 8, "q": "Qu'est-ce qu'une SSRF et pourquoi est-elle grave dans le cloud ?", "a": "L'attaquant force le serveur à appeler une URL de son choix, comme le service de métadonnées, pour voler les identifiants du rôle de l'instance. Parade : IMDSv2 obligatoire et filtrage des destinations sortantes."}, {"lvl": 8, "q": "Explique l'injection SQL et sa parade.", "a": "L'entrée utilisateur est concaténée dans la requête et en modifie la logique. La parade est la requête paramétrée : la donnée est envoyée séparément du code SQL et ne peut jamais être interprétée comme une commande."}, {"lvl": 8, "q": "IDS, IPS, EDR : quelle différence ?", "a": "L'IDS détecte et alerte, l'IPS bloque en ligne sur le réseau. L'EDR surveille le comportement de chaque poste ou serveur et peut isoler la machine."}, {"lvl": 8, "q": "À quoi sert MITRE ATT&CK ?", "a": "À décrire les attaques avec un vocabulaire commun, à mesurer quelles techniques on sait détecter et à construire des scénarios de test. C'est une carte des comportements réels des attaquants."}, {"lvl": 8, "q": "Quelle différence entre XSS et CSRF ?", "a": "Le XSS injecte du script qui s'exécute dans le navigateur de la victime. Le CSRF fait envoyer une requête légitime par le navigateur de la victime, à son insu, en profitant de ses cookies. Parades : échappement et CSP pour l'un, jeton anti-CSRF et SameSite pour l'autre."}, {"lvl": 8, "q": "Comment réduire les faux positifs dans un SIEM ?", "a": "Ajuster les seuils au comportement normal, enrichir les alertes avec du contexte, corréler plusieurs signaux plutôt que d'alerter sur un seul, et revoir régulièrement les règles bruyantes avec les analystes."}, {"lvl": 8, "q": "Quelles sont les phases de la réponse à incident ?", "a": "Préparation, détection et analyse, confinement puis éradication et reprise, et enfin retour d'expérience pour améliorer les défenses et la détection."}, {"lvl": 9, "q": "Quelle différence entre ISO 27001 et ISO 27002 ?", "a": "ISO 27001 définit les exigences d'un SMSI : c'est elle qu'on certifie. ISO 27002 est le guide qui détaille comment mettre en œuvre chacune des 93 mesures de l'Annexe A."}, {"lvl": 9, "q": "Qu'est-ce qu'un risque résiduel ?", "a": "Le risque qui reste après application des mesures. On ne réduit jamais un risque à zéro : la direction doit l'accepter formellement et le suivre dans le temps."}, {"lvl": 9, "q": "Quelles sont les étapes d'EBIOS RM ?", "a": "Cinq ateliers : cadrage et socle de sécurité, sources de risque, scénarios stratégiques via l'écosystème, scénarios opérationnels techniques, puis traitement du risque avec le plan d'action."}, {"lvl": 9, "q": "Qu'est-ce que NIS2 change pour une entreprise ?", "a": "Beaucoup plus d'entreprises sont concernées qu'avec NIS1. Elles doivent gérer leurs risques cyber, notifier leurs incidents sous 24 h puis 72 h, sécuriser leur chaîne d'approvisionnement, et leurs dirigeants deviennent responsables. Les sanctions peuvent atteindre 2 % du chiffre d'affaires mondial."}, {"lvl": 9, "q": "Une base clients fuit. Que dit le RGPD ?", "a": "Notifier la CNIL sous 72 h après en avoir pris connaissance, informer les personnes concernées si le risque pour elles est élevé, et documenter l'incident dans le registre des violations, même s'il n'est pas notifié."}, {"lvl": 9, "q": "Quelle différence entre RTO et RPO ?", "a": "Le RTO est la durée maximale d'interruption acceptable, le RPO la quantité maximale de données qu'on accepte de perdre. Le RPO fixe la fréquence des sauvegardes, le RTO la rapidité de la restauration."}, {"lvl": 9, "q": "Qu'est-ce que la Déclaration d'applicabilité ?", "a": "Le document qui reprend chaque mesure de l'Annexe A d'ISO 27001 et indique si elle est appliquée, pourquoi, et justifie chaque exclusion. C'est l'une des premières pièces que regarde l'auditeur."}, {"lvl": 9, "q": "Comment justifier un budget sécurité auprès de la direction ?", "a": "Par le risque : présenter les scénarios les plus probables et graves, leur coût potentiel (arrêt, amendes, réputation), les mesures proposées et le risque résiduel obtenu, plutôt que des arguments techniques."}];
+// [anglais, français, phrase anglaise contenant le mot, traduction]
+const VOCAB = [
+{ id:1, name:"Les bases", icon:"🔑", words:[
+ ["threat","menace","A phishing campaign is a common threat.","Une campagne de phishing est une menace courante."],
+ ["vulnerability","vulnérabilité","The scanner found a critical vulnerability.","Le scanner a trouvé une vulnérabilité critique."],
+ ["risk","risque","We need to reduce this risk.","Nous devons réduire ce risque."],
+ ["asset","actif","The customer database is our most valuable asset.","La base clients est notre actif le plus précieux."],
+ ["breach","violation / fuite de données","The breach exposed thousands of emails.","La fuite a exposé des milliers d'e-mails."],
+ ["attacker","attaquant","The attacker used a stolen password.","L'attaquant a utilisé un mot de passe volé."],
+ ["patch","correctif","Apply the patch as soon as possible.","Applique le correctif dès que possible."],
+ ["hardening","durcissement","Server hardening reduces the attack surface.","Le durcissement des serveurs réduit la surface d'attaque."],
+ ["least privilege","moindre privilège","Every role follows the principle of least privilege.","Chaque rôle suit le principe du moindre privilège."],
+ ["attack surface","surface d'attaque","Closing unused ports shrinks the attack surface.","Fermer les ports inutiles réduit la surface d'attaque."],
+ ["mitigation","atténuation / mesure de réduction","MFA is a strong mitigation against password theft.","Le MFA est une bonne mesure contre le vol de mots de passe."],
+ ["security posture","niveau de sécurité global","Our security posture improved this year.","Notre niveau de sécurité s'est amélioré cette année."],
+]},
+{ id:2, name:"Réseau", icon:"🌐", words:[
+ ["firewall","pare-feu","The firewall blocks all inbound traffic.","Le pare-feu bloque tout le trafic entrant."],
+ ["inbound","entrant","No inbound port is open.","Aucun port entrant n'est ouvert."],
+ ["outbound","sortant","Outbound traffic goes through the NAT gateway.","Le trafic sortant passe par la passerelle NAT."],
+ ["subnet","sous-réseau","The database lives in a private subnet.","La base de données est dans un sous-réseau privé."],
+ ["routing table","table de routage","Check the routing table of the subnet.","Vérifie la table de routage du sous-réseau."],
+ ["gateway","passerelle","The internet gateway connects the VPC to the internet.","La passerelle Internet relie le VPC à Internet."],
+ ["handshake","poignée de main / négociation","The TCP handshake has three steps.","La négociation TCP se fait en trois étapes."],
+ ["packet","paquet","Each packet has a source and a destination.","Chaque paquet a une source et une destination."],
+ ["port scan","scan de ports","We detected a port scan from an unknown IP.","Nous avons détecté un scan de ports depuis une IP inconnue."],
+ ["load balancer","répartiteur de charge","The load balancer terminates TLS.","Le répartiteur de charge termine le TLS."],
+ ["bandwidth","bande passante","The attack consumed all the bandwidth.","L'attaque a consommé toute la bande passante."],
+ ["network segmentation","segmentation réseau","Network segmentation limits lateral movement.","La segmentation réseau limite les mouvements latéraux."],
+]},
+{ id:3, name:"Cloud & AWS", icon:"☁️", words:[
+ ["shared responsibility model","modèle de responsabilité partagée","The shared responsibility model defines who secures what.","Le modèle de responsabilité partagée définit qui sécurise quoi."],
+ ["region","région","We deploy only in the Paris region.","Nous déployons uniquement dans la région de Paris."],
+ ["availability zone","zone de disponibilité","Spread instances across each availability zone.","Répartis les instances sur chaque zone de disponibilité."],
+ ["instance","instance (machine virtuelle)","The instance has no public IP.","L'instance n'a pas d'IP publique."],
+ ["bucket","compartiment (stockage S3)","Never make a bucket public by mistake.","Ne rends jamais un compartiment public par erreur."],
+ ["endpoint","point de terminaison","A VPC endpoint keeps traffic private.","Un point de terminaison VPC garde le trafic privé."],
+ ["managed service","service géré","RDS is a managed service.","RDS est un service géré."],
+ ["infrastructure as code","infrastructure en tant que code","We manage everything with infrastructure as code.","Nous gérons tout en infrastructure en tant que code."],
+ ["state file","fichier d'état","The state file is stored in an encrypted bucket.","Le fichier d'état est stocké dans un compartiment chiffré."],
+ ["scalability","capacité à monter en charge","Containers improve scalability.","Les conteneurs améliorent la montée en charge."],
+ ["high availability","haute disponibilité","High availability requires at least two zones.","La haute disponibilité exige au moins deux zones."],
+ ["misconfiguration","mauvaise configuration","Most cloud incidents start with a misconfiguration.","La plupart des incidents cloud commencent par une mauvaise configuration."],
+]},
+{ id:4, name:"Identité & accès", icon:"🪪", words:[
+ ["authentication","authentification","Authentication proves who you are.","L'authentification prouve qui tu es."],
+ ["authorization","autorisation","Authorization decides what you can do.","L'autorisation décide de ce que tu peux faire."],
+ ["credentials","identifiants","Never hardcode credentials in your code.","Ne mets jamais d'identifiants en dur dans ton code."],
+ ["access key","clé d'accès","Rotate the access key immediately.","Fais tourner la clé d'accès immédiatement."],
+ ["role","rôle","The pipeline assumes a role with temporary credentials.","Le pipeline endosse un rôle avec des identifiants temporaires."],
+ ["policy","politique (de droits)","This policy denies every region except Paris.","Cette politique refuse toutes les régions sauf Paris."],
+ ["permission","permission / droit","Remove every permission that is not used.","Retire chaque permission qui n'est pas utilisée."],
+ ["multi-factor authentication","authentification multifacteur","Enable multi-factor authentication for every admin.","Active l'authentification multifacteur pour chaque admin."],
+ ["single sign-on","authentification unique (SSO)","Employees log in with single sign-on.","Les employés se connectent avec l'authentification unique."],
+ ["token","jeton","The token expires after fifteen minutes.","Le jeton expire au bout de quinze minutes."],
+ ["privilege escalation","élévation de privilèges","PassRole can lead to privilege escalation.","PassRole peut mener à une élévation de privilèges."],
+ ["identity provider","fournisseur d'identité","GitHub acts as an identity provider for AWS.","GitHub joue le rôle de fournisseur d'identité pour AWS."],
+]},
+{ id:5, name:"Cryptographie", icon:"🔐", words:[
+ ["encryption","chiffrement","Encryption at rest is enabled on every disk.","Le chiffrement au repos est activé sur chaque disque."],
+ ["decrypt","déchiffrer","Only the owner of the private key can decrypt it.","Seul le détenteur de la clé privée peut le déchiffrer."],
+ ["hash","empreinte / hacher","We store a hash, never the password itself.","Nous stockons une empreinte, jamais le mot de passe lui-même."],
+ ["salt","sel","Each password gets a unique salt.","Chaque mot de passe reçoit un sel unique."],
+ ["key pair","paire de clés","Generate a new key pair with Ed25519.","Génère une nouvelle paire de clés avec Ed25519."],
+ ["public key","clé publique","Share the public key, keep the private key secret.","Partage la clé publique, garde la clé privée secrète."],
+ ["certificate","certificat","The certificate expires next month.","Le certificat expire le mois prochain."],
+ ["certificate authority","autorité de certification","A trusted certificate authority signed it.","Une autorité de certification de confiance l'a signé."],
+ ["digital signature","signature numérique","A digital signature proves who sent the file.","Une signature numérique prouve qui a envoyé le fichier."],
+ ["at rest","au repos (stocké)","Data at rest is encrypted with KMS.","Les données au repos sont chiffrées avec KMS."],
+ ["in transit","en transit","Data in transit is protected by TLS.","Les données en transit sont protégées par TLS."],
+ ["revoke","révoquer","We had to revoke the compromised certificate.","Nous avons dû révoquer le certificat compromis."],
+]},
+{ id:6, name:"DevSecOps", icon:"⚙️", words:[
+ ["pipeline","chaîne CI/CD","The pipeline fails if a secret is detected.","La chaîne échoue si un secret est détecté."],
+ ["pull request","demande de fusion","Every change goes through a pull request.","Chaque modification passe par une demande de fusion."],
+ ["code review","revue de code","Code review is mandatory before merging.","La revue de code est obligatoire avant la fusion."],
+ ["merge","fusionner","We apply Terraform only after the merge.","Nous appliquons Terraform seulement après la fusion."],
+ ["dependency","dépendance","This dependency has a known vulnerability.","Cette dépendance a une vulnérabilité connue."],
+ ["container image","image de conteneur","Scan the container image before deploying it.","Scanne l'image de conteneur avant de la déployer."],
+ ["deployment","déploiement","The deployment needs a manual approval.","Le déploiement nécessite une approbation manuelle."],
+ ["rollback","retour arrière","If something breaks, we trigger a rollback.","Si quelque chose casse, on déclenche un retour arrière."],
+ ["security gate","barrière de sécurité","A security gate blocks critical findings.","Une barrière de sécurité bloque les résultats critiques."],
+ ["false positive","faux positif","We documented this false positive.","Nous avons documenté ce faux positif."],
+ ["secret","secret (mot de passe, clé…)","The secret is stored in Secrets Manager.","Le secret est stocké dans Secrets Manager."],
+ ["supply chain","chaîne d'approvisionnement","Supply chain attacks target open source packages.","Les attaques de la chaîne d'approvisionnement visent les paquets open source."],
+]},
+{ id:7, name:"Attaques", icon:"🗡️", words:[
+ ["phishing","hameçonnage","The phishing email imitated our bank.","L'e-mail d'hameçonnage imitait notre banque."],
+ ["malware","logiciel malveillant","The malware spread through a USB key.","Le logiciel malveillant s'est propagé par une clé USB."],
+ ["ransomware","rançongiciel","Ransomware encrypted all the shared drives.","Le rançongiciel a chiffré tous les partages."],
+ ["brute force","force brute","Rate limiting stops brute force attacks.","La limitation de débit arrête les attaques par force brute."],
+ ["injection","injection","Parameterized queries prevent SQL injection.","Les requêtes paramétrées empêchent l'injection SQL."],
+ ["exploit","exploit / exploiter","An exploit was published for this flaw.","Un exploit a été publié pour cette faille."],
+ ["zero-day","faille zero-day (inconnue)","No patch exists yet for this zero-day.","Aucun correctif n'existe encore pour cette faille zero-day."],
+ ["lateral movement","mouvement latéral","The attacker used lateral movement to reach the database.","L'attaquant a utilisé un mouvement latéral pour atteindre la base."],
+ ["exfiltration","exfiltration","We detected data exfiltration to an unknown account.","Nous avons détecté une exfiltration vers un compte inconnu."],
+ ["denial of service","déni de service","The denial of service took the website down.","Le déni de service a rendu le site indisponible."],
+ ["backdoor","porte dérobée","The attacker left a backdoor for persistence.","L'attaquant a laissé une porte dérobée pour persister."],
+ ["social engineering","ingénierie sociale","Social engineering targets people, not systems.","L'ingénierie sociale vise les personnes, pas les systèmes."],
+]},
+{ id:8, name:"Défense & SOC", icon:"🛡️", words:[
+ ["incident response","réponse à incident","Our incident response plan has four phases.","Notre plan de réponse à incident a quatre phases."],
+ ["alert","alerte","The SIEM raised an alert at 3 a.m.","Le SIEM a levé une alerte à 3 h du matin."],
+ ["log","journal","Every API call is written to a log.","Chaque appel d'API est écrit dans un journal."],
+ ["monitoring","surveillance","Continuous monitoring detects anomalies.","La surveillance continue détecte les anomalies."],
+ ["detection","détection","Detection is useless without response.","La détection ne sert à rien sans réponse."],
+ ["containment","confinement","Containment comes before eradication.","Le confinement vient avant l'éradication."],
+ ["forensics","investigation numérique","Take a snapshot for forensics.","Prends un instantané pour l'investigation numérique."],
+ ["indicator of compromise","indicateur de compromission","This IP is a known indicator of compromise.","Cette IP est un indicateur de compromission connu."],
+ ["threat hunting","chasse aux menaces","Threat hunting looks for hidden attackers.","La chasse aux menaces cherche les attaquants cachés."],
+ ["playbook","procédure de réponse","Follow the playbook for leaked keys.","Suis la procédure pour les clés qui ont fuité."],
+ ["backup","sauvegarde","We tested the backup restore last week.","Nous avons testé la restauration de sauvegarde la semaine dernière."],
+ ["escalate","faire remonter (escalader)","Escalate the incident to the level two analyst.","Fais remonter l'incident à l'analyste de niveau deux."],
+]},
+{ id:9, name:"Gouvernance", icon:"📜", words:[
+ ["compliance","conformité","Compliance with NIS2 is now mandatory.","La conformité à NIS2 est désormais obligatoire."],
+ ["audit","audit","The audit found three minor issues.","L'audit a relevé trois points mineurs."],
+ ["risk assessment","analyse de risques","We run a risk assessment every year.","Nous menons une analyse de risques chaque année."],
+ ["residual risk","risque résiduel","Management accepted the residual risk.","La direction a accepté le risque résiduel."],
+ ["stakeholder","partie prenante","Every stakeholder must approve the policy.","Chaque partie prenante doit approuver la politique."],
+ ["business continuity","continuité d'activité","Business continuity relies on tested backups.","La continuité d'activité repose sur des sauvegardes testées."],
+ ["disaster recovery","reprise après sinistre","Our disaster recovery plan targets four hours.","Notre plan de reprise après sinistre vise quatre heures."],
+ ["data protection","protection des données","Data protection is a legal obligation.","La protection des données est une obligation légale."],
+ ["awareness","sensibilisation","Security awareness training reduces phishing clicks.","La sensibilisation à la sécurité réduit les clics sur le phishing."],
+ ["framework","cadre / référentiel","NIST CSF is a widely used framework.","Le NIST CSF est un référentiel très utilisé."],
+ ["requirement","exigence","This requirement comes from ISO 27001.","Cette exigence vient d'ISO 27001."],
+ ["accountability","responsabilité (devoir de rendre compte)","NIS2 increases the accountability of executives.","NIS2 renforce la responsabilité des dirigeants."],
+]},
+{ id:10, name:"Entretien en anglais", icon:"🎤", words:[
+ ["work-study","alternance","I am a work-study student in cloud security.","Je suis alternant en sécurité cloud."],
+ ["internship","stage","During my internship I built a secure cloud platform.","Pendant mon stage, j'ai construit une plateforme cloud sécurisée."],
+ ["skills","compétences","My main skills are AWS, Terraform and Ansible.","Mes compétences principales sont AWS, Terraform et Ansible."],
+ ["to deploy","déployer","I know how to deploy a private web server on AWS.","Je sais déployer un serveur web privé sur AWS."],
+ ["to automate","automatiser","I like to automate everything with code.","J'aime tout automatiser avec du code."],
+ ["teamwork","travail d'équipe","Teamwork was essential in our school project.","Le travail d'équipe a été essentiel dans notre projet d'école."],
+ ["challenge","défi / difficulté","The biggest challenge was a non-adjustable AWS quota.","La plus grande difficulté était un quota AWS non ajustable."],
+ ["achievement","réussite","Finishing an Ironman is my proudest achievement.","Finir un Ironman est ma plus grande fierté."],
+ ["eager to learn","désireux d'apprendre","I am eager to learn Kubernetes.","J'ai hâte d'apprendre Kubernetes."],
+ ["master's degree","master / mastère","I want to start a master's degree in cloud security.","Je veux commencer un mastère en sécurité cloud."],
+ ["strength","point fort","My main strength is my rigor.","Mon principal point fort est ma rigueur."],
+ ["weakness","point faible","My weakness is that I want everything perfect.","Mon point faible, c'est que je veux que tout soit parfait."],
+]},
+];
+
+// Phrases d'entretien à reconstruire (FR -> EN)
+const SENTENCES = [
+ ["Je suis étudiant en cybersécurité.","I am a cybersecurity student."],
+ ["Je travaille sur la sécurité du cloud AWS.","I work on AWS cloud security."],
+ ["J'ai déployé un serveur sans port entrant.","I deployed a server with no inbound port."],
+ ["Nous utilisons Terraform pour l'infrastructure.","We use Terraform for the infrastructure."],
+ ["Le pipeline bloque les vulnérabilités critiques.","The pipeline blocks critical vulnerabilities."],
+ ["Je cherche un mastère en sécurité cloud.","I am looking for a master's degree in cloud security."],
+ ["Chaque rôle suit le moindre privilège.","Each role follows least privilege."],
+ ["Nous avons testé la restauration des sauvegardes.","We tested the backup restore."],
+ ["J'aime résoudre des problèmes complexes.","I enjoy solving complex problems."],
+ ["J'ai terminé un Ironman en 2025.","I finished an Ironman in 2025."],
+ ["Le MFA protège contre le vol de mots de passe.","MFA protects against password theft."],
+ ["Les données sont chiffrées au repos et en transit.","Data is encrypted at rest and in transit."],
+ ["Je veux apprendre Kubernetes cette année.","I want to learn Kubernetes this year."],
+ ["Mon point fort est la rigueur.","My strength is rigor."],
+ ["Nous avons détecté un scan de ports.","We detected a port scan."],
+ ["L'attaquant a utilisé une clé volée.","The attacker used a stolen key."],
+];
+
+const RANKS=[[0,"Stagiaire"],[300,"Alternant"],[800,"Analyste SOC"],[1600,"Ingénieur Cloud"],[2800,"Expert DevSecOps"],[4500,"Architecte Sécurité"],[7000,"RSSI légendaire"]];
+const BADGES=[
+ {id:"first",n:"🎯 Premier niveau terminé"},{id:"perfect",n:"💎 Sans faute"},{id:"combo5",n:"🔥 Combo x5"},
+ {id:"all1",n:"🗺️ Les 9 niveaux terminés"},{id:"all3",n:"🏆 27 étoiles"},{id:"boss",n:"👑 Boss final vaincu"},
+ {id:"flash",n:"🧠 30 flashcards révisées"},{id:"fix",n:"🩹 5 erreurs corrigées"},{id:"speed",n:"⚡ Contre-la-montre : 15+"},{id:"streak3",n:"🔥 Série de 3 jours"},{id:"vperfect",n:"🇬🇧 Leçon parfaite"},{id:"words60",n:"📖 60 mots appris"},{id:"english",n:"🎓 Parcours anglais terminé"},{id:"rev7",n:"📅 7 jours de révision d'affilée"}];
+const K="cyberquest-v1";
+let S={xp:0,stars:{},best:{},badges:[],wrong:[],flash:0,fixed:0,sound:true,speed:0};
+try{const d=JSON.parse(localStorage.getItem(K)||"null");if(d)S=Object.assign(S,d)}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let AC=null;
+function beep(ok){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;const notes=ok?[660,880]:[220,160];notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?"triangle":"sawtooth";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.15,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.18);o.connect(g).connect(AC.destination);o.start(t+i*.09);o.stop(t+i*.09+.2)})}catch(e){}}
+function rank(){let r=RANKS[0],nx=null;for(let i=0;i<RANKS.length;i++){if(S.xp>=RANKS[i][0]){r=RANKS[i];nx=RANKS[i+1]||null}}return{r,nx}}
+function award(id){if(!S.badges.includes(id)){S.badges.push(id);save();const b=BADGES.find(x=>x.id===id);toast("Badge débloqué : "+b.n)}}
+function toast(t){const c=$("#combo");c.textContent=t;c.classList.remove("show");void c.offsetWidth;c.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>c.classList.remove("show"),1800)}
+function totalStars(){return Object.values(S.stars).reduce((a,b)=>a+b,0)}
+function topbar(){const {r}=rank();return `<div class="top"><div class="logo"><div class="sq">🛡️</div>Cyber Quest</div><div class="stats"><span class="chip">⭐ <b>${totalStars()}</b>/27</span><span class="chip">⚡ <b>${S.xp}</b> XP</span><span class="chip">🎖️ ${r[1]}</span><button class="iconbtn" onclick="S.sound=!S.sound;save();home()">${S.sound?"🔊":"🔇"}</button></div></div>`}
+
+function home(){
+ const {r,nx}=rank();const pct=nx?Math.round((S.xp-r[0])/(nx[0]-r[0])*100):100;
+ let h=topbar();
+ h+=`<div class="hero"><h1>Bienvenue, Thomas 👋</h1><p>9 zones à sécuriser, un boss final, tes fiches en flashcards et un parcours d'anglais. Chaque bonne réponse rapporte de l'XP, chaque erreur coûte un cœur.</p>
+ <div class="xpbar"><i style="width:${pct}%"></i></div><div class="xplab"><span>Rang : ${r[1]}</span><span>${nx?`${nx[0]-S.xp} XP avant « ${nx[1]} »`:"Rang maximum atteint"}</span></div></div>`;
+ h+=reviewCard();
+ h+=`<h2 class="sec">Les 9 zones</h2><div class="grid">`;
+ LEVELS.forEach(L=>{const st=S.stars[L.id]||0;const b=S.best[L.id]||0;
+  h+=`<button class="lvl" style="--c:${L.color}" onclick="startLevel(${L.id})"><div class="st">${"★".repeat(st)}<span style="opacity:.25">${"★".repeat(3-st)}</span></div><div class="ic">${L.icon}</div><div class="nm">${L.id}. ${L.name}</div><div class="bs">Boss : ${L.boss} · ${L.qs.length} défis · maîtrise ${levelMastery(L)}%</div><div class="bar"><i style="width:${b}%"></i></div></button>`});
+ h+=`</div><h2 class="sec">Modes de jeu</h2><div class="modes">
+ <button class="mode en" onclick="vHome()"><div>🇬🇧</div><div class="t">Cyber English 🔥 ${streakNow()} j</div><div class="d">Vocabulaire cyber et entretien en anglais, façon Duolingo. ${S.v.learned.length} mots appris.</div></button>
+ <button class="mode" onclick="startBoss()"><div>👑</div><div class="t">Boss final</div><div class="d">25 questions de toutes les zones, 3 cœurs, pas de seconde chance.</div></button>
+ <button class="mode" onclick="startSpeed()"><div>⏱️</div><div class="t">Contre-la-montre</div><div class="d">90 secondes, un maximum de bonnes réponses. Record : ${S.speed}</div></button>
+ <button class="mode" onclick="startWrong()"><div>🩹</div><div class="t">Mes erreurs (${S.wrong.length})</div><div class="d">Rejoue uniquement les questions ratées jusqu'à les maîtriser.</div></button>
+ <button class="mode" onclick="flashHome()"><div>🧠</div><div class="t">Flashcards</div><div class="d">${FLASH.length} questions d'entretien des fiches, avec les réponses.</div></button>
+ </div><h2 class="sec">Badges</h2><div class="badges">${BADGES.map(b=>`<span class="badge ${S.badges.includes(b.id)?"on":""}">${b.n}</span>`).join("")}</div>
+ <h2 class="sec">Sauvegarde</h2><div class="savebox"><button onclick="exportSave()">💾 Exporter (fichier)</button><button onclick="copySave()">📋 Copier le code</button><button onclick="importSave()">📥 Importer</button></div>
+ <div class="foot">Fonctionne sans Internet · progression enregistrée dans ce navigateur · <a href="#" id="rst" style="color:var(--mut)" onclick="askReset();return false">réinitialiser</a></div>`;
+ app.innerHTML=h;window.scrollTo(0,0);
+}
+
+// ---------- moteur de partie ----------
+let G=null;
+function qid(q){return q.q}
+function findQ(id){for(const L of LEVELS)for(const q of L.qs)if(q.q===id)return{q,L};return null}
+function newGame(opts){G=Object.assign({i:0,lives:3,score:0,streak:0,maxStreak:0,answered:false,errors:0},opts);renderQ()}
+function startLevel(id){const L=LEVELS.find(l=>l.id===id);newGame({mode:"level",L,color:L.color,list:shuffle(L.qs).map(q=>({q,L})),title:`${L.icon} ${L.name}`})}
+function startBoss(){let all=[];LEVELS.forEach(L=>L.qs.forEach(q=>all.push({q,L})));newGame({mode:"boss",color:"#f97316",list:shuffle(all).slice(0,25),title:"👑 Boss final"})}
+function startWrong(){const list=S.wrong.map(findQ).filter(Boolean);if(!list.length){toast("Aucune erreur à revoir 🎉");return}newGame({mode:"wrong",color:"#22c55e",list:shuffle(list),lives:99,title:"🩹 Mes erreurs"})}
+function startSpeed(){let all=[];LEVELS.forEach(L=>L.qs.forEach(q=>{if(q.t==="qcm"||q.t==="vf")all.push({q,L})}));newGame({mode:"speed",color:"#facc15",list:shuffle(all),lives:99,title:"⏱️ Contre-la-montre",end:Date.now()+90000});G.tick=setInterval(()=>{const r=Math.max(0,Math.ceil((G.end-Date.now())/1000));const el=$("#tm");if(el)el.textContent=r+" s";if(r<=0){clearInterval(G.tick);finish()}},250)}
+
+function header(){const tot=G.list.length;const pct=Math.round(G.i/tot*100);
+ let h=`<div class="ghead"><button class="back" onclick="quit()">✕</button><div class="prog"><i style="width:${G.mode==="speed"?100:pct}%"></i></div>`;
+ if(G.mode==="speed")h+=`<span class="timer" id="tm">90 s</span><span class="chip">✅ ${G.score}</span>`;
+ else if(G.lives<50)h+=`<span class="hearts">${"❤️".repeat(G.lives)}${"🖤".repeat(3-G.lives)}</span>`;
+ else h+=`<span class="chip">${G.i+1}/${tot}</span>`;
+ h+=`</div>`;
+ if(G.mode==="level"||G.mode==="boss"){const hp=100-Math.round(G.score/tot*100);const name=G.mode==="boss"?"Le Grand Attaquant":G.L.boss;h+=`<div class="boss"><span>👾</span><b style="font-size:14px">${name}</b><div class="hp"><i style="width:${hp}%"></i></div><span class="muted">${G.i+1}/${tot}</span></div>`}
+ return h}
+function quit(){if(G&&G.tick)clearInterval(G.tick);G=null;home()}
+
+function renderQ(){
+ if(G.i>=G.list.length||G.lives<=0){finish();return}
+ if(G.mode==="speed"&&Date.now()>=G.end){finish();return}
+ const {q,L}=G.list[G.i];G.answered=false;G.cur=G.list[G.i];
+ document.documentElement.style.setProperty("--c",G.color);
+ const lab={qcm:"Question à choix",vf:"Vrai ou faux",order:"Remets dans l'ordre",match:"Associe les paires",flash:"Question d'entretien",vtype:"Écris en anglais"}[q.t];
+ let h=`<div id="hd">${header()}</div>`+`<div class="card" id="card"><div class="qtype">${lab} · ${L.icon} ${L.name}</div><div class="qtext">${esc(q.q)}</div><div id="zone"></div><div class="fb" id="fb"></div><div class="actions" id="act"></div></div>`;
+ app.innerHTML=h;
+ ({qcm:rQcm,vf:rVf,order:rOrder,match:rMatch,flash:rFlash,vtype:rVtype})[q.t](q);
+}
+function act(html){$("#act").innerHTML=html}
+function rQcm(q){G.opts=shuffle(q.o.map((t,i)=>({t,i})));G.pick=null;
+ $("#zone").innerHTML=`<div class="opts">${G.opts.map((o,k)=>`<button class="opt" data-k="${k}" onclick="pickQ(${k})"><span class="k">${k+1}</span>${esc(o.t)}</button>`).join("")}</div>`;
+ act(`<button class="btn" id="val" disabled onclick="valQcm()">Valider</button>`)}
+function pickQ(k){if(G.answered)return;G.pick=k;document.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel",+b.dataset.k===k));$("#val").disabled=false}
+function valQcm(){if(G.pick==null||G.answered)return;const ok=G.opts[G.pick].i===G.cur.q.a;
+ document.querySelectorAll(".opt").forEach(b=>{const o=G.opts[+b.dataset.k];b.disabled=true;if(o.i===G.cur.q.a)b.classList.add("good");else if(+b.dataset.k===G.pick)b.classList.add("bad")});result(ok)}
+function rVf(q){G.pick=null;$("#zone").innerHTML=`<div class="vf"><button class="opt" data-v="1" onclick="pickV(true)">✅ Vrai</button><button class="opt" data-v="0" onclick="pickV(false)">❌ Faux</button></div>`;act("")}
+function pickV(v){if(G.answered)return;const ok=v===G.cur.q.a;document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const bv=b.dataset.v==="1";if(bv===G.cur.q.a)b.classList.add("good");else if(bv===v)b.classList.add("bad")});result(ok)}
+function rOrder(q){G.pool=shuffle(q.items.map((t,i)=>({t,i})));while(q.items.length>1&&G.pool.every((p,k)=>p.i===k))G.pool=shuffle(G.pool);G.built=[];drawOrder()}
+function drawOrder(){const q=G.cur.q;
+ $("#zone").innerHTML=`<div class="order-built">${G.built.length?G.built.map((p,k)=>`<button class="tok" data-i="${p.i}" onclick="unOrder(${k})"><span>${k+1}</span>${esc(p.t)}</button>`).join(""):`<span class="muted">Clique les éléments ci-dessous dans le bon ordre…</span>`}</div><div class="order-pool">${G.pool.map((p,k)=>`<button class="tok" onclick="addOrder(${k})">${esc(p.t)}</button>`).join("")}</div>`;
+ act(`<button class="btn ghost" onclick="G.pool=G.pool.concat(G.built);G.built=[];drawOrder()">Recommencer</button><button class="btn" ${G.pool.length?"disabled":""} onclick="valOrder()">Valider</button>`)}
+function addOrder(k){if(G.answered)return;G.built.push(G.pool.splice(k,1)[0]);drawOrder()}
+function unOrder(k){if(G.answered)return;G.pool.push(G.built.splice(k,1)[0]);drawOrder()}
+function valOrder(){if(G.answered)return;const ok=G.built.every((p,k)=>p.i===k);
+ document.querySelectorAll(".order-built .tok").forEach((b,k)=>{b.disabled=true;b.classList.add(+b.dataset.i===k?"good":"bad")});
+ document.querySelectorAll(".order-pool .tok").forEach(b=>b.disabled=true);
+ if(!ok)G.extra=`<div style="margin-top:8px"><b style="display:inline;font-size:15px">Bon ordre :</b> ${G.cur.q.items.map((t,k)=>`${k+1}. ${esc(t)}`).join(" → ")}</div>`;
+ result(ok)}
+function rMatch(q){G.L1=shuffle(q.pairs.map((p,i)=>({t:p[0],i})));G.R1=shuffle(q.pairs.map((p,i)=>({t:p[1],i})));G.links={};G.selL=null;G.colors=["#60a5fa","#f472b6","#34d399","#facc15","#a78bfa","#fb923c"];drawMatch()}
+function drawMatch(){const used=Object.values(G.links);
+ const colOf=li=>G.colors[Object.keys(G.links).indexOf(String(li))%6];
+ $("#zone").innerHTML=`<div class="match"><div class="col">${G.L1.map(l=>{const c=G.links[l.i]!=null?colOf(l.i):null;return `<button class="tok ${G.selL===l.i?"sel":""}" data-l="${l.i}" style="${c?`border-color:${c}`:""}" onclick="selL(${l.i})">${esc(l.t)}</button>`}).join("")}</div><div class="col">${G.R1.map(r=>{const li=Object.keys(G.links).find(k=>G.links[k]===r.i);const c=li!=null?colOf(li):null;return `<button class="tok" data-r="${r.i}" style="${c?`border-color:${c}`:""}" onclick="selR(${r.i})">${esc(r.t)}</button>`}).join("")}</div></div><p class="muted">Clique un élément à gauche, puis sa réponse à droite. Reclique pour défaire.</p>`;
+ act(`<button class="btn" ${Object.keys(G.links).length<G.L1.length?"disabled":""} onclick="valMatch()">Valider</button>`)}
+function selL(i){if(G.answered)return;if(G.links[i]!=null){delete G.links[i];G.selL=null}else G.selL=i;drawMatch()}
+function selR(r){if(G.answered||G.selL==null)return;for(const k in G.links)if(G.links[k]===r)delete G.links[k];G.links[G.selL]=r;G.selL=null;drawMatch()}
+function valMatch(){if(G.answered)return;const P=G.cur.q.pairs;let ok=true;
+ document.querySelectorAll("[data-l]").forEach(b=>{const li=+b.dataset.l;const good=P[G.links[li]][1].trim()===P[li][1].trim();b.disabled=true;b.style.borderColor="";b.classList.add(good?"good":"bad");if(!good)ok=false});
+ document.querySelectorAll("[data-r]").forEach(b=>b.disabled=true);
+ if(!ok)G.extra=`<div style="margin-top:8px"><b style="display:inline;font-size:15px">Bonnes paires :</b> ${P.map(p=>`${esc(p[0])} → ${esc(p[1].trim())}`).join(" · ")}</div>`;
+ result(ok)}
+
+function result(ok,qual){G.answered=true;const q=G.cur.q;const id=qid(q);const sid=G.cur.id||("q:"+q.q);const isQ=sid.startsWith("q:");
+ srsGrade(sid,qual!=null?qual:(ok?2:0));
+ if(G.mode==="review"&&!ok&&!G.requeued[sid]){G.requeued[sid]=1;G.list.push(sid.startsWith("w:")?toItem(universe().find(x=>x.id===sid)):Object.assign({},G.cur))}
+ if(ok){G.score++;G.streak++;G.maxStreak=Math.max(G.maxStreak,G.streak);const gain=10+Math.min(G.streak-1,5)*2;S.xp+=gain;
+  if(isQ&&(G.mode==="wrong"||S.wrong.includes(id))){if(S.wrong.includes(id)){S.wrong=S.wrong.filter(x=>x!==id);S.fixed++;if(S.fixed>=5)award("fix")}}
+  if(G.streak>=3)toast(`🔥 Combo x${G.streak} · +${gain} XP`);if(G.streak>=5)award("combo5");beep(true)}
+ else{G.streak=0;G.errors++;if(G.lives<50)G.lives--;if(isQ&&!S.wrong.includes(id))S.wrong.push(id);beep(false);$("#card").classList.add("shake")}
+ save();
+ $("#hd").innerHTML=header();
+ const fb=$("#fb");fb.className="fb show "+(ok?"ok":"ko");
+ const nc=S.r.cards[sid];const nxt=nc?(nc.d-dayNum()):0;const when=`<div class="muted" style="margin-top:6px">Prochaine révision : ${nxt<=0?"aujourd'hui":nxt===1?"demain":"dans "+nxt+" jours"} · maîtrise ${nc?nc.b:0}/7</div>`;
+ fb.innerHTML=`<b>${q.t==="flash"?(ok?"Noté !":"On la revoit bientôt"):ok?["Bien joué !","Exact !","Parfait !","Correct !"][Math.floor(Math.random()*4)]:"Pas tout à fait…"}</b>${esc(q.e)}${G.extra||""}${when}`;G.extra="";
+ if(q.say&&canSpeak())say(q.say);
+ if(G.mode==="speed"){setTimeout(()=>{if(G){G.i++;renderQ()}},ok?600:1600);act("");return}
+ act(`<button class="btn" id="nx" onclick="G.i++;renderQ()">${G.lives<=0?"Voir le résultat":"Continuer →"}</button>`);setTimeout(()=>{const n=$("#nx");n&&n.focus()},50)}
+
+function finish(){if(G.tick)clearInterval(G.tick);const tot=G.list.length;let h=`<div class="card end">`;
+ if(G.mode==="speed"){if(G.score>S.speed){S.speed=G.score}if(G.score>=15)award("speed");save();
+  h+=`<div class="big">⏱️</div><h2>${G.score} bonnes réponses</h2><p class="muted">Record : ${S.speed} · ${G.errors} erreur(s)</p>`}
+ else if(G.mode==="review"){bumpReview();save();const st=srsStats();const acc=Math.round(G.score/Math.max(1,G.i)*100);h+=`<div class="big">🧠</div><h2>Révision terminée</h2><p class="muted">${G.i} réponses · ${acc}% de réussite · série ${S.r.days} j</p><p class="muted">Reste aujourd'hui : ${st.dueN} · demain : ${st.fc[0]} · maîtrise ${st.mastered}/${st.total}</p>`}
+ else if(G.mode==="wrong"){h+=`<div class="big">🩹</div><h2>${G.score}/${tot} corrigées</h2><p class="muted">Il reste ${S.wrong.length} question(s) à revoir.</p>`}
+ else{const p=Math.round(G.score/tot*100);const dead=G.lives<=0;
+  const st=dead?0:p>=90?3:p>=70?2:p>=50?1:0;
+  if(G.mode==="level"){const id=G.L.id;S.stars[id]=Math.max(S.stars[id]||0,st);S.best[id]=Math.max(S.best[id]||0,dead?Math.round(G.score/tot*100):p);if(!dead)S.xp+=st*20;
+   if(!dead)award("first");if(!dead&&G.errors===0)award("perfect");if(LEVELS.every(L=>(S.stars[L.id]||0)>=1))award("all1");if(totalStars()>=27)award("all3")}
+  if(G.mode==="boss"&&!dead&&p>=70){S.xp+=150;award("boss")}save();
+  h+=dead?`<div class="big">💀</div><h2>${G.mode==="boss"?"Le Grand Attaquant":G.L.boss} t'a eu…</h2><p class="muted">${G.score} bonne(s) réponse(s) avant de tomber. Relis la fiche et retente !</p>`
+   :`<div class="big">${st===3?"🏆":st>=1?"🎉":"📚"}</div><h2>${st>=1?(G.mode==="boss"?"Boss final vaincu !":G.L.boss+" vaincu !"):"Presque !"}</h2><div class="stars">${"★".repeat(st)}<span style="opacity:.2">${"★".repeat(3-st)}</span></div><p class="muted">${G.score}/${tot} · ${p}% · meilleur combo x${G.maxStreak}${st?` · +${st*20} XP bonus`:""}</p>`}
+ h+=`<div class="row"><button class="btn ghost" onclick="home()">Retour à la carte</button><button class="btn" onclick="${G.mode==="level"?`startLevel(${G.L.id})`:G.mode==="boss"?"startBoss()":G.mode==="speed"?"startSpeed()":G.mode==="review"?"startReview(true)":"startWrong()"}">${G.mode==="review"?"Continuer":"Rejouer"}</button></div></div>`;
+ app.innerHTML=topbar()+h;G=null}
+
+// ---------- flashcards ----------
+let F=null;
+function flashHome(){F={filter:0};drawFlashList()}
+function drawFlashList(){const list=FLASH.filter(c=>!F.filter||c.lvl===F.filter);F.deck=shuffle(list);F.k=0;F.known=0;drawFlash()}
+function drawFlash(){document.documentElement.style.setProperty("--c","#60a5fa");
+ let h=`<div class="ghead"><button class="back" onclick="home()">✕</button><div class="prog"><i style="width:${Math.round(F.k/F.deck.length*100)}%"></i></div><span class="chip">${Math.min(F.k+1,F.deck.length)}/${F.deck.length}</span></div>`;
+ h+=`<div class="sel-row"><button class="${!F.filter?"on":""}" onclick="F.filter=0;drawFlashList()">Toutes</button>${LEVELS.map(L=>`<button class="${F.filter===L.id?"on":""}" onclick="F.filter=${L.id};drawFlashList()">${L.icon} ${L.name}</button>`).join("")}</div>`;
+ if(F.k>=F.deck.length){h+=`<div class="card end"><div class="big">🧠</div><h2>Paquet terminé</h2><p class="muted">${F.known}/${F.deck.length} réponses connues.</p><div class="row"><button class="btn ghost" onclick="home()">Retour</button><button class="btn" onclick="drawFlashList()">Recommencer</button></div></div>`;app.innerHTML=h;return}
+ const c=F.deck[F.k];const L=LEVELS.find(l=>l.id===c.lvl);
+ h+=`<div class="flip" id="fl" onclick="this.classList.toggle('on')"><div class="in"><div class="face front"><div class="lab">${L.icon} ${L.name} · question</div><div class="tx">${esc(c.q)}</div><div class="muted" style="margin-top:16px">Touche la carte (ou Espace) pour voir la réponse</div></div><div class="face back"><div class="lab">Réponse</div><div class="tx">${esc(c.a)}</div></div></div></div>
+ <div class="actions" style="justify-content:center"><button class="btn ghost" onclick="nextFlash(false)">🔁 À revoir</button><button class="btn" onclick="nextFlash(true)">✅ Je savais</button></div>`;
+ app.innerHTML=h}
+function nextFlash(k){srsGrade("f:"+F.deck[F.k].q,k?2:0);if(k){F.known++;S.xp+=3}S.flash++;if(S.flash>=30)award("flash");save();F.k++;drawFlash()}
+
+document.addEventListener("keydown",e=>{
+ if(F&&$("#fl")&&!G){if(e.key===" "){e.preventDefault();$("#fl").classList.toggle("on")}if(e.key==="ArrowRight")nextFlash(true);if(e.key==="ArrowLeft")nextFlash(false);return}
+ if(V&&V.cur&&!G){const x=V.cur;if(x.t==="choice"&&!V.ans&&/^[1-4]$/.test(e.key))vPick(+e.key-1);if(e.key==="Enter"&&document.activeElement.id!=="inp"){e.preventDefault();if(V.ans||x.t==="intro"){const n=$("#nx");n&&n.click()}else if(x.t==="choice")vValChoice()}return}
+ if(!G||!G.cur)return;const t=G.cur.q.t;
+ if(t==="flash"&&!G.answered){if(e.key===" "||e.key==="Enter"){e.preventDefault();revealFlash();return}if(G.revealed&&/^[1-4]$/.test(e.key)){gradeFlash(+e.key-1);return}}
+ if(!G.answered&&t==="qcm"&&/^[1-4]$/.test(e.key)){pickQ(+e.key-1)}
+ if(!G.answered&&t==="vf"){if(e.key==="v"||e.key==="1")pickV(true);if(e.key==="f"||e.key==="2")pickV(false)}
+ if(e.key==="Enter"){e.preventDefault();if(G.answered){const n=$("#nx");n&&n.click()}else if(t==="qcm")valQcm()}
+});
+// ================= MODE ANGLAIS (façon Duolingo) =================
+S.v = Object.assign({done:{}, learned:[], seen:[], days:0, last:"", best:0}, S.v||{});
+let V=null;
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
+function lev(a,b){const m=[];for(let i=0;i<=b.length;i++)m[i]=[i];for(let j=0;j<=a.length;j++)m[0][j]=j;for(let i=1;i<=b.length;i++)for(let j=1;j<=a.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(b[i-1]===a[j-1]?0:1));return m[b.length][a.length]}
+let VOICE=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();VOICE=vs.find(v=>/^en[-_]US/i.test(v.lang)&&v.localService)||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const canSpeak=()=>{try{return "speechSynthesis" in window && typeof SpeechSynthesisUtterance!=="undefined"}catch(e){return false}};
+function say(t,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(!VOICE)pickVoice();u.lang=(VOICE&&VOICE.lang)||"en-US";if(VOICE)u.voice=VOICE;u.rate=slow?.7:.95;speechSynthesis.speak(u)}catch(e){}}
+const spk=(t)=>canSpeak()?`<button class="spk" onclick="event.stopPropagation();say(${JSON.stringify(t).replace(/"/g,"&quot;")})">🔊</button>`:"";
+function today(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function yesterday(){const d=new Date(Date.now()-864e5);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function streakNow(){return (S.v.last===today()||S.v.last===yesterday())?S.v.days:0}
+function bumpStreak(){const t=today();if(S.v.last===t)return;S.v.days=(S.v.last===yesterday())?S.v.days+1:1;S.v.last=t;S.v.best=Math.max(S.v.best,S.v.days);if(S.v.days>=3)award("streak3");toast(`🔥 Série : ${S.v.days} jour${S.v.days>1?"s":""} !`)}
+function lessonsOf(u){const ws=u.words.map(w=>Object.assign([...w],{u:u.id}));return [{k:`u${u.id}l1`,n:"Leçon 1",w:ws.slice(0,6),ic:"📗"},{k:`u${u.id}l2`,n:"Leçon 2",w:ws.slice(6),ic:"📘"},{k:`u${u.id}r`,n:"Révision",w:ws,ic:"⭐",rev:true}]}
+function allNodes(){const out=[];VOCAB.forEach(u=>lessonsOf(u).forEach(l=>out.push(Object.assign({u},l))));return out}
+function unlocked(k){const n=allNodes();const i=n.findIndex(x=>x.k===k);return i===0||!!S.v.done[n[i-1].k]}
+
+function vHome(){G=null;F=null;V=null;document.documentElement.style.setProperty("--c","#22c55e");
+ const nodes=allNodes();const doneN=nodes.filter(n=>S.v.done[n.k]).length;
+ let h=topbar()+`<div class="ghead"><button class="back" onclick="home()">✕</button><div class="prog"><i style="width:${Math.round(doneN/nodes.length*100)}%;background:#22c55e"></i></div><span class="chip">🔥 <b>${streakNow()}</b> j</span><span class="chip">📖 <b>${S.v.learned.length}</b> mots</span></div>`;
+ h+=`<div class="hero" style="background:linear-gradient(135deg,#166534,#0e7490)"><h1>🇬🇧 Cyber English</h1><p>Le vocabulaire de la cybersécurité et de l'entretien en anglais. Une leçon par jour pour garder ta série 🔥. ${canSpeak()?"Clique 🔊 pour entendre la prononciation.":"(La voix anglaise n'est pas disponible dans ce navigateur : les exercices d'écoute sont remplacés.)"}</p></div>`;
+ h+=`<div class="modes" style="margin-bottom:6px"><button class="mode" onclick="vPractice()"><div>🎯</div><div class="t">Entraînement libre</div><div class="d">12 exercices sur les mots déjà appris.</div></button><button class="mode" onclick="vSentences()"><div>🧩</div><div class="t">Phrases d'entretien</div><div class="d">Reconstruis ${SENTENCES.length} phrases utiles pour te présenter.</div></button><button class="mode" onclick="vLexicon()"><div>📒</div><div class="t">Lexique</div><div class="d">Les ${VOCAB.reduce((a,u)=>a+u.words.length,0)} mots, avec la prononciation.</div></button></div>`;
+ VOCAB.forEach((u,ui)=>{h+=`<h2 class="sec">${u.icon} Unité ${u.id} · ${u.name}</h2><div class="path">`;
+  lessonsOf(u).forEach((l,li)=>{const ok=S.v.done[l.k],open=unlocked(l.k);const off=["0","60px","-60px"][(li+ui)%3];
+   h+=`<button class="node ${ok?"ok":open?"open":"lock"}" style="margin-left:${off}" ${open?`onclick="vStart('${l.k}')"`:""}><span class="nb">${ok?"✓":open?l.ic:"🔒"}</span><span class="nl">${l.n}</span></button>`});
+  h+=`</div>`});
+ app.innerHTML=h;window.scrollTo(0,0)}
+
+function vLexicon(){let h=topbar()+`<div class="ghead"><button class="back" onclick="vHome()">←</button><b>📒 Lexique</b></div>`;
+ VOCAB.forEach(u=>{h+=`<h2 class="sec">${u.icon} ${u.name}</h2><div class="card" style="padding:8px 14px">`+u.words.map(w=>`<div class="lexrow">${spk(w[0])}<div><b>${esc(w[0])}</b> <span class="muted">· ${esc(w[1])}</span><div class="muted" style="font-size:13px">${esc(w[2])}</div></div></div>`).join("")+`</div>`});
+ app.innerHTML=h;window.scrollTo(0,0)}
+
+// ---------- génération des exercices ----------
+const pool=()=>VOCAB.flatMap(u=>u.words.map(w=>Object.assign([...w],{u:u.id})));
+function distract(w,field,n){const same=VOCAB.find(u=>u.id===w.u).words.filter(x=>x[0]!==w[0]);let c=shuffle(same).map(x=>x[field]);if(c.length<n)c=c.concat(shuffle(pool().filter(x=>x[0]!==w[0])).map(x=>x[field]));return [...new Set(c)].filter(x=>x!==w[field]).slice(0,n)}
+function blank(w){const re=new RegExp(w[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i");return w[2].replace(re,"_____")}
+function mkEx(w,type){
+ if(type==="listen"&&!canSpeak())type="en2fr";
+ switch(type){
+  case "intro":return{t:"intro",w};
+  case "en2fr":return{t:"choice",w,q:`Que signifie « ${w[0]} » ?`,say:w[0],o:shuffle([w[1],...distract(w,1,3)]),a:w[1]};
+  case "fr2en":return{t:"choice",w,q:`Comment dit-on « ${w[1]} » en anglais ?`,o:shuffle([w[0],...distract(w,0,3)]),a:w[0],sayAns:true};
+  case "listen":return{t:"choice",w,q:"Écoute et choisis le mot entendu",listen:w[0],o:shuffle([w[0],...distract(w,0,3)]),a:w[0]};
+  case "fill":return{t:"choice",w,q:"Complète la phrase :",sentence:blank(w),tr:w[3],o:shuffle([w[0],...distract(w,0,3)]),a:w[0],sayFull:w[2]};
+  case "type":return{t:"type",w,q:`Écris en anglais : « ${w[1]} »`};
+ }}
+function mkPairs(ws){return{t:"pairs",ws:shuffle(ws).slice(0,5)}}
+function mkBuild(s){const words=s[1].replace(/[.,!?]/g,"").split(" ");const extra=shuffle(pool().map(w=>w[0]).filter(x=>!x.includes(" ")&&!words.map(norm).includes(norm(x)))).slice(0,3);return{t:"build",s,tiles:shuffle([...words,...extra])}}
+
+function buildLesson(words,rev){const ex=[];const fresh=words.filter(w=>!S.v.seen.includes(w[0]));
+ if(!rev)fresh.forEach(w=>{ex.push(mkEx(w,"intro"));ex.push(mkEx(w,Math.random()<.5?"en2fr":"fr2en"))});
+ const kinds=["fr2en","en2fr","listen","fill","type","fill","type","listen"];
+ shuffle(words).forEach((w,i)=>ex.push(mkEx(w,kinds[i%kinds.length])));
+ const body=ex.filter(e=>e.t!=="intro");const intros=ex.filter(e=>e.t==="intro");
+ let out=[];
+ if(!rev){words.forEach(w=>{const it=intros.find(e=>e.w[0]===w[0]);if(it)out.push(it);const first=body.findIndex(e=>e.w&&e.w[0]===w[0]);if(first>=0)out.push(body.splice(first,1)[0])});out=out.concat(shuffle(body))}else out=shuffle(body);
+ out.splice(Math.min(out.length,Math.floor(out.length/2)),0,mkPairs(words));
+ if(rev){out.push(mkPairs(words.slice(6)));const s=shuffle(SENTENCES).slice(0,2).map(mkBuild);out.splice(3,0,s[0]);out.push(s[1])}
+ return out}
+
+function vStart(k){const n=allNodes().find(x=>x.k===k);V={k,u:n.u,words:n.w,list:buildLesson(n.w,n.rev),i:0,hearts:5,ok:0,tot:0,redo:[],title:`${n.u.icon} ${n.u.name} · ${n.n}`};vRender()}
+function vPractice(){const learned=pool().filter(w=>S.v.learned.includes(w[0]));if(learned.length<6){toast("Termine d'abord une leçon 📗");return}
+ const ws=shuffle(learned).slice(0,10);const kinds=["fr2en","listen","type","fill","en2fr","type"];const list=ws.map((w,i)=>mkEx(w,kinds[i%kinds.length]));list.splice(5,0,mkPairs(ws));list.push(mkBuild(shuffle(SENTENCES)[0]));
+ V={k:null,practice:true,list,i:0,hearts:5,ok:0,tot:0,redo:[],title:"🎯 Entraînement libre"};vRender()}
+function vSentences(){V={k:null,practice:true,list:shuffle(SENTENCES).slice(0,8).map(mkBuild),i:0,hearts:5,ok:0,tot:0,redo:[],title:"🧩 Phrases d'entretien"};vRender()}
+
+// ---------- rendu ----------
+function vHead(){const pct=Math.round(V.i/(V.list.length)*100);return `<div class="ghead"><button class="back" onclick="vHome()">✕</button><div class="prog"><i style="width:${pct}%;background:#22c55e"></i></div><span class="hearts">${"💚".repeat(V.hearts)}${"🤍".repeat(5-V.hearts)}</span></div>`}
+function vRender(){document.documentElement.style.setProperty("--c","#22c55e");
+ if(V.i>=V.list.length&&V.redo.length){V.list=V.list.concat(V.redo);V.redo=[];toast("🔁 On revoit tes erreurs")}
+ if(V.i>=V.list.length||V.hearts<=0){vEnd();return}
+ const e=V.list[V.i];V.ans=false;V.cur=e;let h=vHead()+`<div class="card" id="card">`;
+ if(e.t==="intro"){const w=e.w;h+=`<div class="qtype">Nouveau mot</div><div class="newword">${spk(w[0])}<span>${esc(w[0])}</span></div><div class="qtext" style="font-size:18px;margin:6px 0 14px;color:#86efac">${esc(w[1])}</div><div class="ex">“${esc(w[2])}” ${spk(w[2])}<div class="muted">${esc(w[3])}</div></div></div><div class="actions"><button class="btn" id="nx" onclick="vSeen()">Compris →</button></div>`;app.innerHTML=h;if(canSpeak())setTimeout(()=>say(w[0]),250);return}
+ if(e.t==="choice"){h+=`<div class="qtype">${e.listen?"Écoute":e.sentence?"Complète":"Traduis"}</div><div class="qtext">${esc(e.q)} ${e.say?spk(e.say):""}</div>`;
+  if(e.listen)h+=`<div style="display:flex;gap:10px;margin-bottom:16px"><button class="bigspk" onclick="say(${JSON.stringify(e.listen).replace(/"/g,"&quot;")})">🔊</button><button class="bigspk small" onclick="say(${JSON.stringify(e.listen).replace(/"/g,"&quot;")},true)">🐢</button></div>`;
+  if(e.sentence)h+=`<div class="ex" style="font-size:18px">${esc(e.sentence)}<div class="muted">${esc(e.tr)}</div></div>`;
+  h+=`<div class="opts" style="margin-top:12px">${e.o.map((o,k)=>`<button class="opt" data-k="${k}" onclick="vPick(${k})"><span class="k">${k+1}</span>${esc(o)}</button>`).join("")}</div>`}
+ if(e.t==="type"){h+=`<div class="qtype">Écris</div><div class="qtext">${esc(e.q)}</div><input id="inp" class="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tape ta réponse en anglais…" onkeydown="if(event.key==='Enter'){event.preventDefault();event.stopPropagation();vCheckType()}">`}
+ if(e.t==="pairs"){V.L=shuffle(e.ws.map((w,i)=>({t:w[0],i})));V.R=shuffle(e.ws.map((w,i)=>({t:w[1],i})));V.sel=null;V.matched=[];h+=`<div class="qtype">Associe les paires</div><div class="qtext">Relie chaque mot anglais à sa traduction</div><div id="pz"></div>`}
+ if(e.t==="build"){V.built=[];V.tiles=e.tiles.map((t,i)=>({t,i}));h+=`<div class="qtype">Traduis la phrase</div><div class="qtext">${esc(e.s[0])}</div><div id="bz"></div>`}
+ h+=`<div class="fb" id="fb"></div></div><div class="actions" id="act"></div>`;app.innerHTML=h;
+ if(e.t==="choice"){if(e.listen)setTimeout(()=>say(e.listen),300);$("#act").innerHTML=`<button class="btn ghost" onclick="vSkip()">Passer</button><button class="btn" id="val" disabled onclick="vValChoice()">Valider</button>`;V.pick=null}
+ if(e.t==="type"){$("#act").innerHTML=`<button class="btn ghost" onclick="vSkip()">Je ne sais pas</button><button class="btn" onclick="vCheckType()">Valider</button>`;setTimeout(()=>{const i=$("#inp");i&&i.focus()},50)}
+ if(e.t==="pairs")vDrawPairs();
+ if(e.t==="build")vDrawBuild()}
+function vSeen(){const w=V.cur.w;if(!S.v.seen.includes(w[0]))S.v.seen.push(w[0]);save();V.i++;vRender()}
+function vPick(k){if(V.ans)return;V.pick=k;document.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel",+b.dataset.k===k));$("#val").disabled=false}
+function vValChoice(){if(V.ans||V.pick==null)return;const e=V.cur;const ok=e.o[V.pick]===e.a;document.querySelectorAll(".opt").forEach(b=>{const o=e.o[+b.dataset.k];b.disabled=true;if(o===e.a)b.classList.add("good");else if(+b.dataset.k===V.pick)b.classList.add("bad")});vResult(ok,e.a,e.sayFull||(e.sayAns||e.listen?e.a:null))}
+function vSkip(){if(V.ans)return;const e=V.cur;vResult(false,e.t==="type"?e.w[0]:e.a,e.t==="type"?e.w[0]:null)}
+function vCheckType(){if(V.ans)return;const e=V.cur;const v=norm($("#inp").value);if(!v)return;const good=norm(e.w[0]);const d=lev(v,good);const ok=v===good||(good.length>=5&&d===1);$("#inp").disabled=true;$("#inp").classList.add(ok?"good":"bad");vResult(ok,e.w[0],e.w[0],ok&&v!==good?"Petite faute de frappe, on te la compte juste 😉":"")}
+function vDrawPairs(){const e=V.cur;$("#pz").innerHTML=`<div class="match"><div class="col">${V.L.map(l=>`<button class="tok ${V.matched.includes(l.i)?"good done":""} ${V.sel&&V.sel.s==="L"&&V.sel.i===l.i?"sel":""}" ${V.matched.includes(l.i)?"disabled":""} onclick="vTap('L',${l.i})">${esc(l.t)}</button>`).join("")}</div><div class="col">${V.R.map(r=>`<button class="tok ${V.matched.includes(r.i)?"good done":""} ${V.sel&&V.sel.s==="R"&&V.sel.i===r.i?"sel":""}" ${V.matched.includes(r.i)?"disabled":""} onclick="vTap('R',${r.i})">${esc(r.t)}</button>`).join("")}</div></div>`}
+function vTap(side,i){if(V.ans)return;if(side==="L"&&canSpeak())say(V.cur.ws[i][0]);
+ if(!V.sel||V.sel.s===side){V.sel={s:side,i};vDrawPairs();return}
+ if(V.sel.i===i){V.matched.push(i);V.sel=null;beep(true);vDrawPairs();if(V.matched.length===V.cur.ws.length){V.tot++;V.ok++;V.ans=true;S.xp+=5;V.cur.ws.forEach(w=>{if(!S.v.learned.includes(w[0]))S.v.learned.push(w[0])});save();const fb=$("#fb");fb.className="fb show ok";fb.innerHTML="<b>Toutes les paires trouvées !</b>";$("#act").innerHTML=`<button class="btn" id="nx" onclick="V.i++;vRender()">Continuer →</button>`}}
+ else{V.sel=null;beep(false);const c=$("#card");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");V.hearts--;V.pairErr=true;app.querySelector(".hearts").innerHTML=`${"💚".repeat(V.hearts)}${"🤍".repeat(5-V.hearts)}`;if(V.hearts<=0){setTimeout(vEnd,500);return}vDrawPairs()}}
+function vDrawBuild(){const e=V.cur;$("#bz").innerHTML=`<div class="order-built" style="flex-direction:row;flex-wrap:wrap;min-height:64px">${V.built.length?V.built.map((t,k)=>`<button class="tok" onclick="vUnTile(${k})">${esc(t.t)}</button>`).join(""):`<span class="muted">Touche les mots dans l'ordre…</span>`}</div><div class="order-pool">${V.tiles.map((t,k)=>`<button class="tok" onclick="vAddTile(${k})">${esc(t.t)}</button>`).join("")}</div>`;
+ $("#act").innerHTML=`<button class="btn ghost" onclick="vSkip2()">Je ne sais pas</button><button class="btn" ${V.built.length?"":"disabled"} onclick="vValBuild()">Valider</button>`}
+function vAddTile(k){if(V.ans)return;const t=V.tiles.splice(k,1)[0];V.built.push(t);if(canSpeak())say(t.t);vDrawBuild()}
+function vUnTile(k){if(V.ans)return;V.tiles.push(V.built.splice(k,1)[0]);vDrawBuild()}
+function vSkip2(){if(V.ans)return;vResult(false,V.cur.s[1],V.cur.s[1])}
+function vValBuild(){if(V.ans)return;const got=norm(V.built.map(t=>t.t).join(" "));const ok=got===norm(V.cur.s[1]);document.querySelectorAll("#bz .tok").forEach(b=>b.disabled=true);vResult(ok,V.cur.s[1],V.cur.s[1])}
+function vResult(ok,answer,speak,note){V.ans=true;V.tot++;const e=V.cur;
+ if(e.w)srsGrade("w:"+e.w[0],ok?2:0);
+ if(ok){V.ok++;S.xp+=8;beep(true);if(e.w&&!S.v.learned.includes(e.w[0]))S.v.learned.push(e.w[0])}
+ else{V.hearts--;beep(false);V.redo.push(e.t==="build"?mkBuild(e.s):e.w?mkEx(e.w,e.t==="type"?"type":(Math.random()<.5?"fr2en":"en2fr")):e);const c=$("#card");c.classList.add("shake")}
+ save();if(speak&&canSpeak())say(speak);
+ app.querySelector(".hearts").innerHTML=`${"💚".repeat(Math.max(0,V.hearts))}${"🤍".repeat(5-Math.max(0,V.hearts))}`;
+ const fb=$("#fb");fb.className="fb show "+(ok?"ok":"ko");
+ fb.innerHTML=ok?`<b>${["Excellent !","Bravo !","Nice!","Great job!","Parfait !"][Math.floor(Math.random()*5)]}</b>${note?esc(note)+"<br>":""}${e.w?`<span class="muted">${esc(e.w[0])} = ${esc(e.w[1])}</span>`:""}`:`<b>Bonne réponse :</b> ${esc(answer)}${e.w?`<div class="muted">${esc(e.w[0])} = ${esc(e.w[1])}</div>`:""}<div class="muted" style="margin-top:4px">On la reverra en fin de leçon.</div>`;
+ $("#act").innerHTML=`<button class="btn" id="nx" onclick="V.i++;vRender()">${V.hearts<=0?"Voir le résultat":"Continuer →"}</button>`;setTimeout(()=>{const n=$("#nx");n&&n.focus()},50)}
+function vEnd(){const acc=V.tot?Math.round(V.ok/V.tot*100):100;const dead=V.hearts<=0;let h=`<div class="card end">`;
+ if(dead){h+=`<div class="big">💔</div><h2>Plus de cœurs…</h2><p class="muted">${V.ok} bonne(s) réponse(s). Recommence la leçon, ça rentre à force de répéter !</p>`}
+ else{if(V.k){S.v.done[V.k]=true;S.xp+=30}bumpStreak();if(acc===100)award("vperfect");if(Object.keys(S.v.done).length>=allNodes().length)award("english");if(S.v.learned.length>=60)award("words60");save();
+  h+=`<div class="big">${acc===100?"🏆":"🎉"}</div><h2>${V.k?"Leçon terminée !":"Session terminée !"}</h2><p class="muted">Précision ${acc}% · ${V.ok}/${V.tot} · ${S.v.learned.length} mots appris · 🔥 ${S.v.days} jour(s)</p>`}
+ save();h+=`<div class="row"><button class="btn ghost" onclick="vHome()">Retour au parcours</button>${V.k?`<button class="btn" onclick="vStart('${V.k}')">Refaire</button>`:""}</div></div>`;app.innerHTML=topbar()+h;V=null}
+
+// ================= RÉVISION INTELLIGENTE (répétition espacée) =================
+const INT=[0,1,3,7,16,35,80,180]; // jours avant la prochaine révision, par niveau de maîtrise
+function dayNum(t){const d=t?new Date(t):new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)}
+S.r=Object.assign({cards:{},newDay:0,newToday:0,perDay:15,size:30,days:0,last:0,best:0,log:{}},S.r||{});
+(function migrate(){const t=dayNum();let ch=false;
+ (S.wrong||[]).forEach(q=>{const id="q:"+q;if(!S.r.cards[id]){S.r.cards[id]={b:1,d:t,r:1,l:1,s:t};ch=true}});
+ ((S.v&&S.v.learned)||[]).forEach(w=>{const id="w:"+w;if(!S.r.cards[id]){S.r.cards[id]={b:2,d:t,r:1,l:0,s:t};ch=true}});
+ if(ch)save()})();
+function srsGrade(id,q){if(!id)return;const t=dayNum();if(S.r.newDay!==t){S.r.newDay=t;S.r.newToday=0}
+ let c=S.r.cards[id];if(!c){c={b:0,r:0,l:0};S.r.newToday++}
+ if(q===0){c.b=1;c.l++;c.d=t}
+ else{c.b=Math.min(7,q===1?Math.max(1,c.b):q===2?c.b+1:c.b+2);c.d=t+(q===1?Math.max(1,Math.round(INT[c.b]/2)):INT[c.b])}
+ c.r++;c.s=t;S.r.cards[id]=c;S.r.log[t]=(S.r.log[t]||0)+1;save()}
+function universe(){const u=[];
+ LEVELS.forEach(L=>L.qs.forEach(q=>u.push({id:"q:"+q.q,kind:"q",q,L})));
+ FLASH.forEach(f=>u.push({id:"f:"+f.q,kind:"f",f,L:LEVELS.find(l=>l.id===f.lvl)}));
+ VOCAB.forEach(v=>v.words.forEach(w=>u.push({id:"w:"+w[0],kind:"w",w:Object.assign([...w],{u:v.id}),U:v})));
+ return u}
+function srsStats(){const t=dayNum();const U=universe();const C=S.r.cards;
+ const seen=U.filter(x=>C[x.id]);const due=seen.filter(x=>C[x.id].d<=t);
+ const mastered=seen.filter(x=>C[x.id].b>=4).length;
+ const newLeft=Math.max(0,S.r.perDay-(S.r.newDay===t?S.r.newToday:0));
+ const fresh=U.filter(x=>!C[x.id]).length;
+ const fc=[];for(let i=1;i<=7;i++)fc.push(seen.filter(x=>C[x.id].d===t+i).length);
+ return{U,due,dueN:due.length,mastered,total:U.length,seenN:seen.length,newN:Math.min(newLeft,fresh),fc}}
+function reviewStreak(){const t=dayNum();return (S.r.last===t||S.r.last===t-1)?S.r.days:0}
+function bumpReview(){const t=dayNum();if(S.r.last===t)return;S.r.days=S.r.last===t-1?S.r.days+1:1;S.r.last=t;S.r.best=Math.max(S.r.best||0,S.r.days);if(S.r.days>=7)award("rev7")}
+
+// transforme un élément en défi jouable par le moteur
+function toItem(x){
+ if(x.kind==="q")return{q:x.q,L:x.L,id:x.id};
+ if(x.kind==="f")return{q:{t:"flash",q:x.f.q,ans:x.f.a,e:""},L:x.L,id:x.id};
+ const w=x.w,c=S.r.cards[x.id],box=c?c.b:0;const EN={icon:"🇬🇧",name:"Anglais · "+x.U.name};
+ if(box>=2&&Math.random()<.6)return{q:{t:"vtype",q:`Écris en anglais : « ${w[1]} »`,w,e:`${w[0]} = ${w[1]} · « ${w[2]} »`},L:EN,id:x.id};
+ const dis=shuffle(x.U.words.filter(y=>y[0]!==w[0])).slice(0,3).map(y=>y[0]);
+ return{q:{t:"qcm",q:`Comment dit-on « ${w[1]} » en anglais ?`,o:[w[0],...dis],a:0,e:`${w[0]} = ${w[1]} · « ${w[2]} »`,say:w[0]},L:EN,id:x.id}}
+function startReview(ahead){const st=srsStats();const t=dayNum();const C=S.r.cards;
+ let due=st.due.sort((a,b)=>C[a.id].d-C[b.id].d||C[a.id].b-C[b.id].b);
+ let fresh=[];if(st.newN>0){const byKind={q:[],f:[],w:[]};st.U.filter(x=>!C[x.id]).forEach(x=>byKind[x.kind].push(x));
+  const order=[byKind.q,byKind.w,byKind.f];let k=0;while(fresh.length<st.newN&&order.some(a=>a.length)){const a=order[k%3];if(a.length)fresh.push(a.shift());k++}}
+ let pick=due.slice(0,S.r.size);pick=pick.concat(fresh.slice(0,Math.max(0,S.r.size-pick.length)));
+ if(!pick.length){if(!ahead){reviewEmpty();return}pick=st.U.filter(x=>C[x.id]).sort((a,b)=>C[a.id].d-C[b.id].d).slice(0,15)}
+ if(!pick.length){toast("Commence par une zone ou une leçon");return}
+ newGame({mode:"review",color:"#22d3ee",list:shuffle(pick).map(toItem),lives:99,title:"Révision du jour",requeued:{}})}
+function reviewEmpty(){const st=srsStats();app.innerHTML=topbar()+`<div class="card end"><div class="big">✅</div><h2>Tout est à jour !</h2><p class="muted">Aucune révision prévue aujourd'hui. Prochaines : ${st.fc[0]} demain, ${st.fc.reduce((a,b)=>a+b,0)} dans les 7 jours.</p><div class="row"><button class="btn ghost" onclick="home()">Retour</button><button class="btn" onclick="startReview(true)">Réviser en avance</button></div></div>`}
+function reviewSettings(){app.innerHTML=topbar()+`<div class="card"><h2 style="margin-top:0">Réglages de la révision</h2>
+ <p class="muted">Nouvelles cartes par jour</p><div class="sel-row">${[5,10,15,25,40].map(n=>`<button class="${S.r.perDay===n?"on":""}" onclick="S.r.perDay=${n};save();reviewSettings()">${n}</button>`).join("")}</div>
+ <p class="muted">Taille maximale d'une séance</p><div class="sel-row">${[15,20,30,50,80].map(n=>`<button class="${S.r.size===n?"on":""}" onclick="S.r.size=${n};save();reviewSettings()">${n}</button>`).join("")}</div>
+ <p class="muted" style="margin-top:16px">Comment ça marche : chaque question a un niveau de maîtrise de 0 à 7. Une bonne réponse la fait monter et l'espace davantage (1, 3, 7, 16, 35, 80 puis 180 jours). Une erreur la remet au niveau 1 et elle revient le jour même. Toutes tes réponses comptent, quel que soit le mode de jeu.</p>
+ <div class="actions"><button class="btn" onclick="home()">OK</button></div></div>`}
+function reviewCard(){const st=srsStats();const pct=Math.round(st.mastered/st.total*100);const max=Math.max(1,...st.fc);
+ return `<div class="rev"><div class="rev-main"><div class="rev-k">Révision du jour</div><div class="rev-n"><b>${st.dueN}</b> à revoir · <b>${st.newN}</b> nouvelles</div>
+ <div class="rev-sub">Maîtrise ${st.mastered}/${st.total} (${pct}%) · série ${reviewStreak()} j</div>
+ <div class="mbar"><i style="width:${pct}%"></i></div>
+ <div class="rev-act"><button class="btn" onclick="startReview()">${st.dueN+st.newN?`Commencer (${Math.min(S.r.size,st.dueN+st.newN)})`:"Tout est à jour"}</button><button class="btn ghost" onclick="reviewSettings()">Réglages</button></div></div>
+ <div class="fc"><div class="rev-k">7 prochains jours</div><div class="fcb">${st.fc.map((n,i)=>`<div class="fcc"><i style="height:${Math.round(n/max*100)}%"></i><span>${n}</span><em>${["J+1","J+2","J+3","J+4","J+5","J+6","J+7"][i]}</em></div>`).join("")}</div></div></div>`}
+function levelMastery(L){const C=S.r.cards;const n=L.qs.filter(q=>(C["q:"+q.q]||{}).b>=4).length;return Math.round(n/L.qs.length*100)}
+
+// ---------- défis spécifiques à la révision ----------
+function rFlash(q){G.revealed=false;$("#zone").innerHTML=`<div class="ex" id="fans" style="display:none;font-size:16px"></div>`;act(`<button class="btn" id="rv" onclick="revealFlash()">Afficher la réponse</button>`)}
+function revealFlash(){if(G.revealed)return;G.revealed=true;const q=G.cur.q;const a=$("#fans");a.textContent=q.ans;a.style.display="block";
+ act(`<button class="btn ghost" onclick="gradeFlash(0)">À revoir</button><button class="btn ghost" onclick="gradeFlash(1)">Difficile</button><button class="btn ghost" onclick="gradeFlash(2)">Je savais</button><button class="btn" onclick="gradeFlash(3)">Facile</button>`)}
+function gradeFlash(k){if(G.answered)return;result(k>0,k)}
+function rVtype(q){$("#zone").innerHTML=`<input id="vin" class="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Réponse en anglais…" onkeydown="if(event.key==='Enter'){event.preventDefault();event.stopPropagation();valVtype()}">`;act(`<button class="btn ghost" onclick="valVtype(true)">Je ne sais pas</button><button class="btn" onclick="valVtype()">Valider</button>`);setTimeout(()=>{const i=$("#vin");i&&i.focus()},50)}
+function valVtype(skip){if(G.answered)return;const w=G.cur.q.w;const v=skip?"":norm($("#vin").value);if(!skip&&!v)return;const g=norm(w[0]);const ok=!skip&&(v===g||(g.length>=5&&lev(v,g)===1));$("#vin").disabled=true;$("#vin").classList.add(ok?"good":"bad");if(!ok)G.extra=`<div style="margin-top:6px"><b style="display:inline;font-size:15px">Réponse :</b> ${esc(w[0])}</div>`;if(canSpeak())say(w[0]);result(ok)}
+
+
+function askReset(){const a=$("#rst");if(a.dataset.c){S={xp:0,stars:{},best:{},badges:[],wrong:[],flash:0,fixed:0,sound:true,speed:0};S.v={done:{},learned:[],seen:[],days:0,last:"",best:0};save();home();toast("Progression effacée")}else{a.dataset.c=1;a.textContent="clique encore pour tout effacer";a.style.color="#ef4444";setTimeout(()=>{if(a.isConnected){delete a.dataset.c;a.textContent="réinitialiser";a.style.color=""}},4000)}}
+function saveCode(){return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
+function exportSave(){if(window.self!==window.top){copySave();return}try{const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="cyber-quest-sauvegarde.json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast("💾 Sauvegarde exportée")}catch(e){copySave()}}
+function copySave(){const c=saveCode();const done=()=>toast("📋 Code copié : colle-le dans tes notes");if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(c).then(done,()=>showCode(c))}else showCode(c)}
+function showCode(c){app.innerHTML=topbar()+`<div class="card"><h2 style="margin-top:0">Ton code de sauvegarde</h2><p class="muted">Sélectionne tout et copie-le dans tes notes.</p><textarea class="code" readonly onclick="this.select()">${c}</textarea><div class="actions"><button class="btn" onclick="home()">OK</button></div></div>`}
+function importSave(){app.innerHTML=topbar()+`<div class="card"><h2 style="margin-top:0">Importer une sauvegarde</h2><p class="muted">Choisis le fichier exporté, ou colle ton code de sauvegarde. Ta progression actuelle sera remplacée.</p><input type="file" id="imf" accept=".json,application/json" style="margin:8px 0 14px;color:var(--txt)"><textarea class="code" id="imc" placeholder="…ou colle ton code ici"></textarea><div class="actions"><button class="btn ghost" onclick="home()">Annuler</button><button class="btn" onclick="doImport()">Importer</button></div></div>`}
+function applySave(obj){if(!obj||typeof obj!=="object"||!("xp" in obj))throw 0;S=Object.assign({xp:0,stars:{},best:{},badges:[],wrong:[],flash:0,fixed:0,sound:true,speed:0},obj);S.v=Object.assign({done:{},learned:[],seen:[],days:0,last:"",best:0},S.v||{});save();toast("✅ Sauvegarde importée");home()}
+function doImport(){const f=$("#imf").files[0];const c=$("#imc").value.trim();
+ if(f){const r=new FileReader();r.onload=()=>{try{applySave(JSON.parse(r.result))}catch(e){toast("❌ Fichier invalide")}};r.readAsText(f);return}
+ if(c){try{applySave(JSON.parse(decodeURIComponent(escape(atob(c)))))}catch(e){toast("❌ Code invalide")}return}
+ toast("Choisis un fichier ou colle un code")}
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+
+const _home=home;home=function(){F=null;V=null;_home()};
+home();
+</script>
+</body>
+</html>

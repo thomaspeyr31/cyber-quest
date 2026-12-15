@@ -1,1 +1,17 @@
-# cyber-quest
+# Cyber Quest
+
+Jeu de révision en cybersécurité et cloud, qui fonctionne hors ligne.
+
+- 9 zones de quiz : réseau, cryptographie, réseau AWS, IAM, identité, DevSecOps, Kubernetes, attaques et SOC, gouvernance.
+- 180 défis : QCM, vrai/faux, remise en ordre, association de paires.
+- Révision intelligente (répétition espacée) sur 372 éléments.
+- 72 questions d'entretien en flashcards.
+- Parcours d'anglais technique façon Duolingo : 10 unités, 120 mots, phrases d'entretien.
+
+## Installer sur iPhone
+
+1. Ouvrir la page GitHub Pages du dépôt dans Safari.
+2. Partager → « Sur l'écran d'accueil ».
+3. Ouvrir l'app une fois avec Internet : ensuite, elle marche hors ligne.
+
+La progression est enregistrée sur l'appareil. Les boutons « Copier le code » et « Importer » permettent de la transférer.
