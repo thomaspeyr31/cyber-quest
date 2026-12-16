@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0b1020">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <title>Cyber Quest — Révisions sécurité cloud</title>
-<meta name="claude:search" content="Jeu de révision en cybersécurité et cloud, en français, qui fonctionne hors ligne. On traverse 9 zones de quiz (réseau, cryptographie, AWS, IAM, identité, DevSecOps, Kubernetes, attaques, gouvernance) avec des cœurs, de l'XP, des boss et des badges. Inclut des flashcards et un parcours d'anglais technique façon Duolingo. Interface sombre bleu et violet, pensée pour l'iPhone et le Mac.">
+<meta name="claude:search" content="Jeu de révision en cybersécurité et cloud, en français, qui fonctionne hors ligne. On traverse 13 zones de quiz (réseau, cryptographie, AWS, IAM, identité, DevSecOps, Kubernetes, attaques, gouvernance, Linux, Windows et Active Directory, Terraform et Ansible, Docker), chacune avec une fiche de cours illustrée de schémas avec des cœurs, de l'XP, des boss et des badges. Inclut des flashcards et un parcours d'anglais technique façon Duolingo. Interface sombre bleu et violet, pensée pour l'iPhone et le Mac.">
 <style>
 :root{--bg:#0b1020;--panel:#131a2e;--panel2:#1b2440;--line:#2a3558;--txt:#e6ebff;--mut:#8e9ac0;--acc:#60a5fa;--ok:#22c55e;--ko:#ef4444;--gold:#facc15}
 *{box-sizing:border-box}
@@ -150,6 +150,24 @@ h2.sec{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--
 @media (max-width:640px){.rev{grid-template-columns:1fr}}
 .foot{margin-top:30px;text-align:center;color:var(--mut);font-size:12px}
 @media (max-width:600px){.qtext{font-size:18px}.match{grid-template-columns:1fr 1fr}.hero h1{font-size:22px}}
+
+.dgw{background:#0e1428;border:1px solid var(--line);border-radius:14px;padding:10px;margin:12px 0;overflow-x:auto}
+svg.dg{width:100%;height:auto;max-width:640px;display:block;margin:0 auto}
+.tb{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}.tb th{background:var(--panel2)}
+code{background:#0e1428;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
+details.more{margin-top:12px;background:#0b1020cc;border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:left}
+details.more summary{cursor:pointer;font-weight:700;color:var(--c,var(--acc));font-size:15px}
+.more-in{font-size:15px;line-height:1.55;margin-top:8px}.more-in ul,.lesson ul,.more-in ol,.lesson ol{padding-left:20px;margin:8px 0}
+.more-in b,.lesson b{display:inline;font-size:inherit;margin:0}
+.btn.sm{padding:8px 14px;font-size:14px;margin-top:6px}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;line-height:1.6;font-size:15.5px}
+.lesson h3{margin:0 0 8px;display:flex;gap:10px;align-items:center;font-size:18px}.lesson h3 span{width:28px;height:28px;border-radius:8px;background:var(--c);color:#0b1020;display:grid;place-items:center;font-size:14px;flex:none}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.toc a{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--txt);text-decoration:none}
+.intro{text-align:center}.intro .big{font-size:56px}.intro h2{margin:6px 0}.intro .stars{font-size:34px;letter-spacing:6px}
+.chapters{display:grid;gap:8px;margin:16px 0;text-align:left}.chapters button{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;text-align:left;font-size:15px}
+.intro .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#sheet{position:fixed;inset:0;background:#0b1020f2;z-index:20;overflow:auto;display:none;padding:calc(14px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
+#sheet.on{display:block}.sheet-in{max-width:900px;margin:0 auto}
 </style>
 </head>
 <body>
@@ -544,10 +562,403 @@ const SENTENCES = [
  ["L'attaquant a utilisé une clé volée.","The attacker used a stolen key."],
 ];
 
+// ===== Schémas SVG =====
+const DG={
+ M:()=>typeof innerWidth!=="undefined"&&innerWidth<620,
+ pal:["#38bdf8","#a78bfa","#fb923c","#f472b6","#34d399","#facc15","#60a5fa","#f87171","#c084fc","#a3e635","#22d3ee","#818cf8","#2dd4bf"],
+ esc:s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),
+ wrap(s,max){const w=String(s).split(" ");const L=[];let cur="";w.forEach(x=>{if((cur+" "+x).trim().length>max&&cur){L.push(cur);cur=x}else cur=(cur+" "+x).trim()});if(cur)L.push(cur);return L},
+ txt(x,y,s,o={}){const lines=Array.isArray(s)?s:DG.wrap(s,o.max||22);const fs=o.fs||13,lh=fs+3;const y0=y-(lines.length-1)*lh/2;
+  return lines.map((l,i)=>`<text x="${x}" y="${y0+i*lh}" text-anchor="${o.anchor||"middle"}" dominant-baseline="middle" font-size="${fs}" ${o.bold?'font-weight="700"':""} fill="${o.fill||"#e6ebff"}">${DG.esc(l)}</text>`).join("")},
+ box(x,y,w,h,c,label,sub,o={}){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}22" stroke="${c}" stroke-width="1.5"/>`+
+  (sub?DG.txt(x+w/2,y+h/2-8,label,{bold:1,max:o.max||Math.floor(w/8)})+DG.txt(x+w/2,y+h/2+11,sub,{fs:11,fill:"#8e9ac0",max:Math.floor(w/6.5)}):DG.txt(x+w/2,y+h/2,label,{bold:1,max:o.max||Math.floor(w/8)}))},
+ defs:`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#8e9ac0"/></marker></defs>`,
+ svg(w,h,body){return `<svg class="dg" style="max-width:${Math.min(640,Math.round(w*1.25))}px"  viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img">${DG.defs}${body}</svg>`},
+ line(x1,y1,x2,y2,o={}){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.c||"#8e9ac0"}" stroke-width="1.6" ${o.dash?'stroke-dasharray="5 4"':""} marker-end="url(#ar)"/>`},
+ // flux vertical : items = ["A", ["B","sous-texte"], ...]
+ flow(items,o={}){const W=o.w||360,bw=W-40,bh=o.bh||46,gap=22;let b="";items.forEach((it,i)=>{const [l,s]=Array.isArray(it)?it:[it];const y=10+i*(bh+gap);const c=o.c||DG.pal[i%DG.pal.length];
+  b+=DG.box(20,y,bw,bh,c,l,s);if(i<items.length-1)b+=DG.line(W/2,y+bh+2,W/2,y+bh+gap-2)});return DG.svg(W,10+items.length*(bh+gap)-gap+10,b)},
+ // flux horizontal court (≤4)
+ hflow(items,o={}){if(items.length>2&&!o.loop&&typeof innerWidth!=="undefined"&&innerWidth<620)return DG.flow(items,{w:360,bh:44});const n=items.length,bw=o.bw||130,gap=36,bh=o.bh||58,W=n*bw+(n-1)*gap+20;let b="";items.forEach((it,i)=>{const [l,s]=Array.isArray(it)?it:[it];const x=10+i*(bw+gap);b+=DG.box(x,10,bw,bh,DG.pal[(i+(o.off||0))%DG.pal.length],l,s);if(i<n-1)b+=DG.line(x+bw+2,10+bh/2,x+bw+gap-2,10+bh/2)});
+  if(o.loop)b+=`<path d="M${10+(n-1)*(bw+gap)+bw/2},${12+bh} q0,30 -${((n-1)*(bw+gap))/2},30 t-${((n-1)*(bw+gap))/2},-28" fill="none" stroke="#8e9ac0" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar)"/>`;
+  return DG.svg(W,bh+(o.loop?60:20),b)},
+ // diagramme de séquence : actors ["Client","Serveur"], msgs [[0,1,"SYN"],...]
+ seq(actors,msgs,o={}){const n=actors.length,cw=DG.M()?Math.min(o.cw||170,n>2?112:150):(o.cw||170),W=n*cw,top=52;
+  const rows=msgs.map(m=>{const [f,t,l]=m;const max=f===t?Math.floor(cw/6.2):Math.max(14,Math.floor(Math.abs(t-f)*cw/6.6));const L=DG.wrap(l,max);return{m,L,h:f===t?Math.max(32,L.length*14+12):L.length*15+20}});
+  const H=top+rows.reduce((a,r)=>a+r.h,0)+16;let b="";
+  actors.forEach((a,i)=>{const x=i*cw+cw/2;b+=DG.box(x-cw/2+8,6,cw-16,36,DG.pal[(i*3+(o.off||0))%DG.pal.length],a);b+=`<line x1="${x}" y1="42" x2="${x}" y2="${H-6}" stroke="#2a3558" stroke-width="2" stroke-dasharray="4 4"/>`});
+  let y=top;rows.forEach(r=>{const [f,t,l,c]=r.m;const x1=f*cw+cw/2,x2=t*cw+cw/2;
+   if(f===t){b+=`<rect x="${x1-cw/2+12}" y="${y+3}" width="${cw-24}" height="${r.h-6}" rx="6" fill="#0e1428" stroke="#2a3558"/>`+DG.txt(x1,y+r.h/2,r.L,{fs:11,fill:"#facc15"})}
+   else{const d=x2>x1?1:-1;const ay=y+r.h-8;b+=DG.txt((x1+x2)/2,y+(r.L.length*15)/2+2,r.L,{fs:12,fill:c||"#e6ebff"})+DG.line(x1+d*4,ay,x2-d*4,ay,{c:c||"#60a5fa"})}
+   y+=r.h});
+  return DG.svg(W,H,b)},
+ // boîtes imbriquées : {l, s, c:[...] , col}
+ nest(node){const PAD=12,HEAD=26,GAP=10;
+  function size(n,d){if(!n.c||!n.c.length){n.w=n.w||130;n.h=n.h||46;return}n.c.forEach(c=>size(c,d+1));
+   if(n.v){n.w=Math.max(...n.c.map(c=>c.w))+2*PAD;n.h=HEAD+n.c.reduce((a,c)=>a+c.h,0)+GAP*(n.c.length-1)+PAD}
+   else{n.w=n.c.reduce((a,c)=>a+c.w,0)+GAP*(n.c.length-1)+2*PAD;n.h=HEAD+Math.max(...n.c.map(c=>c.h))+PAD}n.w=Math.max(n.w,(n.l||"").length*7.5+30)}
+  function draw(n,x,y,d){const col=n.col||DG.pal[[6,2,4,1,3][d%5]];
+   if(!n.c||!n.c.length)return DG.box(x,y,n.w,n.h,col,n.l,n.s);
+   let b=`<rect x="${x}" y="${y}" width="${n.w}" height="${n.h}" rx="12" fill="${col}0d" stroke="${col}" stroke-width="1.5" ${n.dash?'stroke-dasharray="6 4"':""}/>`+DG.txt(x+10,y+15,n.l,{anchor:"start",fs:12,bold:1,fill:col,max:80});
+   let cx=x+PAD,cy=y+HEAD;n.c.forEach(c=>{b+=draw(c,n.v?x+(n.w-c.w)/2:cx,n.v?cy:cy,d+1);if(n.v)cy+=c.h+GAP;else cx+=c.w+GAP});return b}
+  size(node,0);return DG.svg(node.w+4,node.h+4,draw(node,2,2,0))},
+ // pile de couches : [["Couche","détail"],...]
+ stack(layers,o={}){const W=DG.M()?330:(o.w||460),lh=o.lh||40;let b="";layers.forEach((l,i)=>{const c=DG.pal[(i+(o.off||0))%DG.pal.length];const y=6+i*(lh+6);
+  b+=`<rect x="6" y="${y}" width="${W-12}" height="${lh}" rx="8" fill="${c}22" stroke="${c}"/>`+DG.txt(16,y+lh/2,l[0],{anchor:"start",bold:1,max:40,fs:DG.M()?12:13})+(l[1]?DG.txt(W-14,y+lh/2,l[1],{anchor:"end",fs:11,fill:"#8e9ac0",max:DG.M()?22:60}):"")});
+  return DG.svg(W,layers.length*(lh+6)+8,b)},
+ // centre + satellites (hub)
+ hub(center,items){if(DG.M()){const rows=[];for(let i=0;i<items.length;i+=2)rows.push({l:"",c:items.slice(i,i+2).map(it=>Array.isArray(it)?{l:it[0],s:it[1],w:140}:{l:it,w:140})});return DG.nest({l:center,col:"#facc15",v:1,c:rows})}const n=items.length,W=520,H=330,cx=W/2,cy=H/2,R=125;let b="";
+  items.forEach((it,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;const x=cx+Math.cos(a)*R*1.55,y=cy+Math.sin(a)*R;b+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2a3558" stroke-width="2"/>`});
+  items.forEach((it,i)=>{const [l,s]=Array.isArray(it)?it:[it];const a=-Math.PI/2+i*2*Math.PI/n;const x=cx+Math.cos(a)*R*1.55,y=cy+Math.sin(a)*R;b+=DG.box(x-68,y-24,136,48,DG.pal[i%DG.pal.length],l,s)});
+  b+=DG.box(cx-75,cy-28,150,56,"#facc15",center);return DG.svg(W,H,b)}
+};
+
+// ===== Nouvelles zones (10 à 13) =====
+LEVELS.push(
+{ id:10, name:"Linux", icon:"🐧", color:"#a3e635", boss:"Le Root Kit", qs:[
+ {t:"qcm", q:"Que signifie la permission 750 sur un fichier ?", o:["rwxr-x---","rwxrwx---","rw-r-x---","rwxr-xr-x"], a:0, e:"Chaque chiffre est une somme : r=4, w=2, x=1. 7=rwx pour le propriétaire, 5=r-x pour le groupe, 0=--- pour les autres. Le groupe peut lire et exécuter, les autres n'ont aucun accès."},
+ {t:"qcm", q:"Quelle commande donne la propriété de /srv/app à l'utilisateur web et au groupe www ?", o:["chmod web:www /srv/app","chown web:www /srv/app","chgrp web /srv/app","usermod -G www web"], a:1, e:"chown change le propriétaire (et le groupe avec la syntaxe user:groupe). chmod change les droits, chgrp seulement le groupe. Ajoute -R pour tout le contenu du dossier."},
+ {t:"vf", q:"Le bit SUID sur un binaire le fait s'exécuter avec les droits de son propriétaire.", a:true, e:"Vrai : si /usr/bin/passwd appartient à root et a le SUID (le s dans rwsr-xr-x), il tourne en root même lancé par un simple utilisateur. Un binaire SUID root mal choisi (find, vim…) est un chemin classique d'élévation de privilèges."},
+ {t:"qcm", q:"Quelle commande liste les binaires SUID pour un audit ?", o:["find / -perm -4000 -type f 2>/dev/null","ls -la /suid","grep SUID /etc/passwd","ps aux | grep suid"], a:0, e:"-perm -4000 cherche les fichiers dont le bit SUID (4000) est posé. On compare le résultat à une liste attendue ; GTFOBins indique lesquels permettent d'obtenir un shell root."},
+ {t:"match", q:"Associe chaque fichier à son contenu :", pairs:[["/etc/passwd","Liste des comptes"],["/etc/shadow","Hash des mots de passe"],["/etc/sudoers","Qui peut utiliser sudo"],["/etc/ssh/sshd_config","Configuration du serveur SSH"],["/var/log/auth.log","Journal des connexions"]], e:"/etc/passwd est lisible par tous, c'est pourquoi les hash ont été déplacés dans /etc/shadow, lisible par root seulement. Sur Red Hat, le journal d'authentification s'appelle /var/log/secure."},
+ {t:"qcm", q:"Quel réglage SSH bloque la connexion directe en root ?", o:["PermitRootLogin no","PasswordAuthentication yes","Port 2222","AllowTcpForwarding yes"], a:0, e:"On se connecte avec un compte nominatif puis on utilise sudo : chaque action est attribuée à une personne. On ajoute PasswordAuthentication no pour imposer les clés."},
+ {t:"order", q:"Remets le durcissement SSH dans un ordre sûr (sans te bloquer dehors) :", items:["Créer un compte admin nominatif","Copier sa clé publique (ssh-copy-id)","Tester la connexion par clé dans un 2e terminal","Mettre PasswordAuthentication no et PermitRootLogin no","Redémarrer sshd et retester"], e:"On garde toujours une session ouverte pendant qu'on modifie SSH : si la configuration est fausse, on peut encore corriger."},
+ {t:"qcm", q:"Que fait `sudo -l` ?", o:["Verrouille sudo","Liste ce que l'utilisateur a le droit de lancer avec sudo","Affiche les logs de sudo","Liste les utilisateurs root"], a:1, e:"C'est la première commande d'un pentester après un accès : une règle trop large (NOPASSWD sur vim, find, python…) donne souvent root directement."},
+ {t:"qcm", q:"Quel outil Linux est un pare-feu simple basé sur nftables/iptables ?", o:["ufw","cron","rsync","systemctl"], a:0, e:"ufw (Ubuntu) ou firewalld (Red Hat) simplifient nftables. Politique de base : tout refuser en entrée, puis ouvrir seulement les ports utiles (ex. ufw allow 22/tcp)."},
+ {t:"vf", q:"Sur Linux, un utilisateur avec l'UID 0 a les droits root, quel que soit son nom.", a:true, e:"Vrai : le noyau ne regarde que l'UID. Un attaquant qui ajoute un compte avec UID 0 dans /etc/passwd crée une porte dérobée root : à surveiller."},
+ {t:"qcm", q:"Où un attaquant place-t-il souvent sa persistance sur Linux ?", o:["Dans /tmp uniquement","Dans une tâche cron ou un service systemd","Dans /etc/hostname","Dans le BIOS"], a:1, e:"crontab, /etc/cron.d, un service systemd, ou une clé ajoutée à ~/.ssh/authorized_keys : ce sont les premiers endroits à vérifier lors d'une investigation."},
+ {t:"qcm", q:"Que montre `ss -tlnp` ?", o:["Les ports TCP en écoute et le processus associé","Les utilisateurs connectés","Les règles du pare-feu","L'espace disque"], a:0, e:"-t TCP, -l en écoute, -n sans résolution de noms, -p processus. Tout service en écoute sur 0.0.0.0 est joignable depuis le réseau : il doit être justifié."},
+ {t:"match", q:"Associe chaque commande à son usage :", pairs:[["journalctl -u ssh","Logs d'un service"],["systemctl status nginx","État d'un service"],["last","Historique des connexions"],["ps aux","Processus en cours"]], e:"Les commandes de base d'une première investigation sur un serveur."},
+ {t:"qcm", q:"À quoi sert SELinux ou AppArmor ?", o:["Chiffrer le disque","Confiner les processus même s'ils tournent en root","Remplacer sudo","Gérer les mises à jour"], a:1, e:"C'est un contrôle d'accès obligatoire (MAC) : une politique définit ce que chaque programme peut faire. Un nginx compromis ne pourra pas lire /etc/shadow, même en root."},
+ {t:"vf", q:"La commande chmod 777 est une bonne solution rapide pour corriger un problème de droits.", a:false, e:"Faux : tout le monde peut alors modifier et exécuter le fichier. On corrige le propriétaire (chown) et on donne le minimum nécessaire, souvent 640 pour un fichier de config et 750 pour un dossier."},
+ {t:"qcm", q:"Quelle commande applique les mises à jour de sécurité sur Debian/Ubuntu ?", o:["apt update && apt upgrade","yum clean","dpkg -l","apt remove"], a:0, e:"update récupère la liste des paquets, upgrade installe les nouvelles versions. unattended-upgrades automatise les correctifs de sécurité. Sur Red Hat : dnf upgrade."},
+]},
+{ id:11, name:"Windows & AD", icon:"🪟", color:"#22d3ee", boss:"Le Maître du Domaine", qs:[
+ {t:"qcm", q:"Quel est le rôle d'un contrôleur de domaine (DC) ?", o:["Héberger les sites web","Stocker l'annuaire AD et authentifier les utilisateurs","Faire les sauvegardes","Distribuer les adresses IP uniquement"], a:1, e:"Le DC héberge la base NTDS.dit (comptes, groupes, hash), joue le rôle de KDC Kerberos et applique les GPO. Qui contrôle un DC contrôle tout le domaine : c'est l'actif le plus critique."},
+ {t:"match", q:"Associe chaque objet AD à sa définition :", pairs:[["Forêt","Ensemble de domaines qui se font confiance"],["Domaine","Frontière d'administration (ex. ymmo.lan)"],["OU","Dossier pour ranger les objets et lier des GPO"],["Groupe","Ensemble de comptes pour donner des droits"]], e:"On range dans des OU pour appliquer des GPO, et on donne des droits à des groupes, jamais directement à des comptes."},
+ {t:"qcm", q:"Dans quel ordre s'appliquent les GPO (LSDOU) ?", o:["Local, Site, Domaine, OU","OU, Domaine, Site, Local","Domaine, OU, Local, Site","Site, Local, OU, Domaine"], a:0, e:"Local, Site, Domaine, puis OU (de la plus haute à la plus proche de l'objet). La dernière appliquée gagne en cas de conflit, donc l'OU la plus proche l'emporte, sauf GPO « Enforced »."},
+ {t:"vf", q:"Les comptes du groupe « Admins du domaine » devraient servir à lire leurs e-mails.", a:false, e:"Faux : un admin a deux comptes, un standard pour le quotidien et un compte d'administration utilisé seulement sur des postes dédiés. Sinon, un simple phishing peut voler un compte admin du domaine."},
+ {t:"qcm", q:"À quoi sert LAPS ?", o:["Chiffrer les disques","Donner un mot de passe admin local unique et changeant à chaque poste","Bloquer les USB","Gérer les certificats"], a:1, e:"Sans LAPS, tous les postes ont souvent le même mot de passe admin local : un seul hash volé permet de se déplacer partout (Pass-the-Hash). LAPS stocke un mot de passe unique dans AD."},
+ {t:"qcm", q:"Que montre l'événement Windows 4625 ?", o:["Une connexion réussie","Un échec de connexion","Un redémarrage","Une création de compte"], a:1, e:"4624 = connexion réussie, 4625 = échec, 4720 = compte créé, 4728/4732 = ajout dans un groupe. Beaucoup de 4625 sur de nombreux comptes = password spraying."},
+ {t:"match", q:"Associe chaque ID d'événement à sa signification :", pairs:[["4624","Connexion réussie"],["4625","Échec de connexion"],["4720","Compte créé"],["4728","Ajout à un groupe global de sécurité"],["1102","Journal de sécurité effacé"]], e:"L'effacement du journal (1102) est un signal fort : un attaquant efface ses traces."},
+ {t:"qcm", q:"Quel outil vole les identifiants en mémoire du processus LSASS ?", o:["Mimikatz","Nmap","Wireshark","Sysmon"], a:0, e:"Mimikatz extrait hash et tickets de LSASS. Parades : Credential Guard, protection LSA (RunAsPPL), pas de connexion admin du domaine sur les postes, EDR."},
+ {t:"qcm", q:"Que fait BloodHound ?", o:["Il chiffre l'AD","Il cartographie les chemins d'attaque vers les admins du domaine","Il sauvegarde les GPO","Il scanne les ports"], a:1, e:"Il collecte groupes, sessions et droits, puis dessine le plus court chemin d'un compte banal vers « Admins du domaine ». Les défenseurs l'utilisent aussi pour supprimer ces chemins."},
+ {t:"vf", q:"NTLM est plus sûr que Kerberos et doit être privilégié.", a:false, e:"Faux : NTLM est ancien et permet le relais et le Pass-the-Hash. On le restreint au maximum et on privilégie Kerberos."},
+ {t:"qcm", q:"Quelle cmdlet PowerShell liste les utilisateurs AD ?", o:["Get-ADUser -Filter *","Get-Process","Set-ExecutionPolicy","New-Item"], a:0, e:"Le module ActiveDirectory fournit Get-ADUser, Get-ADGroupMember, New-ADUser… Pratique pour auditer les comptes inactifs : Search-ADAccount -AccountInactive."},
+ {t:"qcm", q:"Le modèle de tiering AD sépare…", o:["Les sites géographiques","Les comptes et machines par niveau de sensibilité (Tier 0, 1, 2)","Les versions de Windows","Les sauvegardes"], a:1, e:"Tier 0 = DC et admins du domaine, Tier 1 = serveurs, Tier 2 = postes. Un compte d'un tier ne se connecte jamais sur un tier inférieur, pour ne pas y laisser ses identifiants."},
+ {t:"qcm", q:"Quel outil ajoute une journalisation détaillée (processus, réseau) sur Windows ?", o:["Sysmon","Paint","Defrag","Robocopy"], a:0, e:"Sysmon (Sysinternals) enregistre création de processus avec ligne de commande, connexions réseau, chargement de DLL… indispensable pour alimenter un SIEM."},
+ {t:"vf", q:"Le compte krbtgt doit voir son mot de passe changé deux fois après une compromission du domaine.", a:true, e:"Vrai : AD garde l'ancien et le nouveau mot de passe. Deux changements (espacés) invalident tous les Golden Tickets forgés."},
+ {t:"qcm", q:"Quel protocole les GPO et scripts de connexion utilisent-ils pour être partagés ?", o:["SMB (partage SYSVOL)","FTP","SNMP","Telnet"], a:0, e:"SYSVOL est un partage SMB répliqué entre DC. Il ne doit contenir aucun mot de passe (les anciennes GPP stockaient des mots de passe déchiffrables)."},
+ {t:"order", q:"Remets AGDLP dans l'ordre :", items:["Comptes utilisateurs","Groupes globaux (métier)","Groupes de domaine local (ressource)","Permissions sur la ressource"], e:"Les personnes vont dans des groupes métier, qui sont membres de groupes liés à la ressource, qui portent les droits."},
+]},
+{ id:12, name:"Terraform & Ansible", icon:"🏗️", color:"#818cf8", boss:"La Dérive", qs:[
+ {t:"order", q:"Remets le cycle Terraform dans l'ordre :", items:["terraform init","terraform fmt / validate","terraform plan","terraform apply","terraform destroy (fin de vie)"], e:"init télécharge les providers et configure le backend, plan montre les changements sans rien toucher, apply les exécute."},
+ {t:"qcm", q:"Que contient le fichier terraform.tfstate ?", o:["Le code Terraform","La correspondance entre le code et les ressources réellement créées","Les logs AWS","Les mots de passe des utilisateurs IAM uniquement"], a:1, e:"Le state relie chaque ressource du code à son ID réel (ex. i-0abc…). Il peut contenir des secrets en clair : backend S3 chiffré, versionné, verrouillé, accès restreint."},
+ {t:"vf", q:"terraform plan modifie l'infrastructure.", a:false, e:"Faux : plan compare le code, le state et le réel, puis affiche ce qui serait créé (+), modifié (~) ou détruit (-). Rien ne change avant apply."},
+ {t:"match", q:"Associe chaque bloc Terraform à son rôle :", pairs:[["provider","Se connecter à AWS, Azure…"],["resource","Créer un objet (VPC, EC2…)"],["data","Lire un objet existant"],["variable","Paramètre d'entrée"],["output","Valeur exposée en sortie"]], e:"Exemple : data aws_ssm_parameter pour trouver l'AMI Windows la plus récente, comme dans Ymmo."},
+ {t:"qcm", q:"Pourquoi utiliser des modules Terraform ?", o:["Pour accélérer AWS","Pour réutiliser un ensemble de ressources testé (ex. un VPC complet)","Pour chiffrer le state","Pour remplacer les variables"], a:1, e:"Un module = un dossier de code réutilisable avec ses variables et outputs. On écrit le VPC une fois et on l'appelle pour dev, recette et prod."},
+ {t:"qcm", q:"Comment éviter que deux personnes lancent apply en même temps ?", o:["Avec un verrou de state (DynamoDB ou lock natif S3)","En se prévenant sur Teams","Avec terraform fmt","Avec un .gitignore"], a:0, e:"Le backend pose un verrou pendant plan/apply. Sans lui, deux écritures simultanées peuvent corrompre le state."},
+ {t:"vf", q:"Le fichier terraform.tfvars contenant des secrets peut être commité sur GitHub.", a:false, e:"Faux : on l'ajoute au .gitignore, et on lit les secrets depuis Secrets Manager / SSM Parameter Store ou des variables d'environnement TF_VAR_."},
+ {t:"qcm", q:"Que signifie une « dérive » détectée par terraform plan ?", o:["Une erreur de syntaxe","Quelqu'un a modifié la ressource à la main, hors du code","Un provider obsolète","Un module manquant"], a:1, e:"Le plan propose alors de remettre la ressource comme dans le code. Règle : toute modification passe par le code et une PR."},
+ {t:"qcm", q:"Ansible se connecte aux serveurs Linux…", o:["Avec un agent installé","En SSH, sans agent","Par FTP","Par SNMP"], a:1, e:"Ansible est agentless : SSH pour Linux, WinRM (ou SSH) pour Windows. Il suffit de Python côté cible."},
+ {t:"match", q:"Associe chaque notion Ansible à sa définition :", pairs:[["Inventaire","Liste des machines et groupes"],["Playbook","Fichier YAML qui décrit quoi faire"],["Rôle","Ensemble réutilisable de tâches"],["Module","Action unitaire (apt, copy, service…)"],["Handler","Tâche lancée seulement si notifiée (ex. redémarrer)"]], e:"Un playbook applique des rôles à des groupes de l'inventaire ; chaque tâche appelle un module."},
+ {t:"qcm", q:"« Idempotent » signifie…", o:["Qu'on peut relancer le playbook sans rien casser : il ne change que ce qui doit l'être","Que le playbook est chiffré","Qu'il s'exécute une seule fois","Qu'il est plus rapide"], a:0, e:"Le module apt vérifie si le paquet est déjà installé avant d'agir. C'est pourquoi on préfère les modules à la commande shell brute."},
+ {t:"qcm", q:"Comment chiffrer un mot de passe dans un dépôt Ansible ?", o:["ansible-vault","base64","chmod 600","Un commentaire YAML"], a:0, e:"ansible-vault encrypt chiffre un fichier de variables en AES-256 ; on le déchiffre à l'exécution avec --ask-vault-pass ou un fichier de mot de passe hors du dépôt."},
+ {t:"qcm", q:"Terraform ou Ansible pour créer un VPC et ses subnets ?", o:["Terraform","Ansible","Les deux pareils","Aucun"], a:0, e:"Terraform crée l'infrastructure (provisioning) et garde un state. Ansible configure l'intérieur des machines (paquets, fichiers, services). On les enchaîne souvent."},
+ {t:"vf", q:"`ansible-playbook site.yml --check` applique les changements.", a:false, e:"Faux : --check est un mode simulation (dry run), à combiner avec --diff pour voir les modifications sans rien toucher."},
+ {t:"qcm", q:"Quel outil vérifie la sécurité du code Terraform avant déploiement ?", o:["Checkov ou tfsec/Trivy","Ansible","CloudTrail","Wireshark"], a:0, e:"Ils détectent un bucket public, un SG ouvert à 0.0.0.0/0, un chiffrement absent… directement dans la PR."},
+ {t:"order", q:"Pipeline IaC sécurisé : remets dans l'ordre :", items:["Commit sur une branche","PR : fmt, validate, Checkov, plan commenté","Revue et approbation","Merge sur main","apply via OIDC (sans clé)"], e:"Personne n'applique depuis son poste : seul le pipeline, avec un rôle temporaire, modifie la production."},
+]},
+{ id:13, name:"Docker", icon:"🐳", color:"#2dd4bf", boss:"Le Conteneur Évadé", qs:[
+ {t:"qcm", q:"Quelle différence entre une image et un conteneur ?", o:["Aucune","L'image est le modèle figé, le conteneur est une instance qui tourne","Le conteneur est plus gros","L'image tourne, le conteneur est stocké"], a:1, e:"Comme une classe et un objet : une image (couches en lecture seule) peut lancer plusieurs conteneurs, chacun avec sa couche d'écriture."},
+ {t:"match", q:"Associe chaque instruction Dockerfile à son rôle :", pairs:[["FROM","Image de base"],["RUN","Exécuter une commande au build"],["COPY","Copier des fichiers dans l'image"],["USER","Choisir l'utilisateur qui exécute"],["CMD","Commande lancée au démarrage"]], e:"Chaque RUN, COPY ou ADD crée une couche. Les secrets copiés dans une couche y restent même si on les supprime ensuite."},
+ {t:"vf", q:"Supprimer un fichier secret dans une instruction RUN suivante le retire de l'image.", a:false, e:"Faux : il reste dans la couche précédente, lisible avec docker history ou en extrayant l'image. On utilise les secrets de build (--secret) ou un build multi-stage."},
+ {t:"qcm", q:"Pourquoi ajouter `USER app` dans un Dockerfile ?", o:["Pour aller plus vite","Pour que le processus ne tourne pas en root dans le conteneur","Pour nommer l'image","C'est obligatoire"], a:1, e:"Par défaut le processus tourne en root. En cas de faille dans l'appli et d'évasion du conteneur, l'attaquant serait root sur l'hôte."},
+ {t:"qcm", q:"Quel est l'intérêt d'un build multi-stage ?", o:["Avoir plusieurs CMD","Compiler dans une image complète puis ne copier que le binaire dans une image minimale","Lancer plusieurs conteneurs","Chiffrer l'image"], a:1, e:"L'image finale ne contient ni compilateur ni outils : moins de vulnérabilités, moins de taille, moins d'outils pour un attaquant."},
+ {t:"qcm", q:"Que risque-t-on avec `docker run --privileged` ?", o:["Rien","Le conteneur obtient presque tous les droits sur l'hôte","Il tourne plus lentement","Il perd le réseau"], a:1, e:"--privileged donne toutes les capabilities et l'accès aux périphériques : s'évader vers l'hôte devient trivial. À ne jamais utiliser en production."},
+ {t:"vf", q:"Un utilisateur membre du groupe docker est quasiment root sur la machine.", a:true, e:"Vrai : il peut lancer `docker run -v /:/host` et modifier tout le système de fichiers de l'hôte. L'appartenance au groupe docker se gère comme un accès root."},
+ {t:"qcm", q:"Comment figer précisément la version d'une image ?", o:["Avec le tag latest","Avec le digest sha256","Avec un commentaire","Avec docker ps"], a:1, e:"nginx@sha256:… est immuable, alors qu'un tag peut être déplacé vers une autre image. On met à jour les digests avec Dependabot ou Renovate."},
+ {t:"match", q:"Associe chaque commande à son usage :", pairs:[["docker ps","Conteneurs en cours"],["docker logs","Sortie d'un conteneur"],["docker exec -it","Ouvrir un shell dans un conteneur"],["docker inspect","Configuration détaillée"],["docker history","Couches d'une image"]], e:"Les commandes de base pour dépanner ou investiguer un conteneur."},
+ {t:"qcm", q:"Où stocker les données d'une base de données en conteneur ?", o:["Dans la couche du conteneur","Dans un volume","Dans l'image","Dans /tmp"], a:1, e:"La couche d'écriture disparaît avec le conteneur. Un volume persiste et peut être sauvegardé."},
+ {t:"qcm", q:"Quel outil scanne une image à la recherche de CVE ?", o:["Trivy","Ansible","Kerberos","LAPS"], a:0, e:"trivy image mon-app:1.0 liste les paquets vulnérables par gravité. Grype et Docker Scout font la même chose."},
+ {t:"qcm", q:"Que fait `--read-only` au lancement d'un conteneur ?", o:["Rend le système de fichiers du conteneur non modifiable","Bloque le réseau","Empêche les logs","Chiffre les volumes"], a:0, e:"Un attaquant ne peut plus déposer d'outil ni modifier l'appli. On ajoute un tmpfs pour les dossiers qui doivent être inscriptibles."},
+ {t:"vf", q:"Par défaut, Docker publie un port avec -p en contournant souvent les règles ufw.", a:true, e:"Vrai : Docker écrit ses propres règles iptables. Un -p 5432:5432 expose la base à Internet malgré ufw. Lie le port à 127.0.0.1 (-p 127.0.0.1:5432:5432) si l'accès doit rester local."},
+ {t:"qcm", q:"Dans docker-compose, comment isoler la base de données du réseau public ?", o:["La mettre sur un réseau interne sans ports publiés","Changer son nom","Utiliser latest","Ajouter restart: always"], a:0, e:"Seul le service web publie un port ; la base n'est joignable que par les services du même réseau interne."},
+ {t:"qcm", q:"Quelle image de base réduit le plus la surface d'attaque ?", o:["ubuntu:latest","distroless ou alpine","debian complète","Une image Windows"], a:1, e:"Distroless ne contient même pas de shell : moins de paquets, donc moins de CVE et moins d'outils pour l'attaquant."},
+ {t:"order", q:"Remets la chaîne de livraison d'une image dans l'ordre :", items:["Build (Dockerfile multi-stage)","Scan Trivy (bloque HIGH/CRITICAL)","Signature cosign","Push vers le registre (ECR)","Déploiement par digest"], e:"Seule une image scannée et signée part en production, référencée par son digest."},
+]}
+);
+
+FLASH.push(
+ {lvl:10,q:"Comment sécurises-tu un nouveau serveur Linux ?",a:"Mises à jour, compte admin nominatif avec sudo, SSH par clé uniquement et root interdit, pare-feu qui refuse tout sauf les ports utiles, suppression des services inutiles, journaux envoyés vers un serveur central, et SELinux/AppArmor actif."},
+ {lvl:10,q:"Explique les permissions Linux rwx.",a:"Trois groupes de trois droits : propriétaire, groupe, autres. r=4 (lire), w=2 (écrire), x=1 (exécuter ; pour un dossier, y entrer). 640 = le propriétaire lit et écrit, le groupe lit, les autres rien."},
+ {lvl:10,q:"Qu'est-ce que le bit SUID et pourquoi est-ce risqué ?",a:"Il fait s'exécuter un binaire avec les droits de son propriétaire. Un binaire SUID root qui permet d'ouvrir un shell (find, vim, python) donne root à n'importe qui. On les liste avec find -perm -4000 et on retire ceux qui ne sont pas nécessaires."},
+ {lvl:10,q:"Un serveur Linux est suspecté compromis : que regardes-tu ?",a:"Connexions (last, auth.log), processus et ports (ps, ss -tlnp), tâches cron et services systemd récents, clés dans authorized_keys, comptes avec UID 0, fichiers modifiés récemment. D'abord isoler, et copier les preuves avant d'éteindre."},
+ {lvl:11,q:"Comment protèges-tu un Active Directory ?",a:"Modèle de tiering, comptes admin séparés et utilisés sur des postes dédiés, LAPS, restriction de NTLM, mots de passe longs ou gMSA pour les comptes de service, audit régulier avec BloodHound ou PingCastle, journalisation centralisée des événements clés."},
+ {lvl:11,q:"Qu'est-ce qu'une GPO et comment s'applique-t-elle ?",a:"Un ensemble de paramètres appliqués aux utilisateurs ou ordinateurs. Ordre LSDOU : Local, Site, Domaine, OU. La plus proche de l'objet gagne en cas de conflit, sauf si une GPO est forcée."},
+ {lvl:11,q:"Qu'est-ce que le Pass-the-Hash ?",a:"Avec NTLM, le hash du mot de passe suffit pour s'authentifier : pas besoin de le casser. L'attaquant le vole en mémoire (LSASS) et se connecte ailleurs. Parades : LAPS, Credential Guard, restreindre NTLM, tiering."},
+ {lvl:11,q:"Quels événements Windows surveiller en priorité ?",a:"4625 (échecs de connexion), 4624 type 10 (RDP), 4720 (création de compte), 4728/4732/4756 (ajout à un groupe privilégié), 4769 avec chiffrement RC4 (Kerberoasting), 1102 (journal effacé)."},
+ {lvl:12,q:"Pourquoi faire de l'Infrastructure as Code ?",a:"L'infrastructure est versionnée, relue en PR, reproductible et testable. On peut recréer un environnement à l'identique, détecter les modifications manuelles et scanner la sécurité avant le déploiement."},
+ {lvl:12,q:"Terraform ou Ansible : quelle différence ?",a:"Terraform est déclaratif et gère le cycle de vie de l'infrastructure (réseau, VM, IAM) grâce à son state. Ansible configure le contenu des machines en SSH sans agent : paquets, fichiers, services. Dans Ymmo, Terraform crée les EC2 et Ansible les configure."},
+ {lvl:12,q:"Comment protèges-tu le state Terraform ?",a:"Backend S3 privé, chiffré par KMS, versionné, avec verrouillage, accès limité au rôle du pipeline. Jamais commité dans Git. Les secrets restent dans Secrets Manager et sont marqués sensitive."},
+ {lvl:12,q:"Qu'est-ce que l'idempotence ?",a:"Lancer la même configuration plusieurs fois donne le même résultat sans effet de bord : seuls les écarts sont corrigés. Terraform et les modules Ansible sont idempotents, une commande shell brute ne l'est pas forcément."},
+ {lvl:13,q:"Comment sécurises-tu une image Docker ?",a:"Image de base minimale épinglée par digest, build multi-stage, USER non-root, aucun secret dans les couches, scan Trivy bloquant dans la CI, signature cosign, et à l'exécution : read-only, capabilities retirées, pas de --privileged."},
+ {lvl:13,q:"Conteneur ou VM : quelle isolation ?",a:"Le conteneur partage le noyau de l'hôte et s'isole par namespaces et cgroups : léger mais une faille noyau peut permettre une évasion. La VM a son propre noyau sur un hyperviseur : isolation plus forte."},
+ {lvl:13,q:"Pourquoi le groupe docker est-il dangereux ?",a:"Ses membres parlent au démon Docker, qui tourne en root. Ils peuvent monter / de l'hôte dans un conteneur et tout modifier. C'est équivalent à un accès root."},
+ {lvl:13,q:"Qu'est-ce qu'une couche d'image ?",a:"Chaque instruction RUN, COPY ou ADD crée une couche en lecture seule empilée sur la précédente. Elles sont partagées entre images, ce qui économise de l'espace, mais un fichier ajouté dans une couche reste dans l'historique même s'il est supprimé plus tard."}
+);
+
+// ===== Fiches de cours (zones 1 à 5) =====
+const COURS={
+1:[
+ {t:"Le modèle OSI et TCP/IP",kw:["couche","osi","routeur","switch","mac"],
+  h:`<p>Le modèle OSI découpe une communication en 7 couches. Chaque équipement travaille à une couche précise : le <b>switch</b> lit les adresses MAC (couche 2), le <b>routeur</b> lit les adresses IP (couche 3), le <b>pare-feu applicatif</b> lit le contenu HTTP (couche 7).</p><p>Astuce : quand tu dépannes, monte les couches une par une (câble → IP → port → application).</p>`,
+  g:()=>DG.stack([["7 Application","HTTP, DNS, SSH"],["6 Présentation","TLS, encodage"],["5 Session","sessions"],["4 Transport","TCP, UDP · ports"],["3 Réseau","IP · routeur"],["2 Liaison","Ethernet, MAC · switch"],["1 Physique","câble, Wi-Fi"]])},
+ {t:"TCP, UDP et la poignée de main",kw:["syn","ack","tcp","udp","rst","handshake","fin"],
+  h:`<p><b>TCP</b> est fiable : il ouvre la connexion en 3 temps, numérote et renvoie les paquets perdus. <b>UDP</b> envoie sans connexion : plus rapide, utilisé par le DNS, la VoIP ou WireGuard.</p><ul><li>SYN → SYN-ACK → ACK : connexion ouverte.</li><li>RST : refus ou coupure brutale (port fermé).</li><li>Pas de réponse : un pare-feu filtre.</li></ul>`,
+  g:()=>DG.seq(["Client","Serveur"],[[0,1,"SYN"],[1,0,"SYN-ACK"],[0,1,"ACK"],[0,1,"Données (HTTP…)"],[0,1,"FIN"]])},
+ {t:"Adressage IP et sous-réseaux",kw:["/26","/28","subnet","adresses","1918","privée","169.254","nat"],
+  h:`<p>Le masque /n indique combien de bits sont fixés pour le réseau. Il reste 32−n bits pour les machines : un /24 = 256 adresses, un /26 = 64, un /28 = 16.</p><ul><li>Réseau classique : on retire 2 adresses (réseau et broadcast).</li><li>AWS : on retire 5 adresses par subnet.</li><li>Plages privées RFC 1918 : 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.</li><li>Le NAT traduit des adresses privées en une adresse publique : il cache, mais ne filtre pas.</li></ul>`,
+  g:()=>DG.nest({l:"10.0.0.0/24 · 256 adresses",c:[{l:"/26 · 64",s:"10.0.0.0"},{l:"/26 · 64",s:"10.0.0.64"},{l:"/26 · 64",s:"10.0.0.128"},{l:"/26 · 64",s:"10.0.0.192"}]})},
+ {t:"DNS, DHCP et ARP",kw:["dns","dhcp","arp","mx","dnssec","doh","dot","53","passerelle"],
+  h:`<p><b>DHCP</b> donne une IP en 4 messages (DORA). <b>ARP</b> trouve l'adresse MAC qui correspond à une IP sur le réseau local, sans aucune authentification, d'où l'ARP spoofing. <b>DNS</b> traduit un nom en IP.</p><ul><li>DNSSEC signe les réponses (authenticité).</li><li>DoT / DoH chiffrent les requêtes (confidentialité).</li><li>Enregistrements : A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail), PTR (inverse), TXT (SPF, DKIM).</li></ul>`,
+  g:()=>DG.seq(["Poste","Serveur DHCP"],[[0,1,"Discover (broadcast)"],[1,0,"Offer : 192.168.1.20 ?"],[0,1,"Request : je prends"],[1,0,"Ack : bail de 24 h"]],{off:2})},
+ {t:"Pare-feu, DMZ et VPN",kw:["pare-feu","stateless","stateful","dmz","vpn","wireguard","ipsec","nmap","filtré"],
+  h:`<p>Un pare-feu <b>stateful</b> retient les connexions ouvertes et laisse passer les réponses tout seul. Un pare-feu <b>stateless</b> juge chaque paquet isolément : il faut aussi écrire les règles de retour.</p><p>La <b>DMZ</b> place les serveurs exposés entre deux pare-feu : un serveur web compromis ne donne pas directement accès au réseau interne.</p>`,
+  g:()=>DG.flow([["Internet","attaquants potentiels"],["Pare-feu externe","n'ouvre que 80/443"],["DMZ","serveur web, reverse proxy"],["Pare-feu interne","flux précis seulement"],["LAN interne","postes, AD, bases de données"]],{w:380,bh:42})},
+ {t:"Ports à connaître",kw:["port","22","3389","5432","88","443","ssh","rdp","http"],
+  h:`<table class="tb"><tr><th>Port</th><th>Service</th><th>Port</th><th>Service</th></tr><tr><td>22</td><td>SSH</td><td>443</td><td>HTTPS</td></tr><tr><td>25</td><td>SMTP</td><td>445</td><td>SMB</td></tr><tr><td>53</td><td>DNS</td><td>636</td><td>LDAPS</td></tr><tr><td>80</td><td>HTTP</td><td>3306</td><td>MySQL</td></tr><tr><td>88</td><td>Kerberos</td><td>3389</td><td>RDP</td></tr><tr><td>389</td><td>LDAP</td><td>5432</td><td>PostgreSQL</td></tr></table><p>Codes HTTP : 2xx succès, 3xx redirection, 401 non authentifié, 403 interdit, 5xx erreur serveur.</p>`},
+],
+2:[
+ {t:"Chiffrer, hacher, encoder",kw:["base64","hash","sha","md5","argon2","bcrypt","sel","encodage"],
+  h:`<ul><li><b>Chiffrer</b> : réversible avec une clé → confidentialité (AES).</li><li><b>Hacher</b> : à sens unique → intégrité, mots de passe (SHA-256, Argon2).</li><li><b>Encoder</b> : simple changement de format, réversible par tous (Base64) → aucune sécurité.</li></ul><p>Pour les mots de passe, on veut un hachage <b>lent</b> avec un <b>sel</b> unique : Argon2, bcrypt, scrypt. SHA-256 est trop rapide, MD5 et SHA-1 sont cassés.</p>`,
+  g:()=>DG.hflow([["mot de passe","+ sel aléatoire"],["Argon2","lent exprès"],["empreinte","stockée en base"]],{bw:140})},
+ {t:"Symétrique ou asymétrique",kw:["aes","rsa","ecdsa","clé privée","clé publique","signer","ecb","gcm","ed25519","symétrique"],
+  h:`<p><b>Symétrique</b> (AES-GCM, ChaCha20) : une seule clé partagée, très rapide. Évite le mode ECB, qui laisse voir les motifs.</p><p><b>Asymétrique</b> (RSA, ECDSA, Ed25519) : une paire de clés.</p><ul><li>Chiffrer pour quelqu'un → avec <b>sa</b> clé publique.</li><li>Signer → avec <b>ta</b> clé privée ; tout le monde vérifie avec ta clé publique.</li></ul>`,
+  g:()=>DG.seq(["Alice","Bob"],[[0,0,"signe avec SA clé privée"],[0,1,"message + signature"],[1,1,"vérifie avec la clé publique d'Alice"],[1,1,"auteur prouvé + intact"]],{cw:200})},
+ {t:"La poignée de main TLS 1.3",kw:["tls","forward secrecy","ecdhe","session","handshake","https","hsts"],
+  h:`<p>TLS combine les deux familles : l'asymétrique authentifie le serveur et crée un secret commun (ECDHE), puis le symétrique (AES-GCM) chiffre les données.</p><p>Les clés ECDHE sont jetées après chaque session : c'est la <b>forward secrecy</b>. Voler la clé privée du serveur plus tard ne déchiffre pas le passé.</p><p><b>HSTS</b> oblige le navigateur à rester en HTTPS.</p>`,
+  g:()=>DG.seq(["Navigateur","Serveur"],[[0,1,"ClientHello + clé ECDHE"],[1,0,"ServerHello + clé ECDHE"],[1,0,"Certificat + signature"],[0,0,"vérifie la chaîne de confiance"],[0,1,"Finished"],[0,1,"HTTP chiffré AES-GCM",'#22c55e']])},
+ {t:"Certificats et PKI",kw:["certificat","ca","racine","intermédiaire","ocsp","acme","révoqu","mtls","let's encrypt"],
+  h:`<p>Le navigateur fait confiance à une liste d'autorités <b>racines</b>. La racine signe une autorité <b>intermédiaire</b>, qui signe le certificat du site. Le navigateur remonte la chaîne et vérifie : signatures, nom dans le SAN, dates, révocation (OCSP/CRL).</p><p>Un certificat valide prouve le <b>nom de domaine</b>, pas l'honnêteté du site. En <b>mTLS</b>, le client présente aussi un certificat.</p>`,
+  g:()=>DG.flow([["Autorité racine","dans le magasin du navigateur"],["CA intermédiaire","signée par la racine"],["Certificat du serveur","exemple.fr, signé par l'intermédiaire"]],{w:380})},
+ {t:"La cryptographie dans AWS",kw:["kms","data key","enveloppe","acm","secrets manager","cloudhsm","hsm"],
+  h:`<p>Avec <b>KMS</b>, la clé maîtresse ne quitte jamais le HSM. On utilise le <b>chiffrement enveloppe</b> : KMS fournit une data key, qui chiffre les données localement ; on stocke la data key chiffrée à côté.</p><ul><li>ACM : certificats TLS gratuits et renouvelés.</li><li>Secrets Manager : secrets avec rotation automatique.</li><li>CloudHSM : HSM dédié à un client.</li></ul>`,
+  g:()=>DG.flow([["Clé KMS (dans le HSM)","ne sort jamais"],["Data key","générée par KMS"],["Données chiffrées","+ data key chiffrée stockée avec"]],{w:380})},
+],
+3:[
+ {t:"Architecture d'un VPC",kw:["subnet","public","privé","internet gateway","igw","nat","az","zone","vpc","3 tiers"],
+  h:`<p>Un subnet est <b>public</b> uniquement parce que sa table de routage envoie 0.0.0.0/0 vers une <b>Internet Gateway</b>. Les subnets privés sortent par une <b>NAT Gateway</b> placée dans un subnet public (une par AZ pour la résilience).</p><p>Architecture 3 tiers : ALB public → application privée → base de données privée sans Internet.</p>`,
+  g:()=>DG.nest({l:"Région eu-west-3 (Paris)",c:[{l:"VPC 10.0.0.0/16",v:1,c:[{l:"Internet Gateway",w:300,h:36},{l:"AZ a",c:[{l:"Subnet public",v:1,c:[{l:"ALB"},{l:"NAT GW"}]},{l:"Subnet privé",v:1,c:[{l:"EC2 appli"},{l:"RDS"}]}]}]}]})},
+ {t:"Security Group ou NACL",kw:["security group","nacl","stateful","stateless","éphémères","sg","deny"],
+  h:`<table class="tb"><tr><th></th><th>Security Group</th><th>NACL</th></tr><tr><td>Niveau</td><td>Interface (instance)</td><td>Subnet</td></tr><tr><td>État</td><td>Stateful</td><td>Stateless</td></tr><tr><td>Règles</td><td>Allow seulement</td><td>Allow et Deny, par numéro</td></tr><tr><td>Retour</td><td>Automatique</td><td>Ouvrir 1024-65535</td></tr></table><p>Bonne pratique : un SG référence un autre SG (ex. l'appli n'accepte que le SG de l'ALB) plutôt que des IP.</p>`,
+  g:()=>DG.hflow([["Internet",""],["NACL","filtre du subnet"],["Security Group","filtre de l'instance"],["EC2",""]],{bw:118})},
+ {t:"Accéder sans ouvrir de port",kw:["ssm","session manager","bastion","instance connect","eice","rdp","ssh"],
+  h:`<p>L'agent <b>SSM</b> sur l'instance ouvre lui-même une connexion <b>sortante</b> vers le service SSM. Tu te connectes ensuite depuis la console ou la CLI : aucun port entrant, droits gérés par IAM, sessions enregistrées.</p><p>Alternative : <b>EC2 Instance Connect Endpoint</b> pour un SSH natif vers une instance privée.</p>`,
+  g:()=>DG.seq(["Admin","Service SSM","Agent sur EC2"],[[2,1,"connexion sortante HTTPS"],[0,1,"start-session (IAM)"],[1,2,"relaie la session"],[1,1,"journalisée (S3/CloudWatch)"]],{cw:160})},
+ {t:"Endpoints et interconnexion",kw:["endpoint","gateway endpoint","peering","transit","privatelink","direct connect","vpn","sourcevpce"],
+  h:`<ul><li><b>Gateway endpoint</b> (S3, DynamoDB) : gratuit, ajouté comme route.</li><li><b>Interface endpoint</b> (PrivateLink) : une interface réseau privée vers un service.</li><li><b>Peering</b> : relie 2 VPC, non transitif.</li><li><b>Transit Gateway</b> : hub central pour beaucoup de VPC et le réseau sur site.</li><li><b>Site-to-Site VPN</b> (IPsec par Internet) ou <b>Direct Connect</b> (lien dédié, non chiffré par défaut).</li></ul>`,
+  g:()=>DG.hub("Transit Gateway",[["VPC Prod",""],["VPC Dev",""],["VPC Partagé","AD, DNS"],["Sur site","VPN / DX"]])},
+ {t:"Protéger et surveiller le réseau",kw:["imdsv2","ssrf","waf","shield","flow logs","guardduty","ddos"],
+  h:`<ul><li><b>IMDSv2</b> : exige un jeton obtenu par PUT, ce qui bloque le vol d'identifiants par SSRF.</li><li><b>WAF</b> devant l'ALB ou CloudFront : SQLi, XSS, limitation de débit.</li><li><b>Shield Standard</b> : anti-DDoS gratuit.</li><li><b>VPC Flow Logs</b> : qui parle à qui (IP, ports, accepté/rejeté).</li><li><b>GuardDuty</b> : détection gérée des comportements suspects.</li></ul>`,
+  g:()=>DG.hflow([["Utilisateur",""],["CloudFront + WAF","+ Shield"],["ALB","subnet public"],["Appli","IMDSv2"]],{bw:125})},
+],
+4:[
+ {t:"Les identités IAM",kw:["utilisateur","rôle","groupe","root","sts","temporaires","get-caller-identity"],
+  h:`<ul><li><b>Utilisateur</b> : identifiants permanents. À éviter pour les machines.</li><li><b>Groupe</b> : un conteneur de policies, pas une identité.</li><li><b>Rôle</b> : endossé via STS, donne des identifiants <b>temporaires</b> (15 min à quelques heures).</li><li><b>Root</b> : MFA matériel, aucune clé, usage exceptionnel.</li></ul><p>Réflexe : <code>aws sts get-caller-identity</code> pour savoir qui tu es.</p>`,
+  g:()=>DG.seq(["EC2 / pipeline","STS","S3"],[[0,1,"AssumeRole"],[1,1,"vérifie la trust policy"],[1,0,"clés temporaires (1 h)"],[0,2,"appel signé"]],{cw:170})},
+ {t:"Comment AWS décide",kw:["deny","évaluation","scp","boundary","explicite","plafond","allow"],
+  h:`<p>Tout est <b>refusé par défaut</b>. Un seul <b>Deny explicite</b>, où qu'il soit, l'emporte. Ensuite, chaque plafond (SCP, permission boundary, session policy) doit laisser passer, et une policy d'identité ou de ressource doit autoriser.</p><p>SCP et boundary ne <b>donnent</b> jamais de droit : elles limitent.</p>`,
+  g:()=>DG.flow([["Deny explicite quelque part ?","oui → REFUSÉ"],["SCP de l'organisation autorise ?","non → refusé"],["Policy d'identité ou de ressource autorise ?","non → refusé"],["Permission boundary autorise ?","non → refusé"],["AUTORISÉ",""]],{w:400,bh:44})},
+ {t:"Les types de policies",kw:["policy","trust policy","bucket policy","principal","condition","requestedregion","abac","tag","mfa"],
+  h:`<table class="tb"><tr><th>Policy</th><th>Rôle</th></tr><tr><td>Identité</td><td>Ce qu'un utilisateur ou rôle peut faire</td></tr><tr><td>Ressource</td><td>Qui peut accéder à ce bucket, cette clé…</td></tr><tr><td>Trust policy</td><td>Qui peut endosser ce rôle</td></tr><tr><td>SCP</td><td>Plafond d'un compte</td></tr><tr><td>Boundary</td><td>Plafond d'une identité</td></tr></table><p>Les <b>Conditions</b> affinent : aws:RequestedRegion, aws:MultiFactorAuthPresent, aws:SourceVpce, tags (ABAC).</p>`},
+ {t:"OIDC : déployer sans clé",kw:["oidc","github","assumerolewithwebidentity","sub","jwt"],
+  h:`<p>GitHub Actions reçoit un jeton <b>OIDC</b> signé décrivant le dépôt et la branche. AWS vérifie la signature puis la <b>trust policy</b> du rôle (claim <code>sub</code> = repo:moi/projet:ref:refs/heads/main) et renvoie des clés temporaires. Aucune clé n'est stockée dans GitHub.</p>`,
+  g:()=>DG.seq(["GitHub Actions","AWS STS","Compte AWS"],[[0,0,"jeton OIDC (repo, branche)"],[0,1,"AssumeRoleWithWebIdentity"],[1,1,"vérifie sub + audience"],[1,0,"clés temporaires"],[0,2,"terraform apply"]],{cw:170})},
+ {t:"Élévation de privilèges et moindre privilège",kw:["passrole","escalad","createpolicyversion","access analyzer","simulat","moindre privilège","responsabilité"],
+  h:`<p>Permissions dangereuses : <b>iam:PassRole</b> + création de ressource, <b>iam:CreatePolicyVersion</b>, <b>iam:AttachUserPolicy</b>, <b>lambda:UpdateFunctionCode</b> sur une fonction puissante.</p><p>Pour réduire : <b>IAM Access Analyzer</b> génère une policy à partir de l'usage réel (CloudTrail), le <b>Policy Simulator</b> teste sans exécuter.</p><p>Responsabilité partagée : AWS sécurise le cloud, toi ce que tu mets dedans (OS d'EC2, IAM, données).</p>`,
+  g:()=>DG.flow([["Compte développeur","iam:PassRole + ec2:RunInstances"],["Lance une EC2 avec le rôle Admin",""],["Lit les clés du rôle sur l'instance","→ devient admin"]],{w:380,c:"#f87171"})},
+],
+5:[
+ {t:"Authentification et autorisation",kw:["authentification","autorisation","aaa","mfa","fido2","totp","sms","fatigue","passkey"],
+  h:`<p><b>Authentification</b> : qui es-tu ? <b>Autorisation</b> : as-tu le droit ? <b>Traçabilité</b> : qu'as-tu fait ? (AAA)</p><p>Facteurs MFA, du plus faible au plus fort : SMS (SIM swapping) → TOTP → notification push (fatigue MFA) → <b>FIDO2/passkey</b>, liée au vrai nom de domaine, donc résistante au phishing.</p>`,
+  g:()=>DG.stack([["FIDO2 / passkey","résiste au phishing"],["Push avec code","contre la fatigue MFA"],["TOTP (appli)","rejouable sur un faux site"],["SMS","SIM swapping"]],{off:4})},
+ {t:"Kerberos",kw:["kerberos","tgt","kdc","ticket","krbtgt","golden","kerberoasting","spn","as-rep","horloge"],
+  h:`<p>L'utilisateur s'authentifie une fois auprès du <b>KDC</b> (le contrôleur de domaine) et reçoit un <b>TGT</b>. Il échange ce TGT contre un ticket pour chaque service. Le mot de passe ne circule jamais. Les tickets sont horodatés : les horloges doivent être synchronisées.</p><ul><li><b>Kerberoasting</b> : casser hors ligne le ticket d'un compte de service.</li><li><b>Golden Ticket</b> : avec le hash de krbtgt, forger n'importe quel TGT.</li></ul>`,
+  g:()=>DG.seq(["Utilisateur","KDC (DC)","Serveur de fichiers"],[[0,1,"AS-REQ (preuve chiffrée)"],[1,0,"TGT"],[0,1,"TGS-REQ : TGT + « cifs/srv »"],[1,0,"ticket de service"],[0,2,"AP-REQ : ticket"],[2,0,"accès accordé"]],{cw:175})},
+ {t:"OAuth 2.0 et OpenID Connect",kw:["oauth","oidc","pkce","authorization code","access token","id token","client credentials","implicit"],
+  h:`<p><b>OAuth2</b> délègue un accès (access token) : c'est de l'autorisation. <b>OIDC</b> ajoute un ID token qui décrit l'utilisateur : c'est de l'authentification.</p><p>Flux recommandé : <b>Authorization Code + PKCE</b>. Machine à machine : <b>Client Credentials</b>. Implicit et Password sont obsolètes.</p>`,
+  g:()=>DG.seq(["Navigateur / appli","Serveur d'autorisation","API"],[[0,1,"login + code_challenge (PKCE)"],[1,0,"code d'autorisation"],[0,1,"code + code_verifier"],[1,0,"access token (+ ID token)"],[0,2,"Authorization: Bearer …"]],{cw:180})},
+ {t:"Les JWT",kw:["jwt","claim","aud","exp","iss","sub","signé","cookie","httponly","localstorage"],
+  h:`<p>Un JWT a 3 parties en base64 : <b>en-tête</b>, <b>contenu</b> (claims), <b>signature</b>. Il est signé, pas chiffré : tout le monde peut le lire.</p><p>L'API doit vérifier : la signature, <code>exp</code> (expiration), <code>iss</code> (émetteur) et <code>aud</code> (destinataire). Stockage navigateur : cookie HttpOnly; Secure; SameSite.</p>`,
+  g:()=>DG.hflow([["Header","alg, typ"],["Payload","sub, aud, exp…"],["Signature","clé de l'émetteur"]],{bw:140})},
+ {t:"SAML et annuaires",kw:["saml","ldap","ldaps","636","agdlp","sso","assertion"],
+  h:`<p><b>SAML 2.0</b> : SSO d'entreprise par assertions XML signées entre un fournisseur d'identité (IdP) et une application (SP).</p><p><b>LDAP</b> (389) interroge l'annuaire, <b>LDAPS</b> (636) le fait en TLS.</p><p><b>AGDLP</b> : Comptes → groupes Globaux → groupes de Domaine Local → Permissions.</p>`,
+  g:()=>DG.hflow([["Comptes",""],["Groupes globaux","métier"],["Groupes DL","ressource"],["Permissions",""]],{bw:118})},
+],
+};
+
+// ===== Fiches de cours (zones 6 à 13) =====
+Object.assign(COURS,{
+6:[
+ {t:"Le pipeline DevSecOps",kw:["pipeline","shift-left","pre-commit","pull request","étapes","sast","dast","sca"],
+  h:`<p>Le <b>shift-left</b> place chaque contrôle le plus tôt possible : une faille trouvée dans la PR coûte bien moins cher qu'en production.</p><ul><li><b>SAST</b> : lit ton code sans l'exécuter (Semgrep).</li><li><b>SCA</b> : compare tes dépendances aux CVE connues.</li><li><b>DAST</b> : attaque l'appli en fonctionnement (OWASP ZAP).</li></ul>`,
+  g:()=>DG.flow([["Pre-commit","Gitleaks : pas de secret"],["Pull request","SAST, SCA, Checkov, terraform plan"],["Build","image + scan Trivy"],["Déploiement","OIDC, apply, image signée"],["Exploitation","CloudTrail, GuardDuty, DAST"]],{w:380,bh:44})},
+ {t:"Les secrets",kw:["secret","clé aws","gitleaks","historique","révoque"],
+  h:`<p>Un secret poussé sur Git est compromis immédiatement : des robots scannent GitHub en continu.</p><ol><li>Révoquer et remplacer la clé.</li><li>Vérifier dans CloudTrail si elle a servi.</li><li>Nettoyer l'historique (git filter-repo).</li><li>Ajouter Gitleaks en pre-commit et dans la CI.</li></ol><p>Les secrets vivent dans Secrets Manager / SSM, jamais dans le code.</p>`},
+ {t:"Vulnérabilités et priorités",kw:["cvss","critical","high","kev","epss","sbom","syft","owasp","a03","supply chain"],
+  h:`<p><b>CVSS</b> note la gravité : Low &lt; 4, Medium &lt; 7, High &lt; 9, Critical ≥ 9. Pour prioriser, on ajoute <b>KEV</b> (failles activement exploitées) et <b>EPSS</b> (probabilité d'exploitation).</p><p>Le <b>SBOM</b> (Syft) liste tous les composants : à la sortie d'une faille type Log4Shell, tu sais en minutes si tu es touché. OWASP 2025 A03 = chaîne d'approvisionnement logicielle.</p>`,
+  g:()=>DG.stack([["Critical","9,0 – 10"],["High","7,0 – 8,9"],["Medium","4,0 – 6,9"],["Low","0,1 – 3,9"]],{off:7})},
+ {t:"Sécuriser GitHub Actions",kw:["sha","github","action","tag","injection","pull_request","permissions"],
+  h:`<ul><li>Épingler les actions par <b>SHA</b> (un tag peut être déplacé).</li><li>OIDC au lieu de clés, <code>permissions:</code> minimales.</li><li>Ne jamais interpoler <code>\${{ github.event... }}</code> dans un script : passer par une variable d'environnement.</li><li>Environnements protégés avec approbation pour la prod.</li><li>Signer les images (cosign), vérifier avant déploiement.</li></ul>`},
+ {t:"IaC : state, dérive et CSPM",kw:["state","terraform","verrou","dérive","drift","cspm","checkov","config"],
+  h:`<p>Le <b>scan IaC</b> (Checkov) vérifie le code avant déploiement. Le <b>CSPM</b> (AWS Config, Security Hub) vérifie le compte réel en continu, y compris les changements faits à la main.</p><p>Le state Terraform se protège : chiffré, versionné, verrouillé.</p>`,
+  g:()=>DG.hflow([["Code Terraform","scan Checkov"],["Compte AWS réel","AWS Config / Security Hub"]],{bw:190})},
+],
+7:[
+ {t:"Architecture d'un cluster",kw:["etcd","apiserver","api server","kubelet","scheduler","control plane","nœud"],
+  h:`<p>Le <b>control plane</b> décide, les <b>nœuds</b> exécutent. Toute action passe par l'<b>API server</b> (authentification, RBAC, admission). <b>etcd</b> stocke tout l'état, Secrets compris : à chiffrer et protéger.</p>`,
+  g:()=>DG.nest({l:"Cluster Kubernetes",c:[{l:"Control plane",v:1,c:[{l:"kube-apiserver",s:"point d'entrée"},{l:"etcd",s:"état du cluster"},{l:"scheduler"},{l:"controller-manager"}]},{l:"Nœud worker",v:1,c:[{l:"kubelet"},{l:"kube-proxy"},{l:"Pods",s:"conteneurs"}]}]})},
+ {t:"Les objets de base",kw:["deployment","service","ingress","daemonset","namespace","statefulset","job"],
+  h:`<table class="tb"><tr><th>Objet</th><th>Rôle</th></tr><tr><td>Pod</td><td>Un ou plusieurs conteneurs</td></tr><tr><td>Deployment</td><td>Garde N réplicas, gère les mises à jour</td></tr><tr><td>Service</td><td>Adresse stable vers des pods</td></tr><tr><td>Ingress</td><td>Entrée HTTP(S) depuis l'extérieur</td></tr><tr><td>DaemonSet</td><td>Un pod par nœud (agents)</td></tr><tr><td>Namespace</td><td>Cloisonnement logique</td></tr></table>`,
+  g:()=>DG.hflow([["Ingress","HTTPS"],["Service","IP stable"],["Pods","gérés par le Deployment"]],{bw:150})},
+ {t:"Sécuriser les pods",kw:["root","privileged","pod security","restricted","secret","base64","docker.sock","limites","automount","capabilities","seccomp","latest","digest"],
+  h:`<ul><li>Niveau <b>restricted</b> des Pod Security Standards : non-root, pas d'élévation, capabilities retirées, seccomp.</li><li>Jamais de <code>privileged</code> ni de montage de /var/run/docker.sock.</li><li>Limites CPU et mémoire.</li><li><code>automountServiceAccountToken: false</code> si le pod n'appelle pas l'API.</li><li>Un Secret est seulement en base64 : chiffrer etcd (KMS) ou externaliser.</li></ul>`},
+ {t:"Réseau et identités",kw:["networkpolicy","irsa","pod identity","rbac","can-i","serviceaccount"],
+  h:`<p>Sans <b>NetworkPolicy</b>, tous les pods se parlent. On pose un <b>default deny</b> puis on ouvre flux par flux.</p><p><b>RBAC</b> : Role + RoleBinding par namespace, vérifié avec <code>kubectl auth can-i</code>.</p><p>Sur EKS, <b>IRSA / Pod Identity</b> associe un ServiceAccount à un rôle IAM : identifiants temporaires, aucune clé.</p>`,
+  g:()=>DG.nest({l:"namespace prod · default deny",c:[{l:"front",s:"→ api autorisé"},{l:"api",s:"→ db autorisé"},{l:"db",s:"reçoit de api seulement"}]})},
+ {t:"Contrôle et détection",kw:["kyverno","gatekeeper","falco","kube-bench","namespaces linux","cgroups","kind"],
+  h:`<ul><li><b>Kyverno / OPA Gatekeeper</b> refusent à l'admission les pods non conformes.</li><li><b>Falco</b> détecte à l'exécution (shell lancé dans un conteneur…).</li><li><b>kube-bench</b> audite la config selon le CIS.</li><li>Isolation Linux : namespaces (ce qu'on voit), cgroups (ressources), capabilities, seccomp.</li></ul>`},
+],
+8:[
+ {t:"Les attaques web",kw:["sql","xss","csrf","ssrf","idor","owasp","a01","injection"],
+  h:`<table class="tb"><tr><th>Attaque</th><th>Principe</th><th>Parade</th></tr><tr><td>Injection SQL</td><td>L'entrée modifie la requête</td><td>Requêtes paramétrées</td></tr><tr><td>XSS</td><td>Script exécuté chez la victime</td><td>Échappement + CSP</td></tr><tr><td>CSRF</td><td>Requête envoyée à l'insu de la victime</td><td>Jeton anti-CSRF + SameSite</td></tr><tr><td>SSRF</td><td>Le serveur appelle une URL choisie</td><td>IMDSv2, filtrage sortant</td></tr><tr><td>IDOR</td><td>Changer un ID pour voir les données d'un autre</td><td>Contrôle d'accès par objet</td></tr></table>`,
+  g:()=>DG.seq(["Attaquant","Appli web","Métadonnées 169.254.169.254"],[[0,1,"?url=http://169.254.169.254/…"],[1,2,"GET credentials (IMDSv1)"],[2,1,"clés du rôle IAM"],[1,0,"renvoie les clés",'#f87171']],{cw:180})},
+ {t:"Réponse à incident",kw:["incident","nist","confinement","isole","preuves","éteindre","mine","snapshot"],
+  h:`<p>Cycle NIST : <b>Préparation → Détection et analyse → Confinement, éradication, reprise → Retour d'expérience</b>.</p><p>Exemple EC2 qui mine : remplacer son SG par un SG vide, snapshot des disques, révoquer les sessions du rôle, analyser CloudTrail et Flow Logs, reconstruire depuis le code. On n'éteint pas tout de suite : la mémoire contient des preuves.</p>`,
+  g:()=>DG.hflow([["Préparation",""],["Détection","analyse"],["Confinement","éradication, reprise"],["Retour d'expérience",""]],{bw:125,loop:1})},
+ {t:"Le SOC et ses outils",kw:["soc","siem","soar","ids","ips","edr","n1","n2","guardduty","macie"],
+  h:`<ul><li><b>SIEM</b> : centralise et corrèle les journaux (Splunk, Sentinel, Wazuh).</li><li><b>SOAR</b> : automatise la réponse avec des playbooks.</li><li><b>IDS</b> détecte, <b>IPS</b> bloque, <b>EDR</b> surveille chaque poste.</li><li>AWS : GuardDuty (détection), Macie (données sensibles dans S3), Inspector (vulnérabilités).</li></ul>`,
+  g:()=>DG.flow([["Sources","CloudTrail, Flow Logs, EDR, AD"],["SIEM","corrélation → alerte"],["N1 : tri","vrai ou faux positif ?"],["N2 : investigation",""],["N3 / CERT","incident majeur, forensic"]],{w:380,bh:42})},
+ {t:"MITRE ATT&CK",kw:["att&ck","tactique","technique","kill chain","persistance","exfiltration","évasion","stoplogging"],
+  h:`<p>ATT&CK décrit les attaques réelles : une <b>tactique</b> est un objectif (le pourquoi), une <b>technique</b> la manière (le comment). Exemples cloud : persistance = nouvelle clé d'accès, évasion = désactiver CloudTrail, exfiltration = copier un bucket, impact = minage.</p>`,
+  g:()=>DG.hflow([["Accès initial","clé volée"],["Persistance","nouvelle clé"],["Évasion","StopLogging"],["Impact","minage"]],{bw:120,off:7})},
+ {t:"Attaques sur les comptes",kw:["password spraying","brute force","phishing","clé compromise","désactiver"],
+  h:`<p><b>Brute force</b> : beaucoup de mots de passe sur un compte. <b>Password spraying</b> : un mot de passe courant sur beaucoup de comptes, pour éviter le verrouillage. On le repère aux échecs répartis sur de nombreux comptes.</p><p>Clé AWS compromise : la <b>désactiver</b> (pas la supprimer, pour l'enquête), révoquer les sessions, analyser CloudTrail.</p>`},
+],
+9:[
+ {t:"ISO 27001 et le SMSI",kw:["iso","27001","27002","smsi","annexe","93","applicabilité","pdca","certifi","nist csf","gouverner"],
+  h:`<p><b>ISO 27001</b> définit un système de management de la sécurité (SMSI) et se <b>certifie</b> (3 ans, audits annuels). <b>ISO 27002</b> est le guide des 93 mesures de l'Annexe A. La <b>Déclaration d'applicabilité</b> dit quelles mesures sont appliquées et pourquoi.</p><p>Le SMSI tourne en boucle PDCA.</p>`,
+  g:()=>DG.hflow([["Plan","risques, objectifs"],["Do","mettre en œuvre"],["Check","auditer, mesurer"],["Act","améliorer"]],{bw:120,loop:1})},
+ {t:"Analyse de risques EBIOS RM",kw:["ebios","atelier","scénario","écosystème","sources de risque"],
+  h:`<p>Méthode de l'ANSSI en 5 ateliers. On part de ce qui compte pour l'entreprise, on imagine qui pourrait attaquer et par où (souvent un prestataire), puis on décide des mesures.</p>`,
+  g:()=>DG.flow([["1. Cadrage et socle","périmètre, valeurs métier"],["2. Sources de risque","qui, pourquoi ?"],["3. Scénarios stratégiques","par l'écosystème"],["4. Scénarios opérationnels","chemins techniques"],["5. Traitement du risque","plan d'action"]],{w:380,bh:42})},
+ {t:"Traiter le risque",kw:["risque résiduel","accepter","réduire","transférer","éviter","direction"],
+  h:`<p>4 options : <b>réduire</b> (mesures), <b>transférer</b> (assurance, prestataire), <b>éviter</b> (arrêter l'activité), <b>accepter</b>. Le risque qui reste après les mesures est le <b>risque résiduel</b> : la direction l'accepte formellement.</p>`,
+  g:()=>DG.hub("Risque",[["Réduire","mesures"],["Transférer","assurance"],["Éviter","arrêter"],["Accepter","par la direction"]])},
+ {t:"Réglementation",kw:["rgpd","cnil","72","nis2","anssi","24","dora","amende","cyber resilience","secnumcloud"],
+  h:`<table class="tb"><tr><th>Texte</th><th>Pour qui</th><th>À retenir</th></tr><tr><td>RGPD</td><td>Données personnelles</td><td>CNIL sous 72 h, 4 % du CA</td></tr><tr><td>NIS2</td><td>Entités essentielles/importantes</td><td>24 h / 72 h / 1 mois, ANSSI</td></tr><tr><td>DORA</td><td>Finance</td><td>Résilience opérationnelle</td></tr><tr><td>CRA</td><td>Produits numériques</td><td>Sécurité dès la conception</td></tr></table>`,
+  g:()=>DG.hflow([["Alerte précoce","24 h"],["Notification","72 h"],["Rapport final","1 mois"]],{bw:140})},
+ {t:"Continuité et sauvegardes",kw:["rto","rpo","pca","pra","3-2-1","sauvegarde"],
+  h:`<p><b>RPO</b> = perte de données maximale acceptable (fixe la fréquence des sauvegardes). <b>RTO</b> = durée d'interruption maximale (fixe la vitesse de restauration). PCA = continuer pendant la crise, PRA = reprendre après.</p><p>Règle <b>3-2-1</b> : 3 copies, 2 supports, 1 hors site, idéalement une immuable.</p>`,
+  g:()=>DG.hflow([["Dernière sauvegarde",""],["Sinistre","← RPO"],["Reprise","RTO →"]],{bw:150,off:6})},
+],
+10:[
+ {t:"Utilisateurs et permissions",kw:["permission","750","chmod","chown","rwx","777","uid","passwd","shadow"],
+  h:`<p>Chaque fichier a un <b>propriétaire</b>, un <b>groupe</b> et des droits pour les <b>autres</b>. r=4, w=2, x=1 : on additionne. 640 = rw- r-- ---.</p><p>/etc/passwd liste les comptes (lisible par tous), /etc/shadow contient les hash (root seulement). L'UID 0 = root, quel que soit le nom.</p>`,
+  g:()=>DG.hflow([["Propriétaire","rwx = 4+2+1 = 7"],["Groupe","r-x = 4+0+1 = 5"],["Autres","--- = 0"]],{bw:150})},
+ {t:"sudo, SUID et élévation",kw:["suid","sudo","-4000","gtfobins","root","élévation"],
+  h:`<p><b>sudo</b> donne des droits précis à des utilisateurs, et trace qui a fait quoi. <code>sudo -l</code> montre ce qui est autorisé : une règle NOPASSWD sur vim ou find donne root.</p><p>Le bit <b>SUID</b> fait tourner un binaire avec les droits de son propriétaire. Audit : <code>find / -perm -4000 -type f</code>, puis vérifier dans GTFOBins.</p>`,
+  g:()=>DG.flow([["Utilisateur sans droits","accès initial"],["sudo -l / find -perm -4000","cherche une faille"],["Binaire SUID ou règle sudo trop large","ex. find -exec /bin/sh"],["Shell root",""]],{w:380,c:"#f87171"})},
+ {t:"Durcir SSH",kw:["ssh","permitrootlogin","passwordauthentication","clé","sshd","ssh-copy-id"],
+  h:`<ul><li>Connexion par <b>clé</b> (Ed25519), <code>PasswordAuthentication no</code>.</li><li><code>PermitRootLogin no</code> : compte nominatif + sudo.</li><li>Limiter qui peut se connecter (<code>AllowGroups</code>), fail2ban contre la force brute.</li><li>Toujours garder une session ouverte pendant qu'on modifie la config.</li></ul>`,
+  g:()=>DG.seq(["Ton poste","Serveur"],[[0,1,"connexion SSH"],[1,0,"défi à signer"],[0,0,"signe avec la clé privée"],[0,1,"signature"],[1,1,"vérifie avec authorized_keys"]])},
+ {t:"Pare-feu, services et mises à jour",kw:["ufw","firewalld","ss -tlnp","service","apt","upgrade","selinux","apparmor","systemctl"],
+  h:`<ul><li><b>ufw / firewalld</b> : tout refuser en entrée, ouvrir le strict nécessaire.</li><li><code>ss -tlnp</code> : ports en écoute ; chaque service sur 0.0.0.0 doit être justifié.</li><li><code>apt update && apt upgrade</code>, et unattended-upgrades pour les correctifs.</li><li><b>SELinux / AppArmor</b> confinent les processus, même root.</li></ul>`},
+ {t:"Investiguer un serveur",kw:["cron","persistance","auth.log","journalctl","last","ps aux","authorized_keys"],
+  h:`<p>Ordre de vérification : connexions (<code>last</code>, auth.log), processus et ports (<code>ps aux</code>, <code>ss -tlnp</code>), persistance (crontab, /etc/cron.d, services systemd, ~/.ssh/authorized_keys), comptes UID 0, fichiers modifiés récemment.</p>`,
+  g:()=>DG.hub("Persistance Linux",[["cron","crontab, cron.d"],["systemd","nouveau service"],["SSH","authorized_keys"],["Compte","UID 0 ajouté"]])},
+],
+11:[
+ {t:"Structure d'Active Directory",kw:["forêt","domaine","ou","contrôleur","dc","ntds","objet","groupe"],
+  h:`<p>Une <b>forêt</b> contient des <b>domaines</b> (ymmo.lan). Dans un domaine, on range les objets dans des <b>OU</b> pour leur appliquer des GPO, et on donne des droits à des <b>groupes</b>. Le <b>contrôleur de domaine</b> stocke la base NTDS.dit et authentifie (KDC Kerberos).</p>`,
+  g:()=>DG.nest({l:"Forêt ymmo.lan",c:[{l:"Domaine ymmo.lan",c:[{l:"OU Serveurs",v:1,c:[{l:"SRV-FILE"}]},{l:"OU Utilisateurs",v:1,c:[{l:"OU Agence",s:"comptes"}]},{l:"Domain Controllers",v:1,c:[{l:"DC01",s:"NTDS.dit, KDC"}]}]}]})},
+ {t:"Les GPO",kw:["gpo","lsdou","sysvol","enforced","ordre"],
+  h:`<p>Une GPO s'applique dans l'ordre <b>L</b>ocal → <b>S</b>ite → <b>D</b>omaine → <b>OU</b>. La dernière appliquée gagne : l'OU la plus proche l'emporte, sauf si une GPO plus haute est <b>Enforced</b>. Les GPO sont stockées dans le partage SYSVOL : jamais de mot de passe dedans.</p>`,
+  g:()=>DG.flow([["Local",""],["Site",""],["Domaine",""],["OU (la plus proche gagne)",""]],{w:360,bh:36})},
+ {t:"Attaques sur l'AD",kw:["mimikatz","lsass","pass-the-hash","ntlm","bloodhound","kerberoasting","golden","krbtgt"],
+  h:`<ul><li><b>Mimikatz</b> vole hash et tickets dans la mémoire LSASS.</li><li><b>Pass-the-Hash</b> : réutiliser un hash NTLM sans le casser.</li><li><b>BloodHound</b> dessine le plus court chemin vers « Admins du domaine ».</li><li><b>Golden Ticket</b> : hash krbtgt → TGT forgés (changer krbtgt 2 fois).</li></ul>`,
+  g:()=>DG.flow([["Phishing sur un poste","compte utilisateur"],["Mimikatz sur LSASS","hash d'un admin connecté"],["Pass-the-Hash","vers un serveur"],["Admin du domaine","contrôle total"]],{w:380,c:"#f87171"})},
+ {t:"Défendre l'AD",kw:["tiering","laps","tier","credential guard","comptes admin","gmsa"],
+  h:`<p>Le <b>tiering</b> sépare : Tier 0 (DC, admins du domaine), Tier 1 (serveurs), Tier 2 (postes). Un compte ne se connecte jamais sur un tier inférieur. <b>LAPS</b> rend chaque mot de passe admin local unique. Ajoute Credential Guard, restriction de NTLM, gMSA pour les services.</p>`,
+  g:()=>DG.stack([["Tier 0","DC, admins du domaine, PKI"],["Tier 1","serveurs, applications"],["Tier 2","postes de travail"]],{off:7})},
+ {t:"Journaux Windows",kw:["4624","4625","4720","4728","1102","sysmon","événement","powershell","get-aduser"],
+  h:`<table class="tb"><tr><th>ID</th><th>Signification</th></tr><tr><td>4624</td><td>Connexion réussie</td></tr><tr><td>4625</td><td>Échec de connexion</td></tr><tr><td>4720</td><td>Compte créé</td></tr><tr><td>4728 / 4732</td><td>Ajout à un groupe</td></tr><tr><td>4769 (RC4)</td><td>Possible Kerberoasting</td></tr><tr><td>1102</td><td>Journal effacé</td></tr></table><p><b>Sysmon</b> ajoute processus, lignes de commande et connexions réseau. PowerShell : <code>Get-ADUser</code>, <code>Search-ADAccount -AccountInactive</code>.</p>`},
+],
+12:[
+ {t:"Le cycle Terraform",kw:["init","plan","apply","destroy","fmt","validate","cycle"],
+  h:`<p><code>init</code> télécharge les providers et configure le backend. <code>plan</code> compare code, state et réel, et affiche + créé, ~ modifié, − détruit, sans rien toucher. <code>apply</code> exécute.</p>`,
+  g:()=>DG.hflow([["init",""],["plan","prévisualise"],["apply","modifie"],["state","mis à jour"]],{bw:115})},
+ {t:"Le state",kw:["state","tfstate","verrou","backend","dérive","dynamodb","s3"],
+  h:`<p>Le <b>state</b> relie chaque ressource du code à son objet réel. Il peut contenir des secrets : backend S3 chiffré, versionné, verrouillé, accès limité au pipeline.</p><p>Si quelqu'un modifie une ressource à la main, <code>plan</code> montre une <b>dérive</b> et propose de revenir au code.</p>`,
+  g:()=>DG.hub("terraform plan",[["Code .tf","ce qu'on veut"],["State","ce qu'on a créé"],["AWS réel","ce qui existe"]])},
+ {t:"Blocs et modules",kw:["provider","resource","data","variable","output","module","tfvars"],
+  h:`<table class="tb"><tr><th>Bloc</th><th>Rôle</th></tr><tr><td>provider</td><td>Connexion à AWS…</td></tr><tr><td>resource</td><td>Crée un objet</td></tr><tr><td>data</td><td>Lit un objet existant</td></tr><tr><td>variable / output</td><td>Entrées / sorties</td></tr><tr><td>module</td><td>Ensemble réutilisable</td></tr></table><p>terraform.tfvars avec des secrets : dans le .gitignore.</p>`},
+ {t:"Ansible",kw:["ansible","playbook","inventaire","rôle","module","handler","idempotent","vault","--check","agentless"],
+  h:`<p>Ansible se connecte en <b>SSH sans agent</b>. L'<b>inventaire</b> liste les machines, le <b>playbook</b> (YAML) applique des <b>rôles</b> faits de tâches, chacune appelant un <b>module</b> idempotent. Les <b>handlers</b> ne s'exécutent que s'ils sont notifiés. <code>ansible-vault</code> chiffre les secrets, <code>--check --diff</code> simule.</p>`,
+  g:()=>DG.nest({l:"ansible-playbook site.yml",c:[{l:"Inventaire",v:1,c:[{l:"[web]",s:"srv1, srv2"},{l:"[db]",s:"srv3"}]},{l:"Playbook",v:1,c:[{l:"rôle nginx",s:"apt, template"},{l:"handler",s:"restart nginx"}]}]})},
+ {t:"Terraform + Ansible + CI",kw:["checkov","tfsec","pipeline","oidc","provisioning","ou ansible"],
+  h:`<p><b>Terraform</b> crée l'infrastructure, <b>Ansible</b> configure l'intérieur des machines. Dans un pipeline sécurisé, personne n'applique depuis son poste.</p>`,
+  g:()=>DG.flow([["Commit sur une branche",""],["PR : fmt, validate, Checkov, plan",""],["Revue et approbation",""],["Merge → apply via OIDC","Terraform crée les EC2"],["Ansible configure","paquets, durcissement"]],{w:380,bh:42})},
+],
+13:[
+ {t:"Image, couches et conteneur",kw:["image","conteneur","couche","from","run","copy","history","secret"],
+  h:`<p>Une <b>image</b> est une pile de couches en lecture seule ; un <b>conteneur</b> y ajoute une couche d'écriture. Chaque RUN/COPY/ADD crée une couche, et un fichier ajouté reste dans l'historique même s'il est supprimé plus tard.</p>`,
+  g:()=>DG.stack([["Couche d'écriture","propre au conteneur"],["COPY app/","code"],["RUN npm ci","dépendances"],["FROM node:22-alpine","image de base"]],{off:10})},
+ {t:"Dockerfile sécurisé",kw:["multi-stage","user","distroless","alpine","digest","latest"],
+  h:`<ul><li>Build <b>multi-stage</b> : compiler dans une image complète, ne copier que le binaire.</li><li>Image finale <b>distroless</b> ou alpine.</li><li><code>USER app</code> : jamais root.</li><li>Base épinglée par <b>digest</b> sha256, pas latest.</li><li>Aucun secret dans les couches (<code>--secret</code> au build).</li></ul>`,
+  g:()=>DG.hflow([["Étape build","golang, outils"],["Binaire","copié seul"],["Image finale","distroless, USER app"]],{bw:145})},
+ {t:"Isolation et risques à l'exécution",kw:["privileged","groupe docker","read-only","capabilities","noyau","évasion","namespaces"],
+  h:`<p>Un conteneur partage le <b>noyau</b> de l'hôte : l'isolation vient des namespaces et cgroups. <code>--privileged</code>, le montage de docker.sock ou l'appartenance au groupe <b>docker</b> équivalent à root sur l'hôte.</p><p>À l'exécution : <code>--read-only</code>, <code>--cap-drop ALL</code>, <code>--security-opt no-new-privileges</code>.</p>`,
+  g:()=>DG.nest({l:"Hôte Linux (un seul noyau)",c:[{l:"Docker (démon root)",c:[{l:"Conteneur A",s:"namespaces"},{l:"Conteneur B",s:"cgroups"}]}]})},
+ {t:"Réseau, ports et volumes",kw:["port","-p","ufw","volume","compose","réseau interne","127.0.0.1"],
+  h:`<p><code>-p 5432:5432</code> publie sur toutes les interfaces et contourne souvent ufw. Lie à <code>127.0.0.1</code> si l'accès est local. Dans compose, seule l'appli publie un port ; la base reste sur un réseau interne. Les données vont dans un <b>volume</b>.</p>`,
+  g:()=>DG.nest({l:"docker-compose",c:[{l:"réseau public",v:1,c:[{l:"web",s:"-p 443:443"}]},{l:"réseau interne",v:1,c:[{l:"api"},{l:"postgres",s:"volume, aucun port publié"}]}]})},
+ {t:"Chaîne de livraison",kw:["trivy","scan","cosign","ecr","registre","signature","cve"],
+  h:`<p>Une image ne part en production que si elle est scannée (Trivy bloque HIGH/CRITICAL), signée (cosign) et référencée par son digest.</p>`,
+  g:()=>DG.flow([["docker build","multi-stage"],["trivy image","bloque HIGH / CRITICAL"],["cosign sign",""],["push ECR",""],["Déploiement par digest","signature vérifiée"]],{w:360,bh:40})},
+],
+});
+
+// ===== Fiches et explications détaillées =====
+function qText(q){return [q.q,q.e,(q.o||[]).join(" "),(q.items||[]).join(" "),(q.pairs||[]).map(p=>p.join(" ")).join(" ")].join(" ").toLowerCase()}
+function bestSection(q,L){const secs=L&&COURS[L.id];if(!secs)return null;const t=qText(q);let best=null,bs=0;
+ secs.forEach((s,i)=>{let sc=0;s.kw.forEach(k=>{if(t.includes(k.toLowerCase()))sc+=k.length>4?2:1});if(sc>bs){bs=sc;best=i}});return best==null?null:{i:best,s:secs[best]}}
+function secHTML(s){return `${s.h}${s.g?`<div class="dgw">${s.g()}</div>`:""}`}
+function detailBlock(q,L,open){const b=bestSection(q,L);if(!b)return "";
+ return `<details class="more" ${open?"open":""}><summary>📖 Comprendre : ${esc(b.s.t)}</summary><div class="more-in">${secHTML(b.s)}<button class="btn ghost sm" onclick="openSheet(${L.id},${b.i})">Voir toute la fiche ${esc(L.name)}</button></div></details>`}
+function openSheet(id,i){const L=LEVELS.find(l=>l.id===id);const secs=COURS[id]||[];
+ let ov=$("#sheet");if(!ov){ov=document.createElement("div");ov.id="sheet";document.body.appendChild(ov)}
+ ov.innerHTML=`<div class="sheet-in" style="--c:${L.color}"><div class="ghead"><button class="back" onclick="closeSheet()">✕</button><b style="font-size:18px">${L.icon} Fiche · ${esc(L.name)}</b></div>${sheetBody(L,secs)}<div class="actions"><button class="btn" onclick="closeSheet()">Fermer</button></div></div>`;
+ ov.classList.add("on");document.body.style.overflow="hidden";const t=ov.querySelector("#s"+i);ov.scrollTop=0;if(t)setTimeout(()=>t.scrollIntoView({block:"start"}),30)}
+function closeSheet(){const ov=$("#sheet");if(ov)ov.classList.remove("on");document.body.style.overflow=""}
+function sheetBody(L,secs){return `<div class="toc">${secs.map((s,i)=>`<a href="#" onclick="document.getElementById('s${i}').scrollIntoView({behavior:'smooth'});return false">${i+1}. ${esc(s.t)}</a>`).join("")}</div>`+
+ secs.map((s,i)=>`<section class="lesson" id="s${i}"><h3><span>${i+1}</span>${esc(s.t)}</h3>${secHTML(s)}</section>`).join("")}
+function coursView(id){const L=LEVELS.find(l=>l.id===id);const secs=COURS[id]||[];document.documentElement.style.setProperty("--c",L.color);
+ app.innerHTML=topbar()+`<div class="ghead"><button class="back" onclick="levelIntro(${id})">←</button><b style="font-size:20px">${L.icon} Fiche · ${esc(L.name)}</b></div>${sheetBody(L,secs)}<div class="actions"><button class="btn ghost" onclick="home()">Retour à la carte</button><button class="btn" style="--c:${L.color}" onclick="startLevel(${id})">⚔️ Jouer la zone</button></div>`;window.scrollTo(0,0)}
+function levelIntro(id){const L=LEVELS.find(l=>l.id===id);const st=S.stars[id]||0;const secs=COURS[id]||[];document.documentElement.style.setProperty("--c",L.color);
+ app.innerHTML=topbar()+`<div class="card intro" style="--c:${L.color}"><div class="big">${L.icon}</div><h2>${L.id}. ${esc(L.name)}</h2>
+ <div class="stars">${"★".repeat(st)}<span style="opacity:.2">${"★".repeat(3-st)}</span></div>
+ <p class="muted">${L.qs.length} défis · boss : ${esc(L.boss)} · maîtrise ${levelMastery(L)}% · meilleur score ${S.best[id]||0}%</p>
+ <div class="chapters">${secs.map((s,i)=>`<button onclick="coursView(${id});setTimeout(()=>document.getElementById('s${i}').scrollIntoView(),40)">📖 ${esc(s.t)}</button>`).join("")}</div>
+ <div class="row"><button class="btn ghost" onclick="home()">Retour</button><button class="btn ghost" onclick="coursView(${id})">📖 Lire la fiche</button><button class="btn" onclick="startLevel(${id})">⚔️ Jouer</button></div></div>`;window.scrollTo(0,0)}
+function coursHome(){app.innerHTML=topbar()+`<div class="ghead"><button class="back" onclick="home()">←</button><b style="font-size:20px">📚 Fiches de cours</b></div><p class="muted">Une fiche illustrée par zone, à lire avant de jouer ou pour réviser.</p><div class="grid">${LEVELS.map(L=>`<button class="lvl" style="--c:${L.color}" onclick="coursView(${L.id})"><div class="ic">${L.icon}</div><div class="nm">${esc(L.name)}</div><div class="bs">${(COURS[L.id]||[]).length} chapitres · ${(COURS[L.id]||[]).filter(s=>s.g).length} schémas</div></button>`).join("")}</div>`;window.scrollTo(0,0)}
+
+
 const RANKS=[[0,"Stagiaire"],[300,"Alternant"],[800,"Analyste SOC"],[1600,"Ingénieur Cloud"],[2800,"Expert DevSecOps"],[4500,"Architecte Sécurité"],[7000,"RSSI légendaire"]];
 const BADGES=[
  {id:"first",n:"🎯 Premier niveau terminé"},{id:"perfect",n:"💎 Sans faute"},{id:"combo5",n:"🔥 Combo x5"},
- {id:"all1",n:"🗺️ Les 9 niveaux terminés"},{id:"all3",n:"🏆 27 étoiles"},{id:"boss",n:"👑 Boss final vaincu"},
+ {id:"all1",n:"🗺️ Toutes les zones terminées"},{id:"all3",n:"🏆 Toutes les étoiles"},{id:"boss",n:"👑 Boss final vaincu"},
  {id:"flash",n:"🧠 30 flashcards révisées"},{id:"fix",n:"🩹 5 erreurs corrigées"},{id:"speed",n:"⚡ Contre-la-montre : 15+"},{id:"streak3",n:"🔥 Série de 3 jours"},{id:"vperfect",n:"🇬🇧 Leçon parfaite"},{id:"words60",n:"📖 60 mots appris"},{id:"english",n:"🎓 Parcours anglais terminé"},{id:"rev7",n:"📅 7 jours de révision d'affilée"}];
 const K="cyberquest-v1";
 let S={xp:0,stars:{},best:{},badges:[],wrong:[],flash:0,fixed:0,sound:true,speed:0};
@@ -563,22 +974,23 @@ function rank(){let r=RANKS[0],nx=null;for(let i=0;i<RANKS.length;i++){if(S.xp>=
 function award(id){if(!S.badges.includes(id)){S.badges.push(id);save();const b=BADGES.find(x=>x.id===id);toast("Badge débloqué : "+b.n)}}
 function toast(t){const c=$("#combo");c.textContent=t;c.classList.remove("show");void c.offsetWidth;c.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>c.classList.remove("show"),1800)}
 function totalStars(){return Object.values(S.stars).reduce((a,b)=>a+b,0)}
-function topbar(){const {r}=rank();return `<div class="top"><div class="logo"><div class="sq">🛡️</div>Cyber Quest</div><div class="stats"><span class="chip">⭐ <b>${totalStars()}</b>/27</span><span class="chip">⚡ <b>${S.xp}</b> XP</span><span class="chip">🎖️ ${r[1]}</span><button class="iconbtn" onclick="S.sound=!S.sound;save();home()">${S.sound?"🔊":"🔇"}</button></div></div>`}
+function topbar(){const {r}=rank();return `<div class="top"><div class="logo"><div class="sq">🛡️</div>Cyber Quest</div><div class="stats"><span class="chip">⭐ <b>${totalStars()}</b>/${LEVELS.length*3}</span><span class="chip">⚡ <b>${S.xp}</b> XP</span><span class="chip">🎖️ ${r[1]}</span><button class="iconbtn" onclick="S.sound=!S.sound;save();home()">${S.sound?"🔊":"🔇"}</button></div></div>`}
 
 function home(){
  const {r,nx}=rank();const pct=nx?Math.round((S.xp-r[0])/(nx[0]-r[0])*100):100;
  let h=topbar();
- h+=`<div class="hero"><h1>Bienvenue, Thomas 👋</h1><p>9 zones à sécuriser, un boss final, tes fiches en flashcards et un parcours d'anglais. Chaque bonne réponse rapporte de l'XP, chaque erreur coûte un cœur.</p>
+ h+=`<div class="hero"><h1>Bienvenue, Thomas 👋</h1><p>${LEVELS.length} zones à sécuriser, chacune avec sa fiche de cours illustrée, un boss final, tes fiches en flashcards et un parcours d'anglais. Chaque bonne réponse rapporte de l'XP, chaque erreur coûte un cœur.</p>
  <div class="xpbar"><i style="width:${pct}%"></i></div><div class="xplab"><span>Rang : ${r[1]}</span><span>${nx?`${nx[0]-S.xp} XP avant « ${nx[1]} »`:"Rang maximum atteint"}</span></div></div>`;
  h+=reviewCard();
- h+=`<h2 class="sec">Les 9 zones</h2><div class="grid">`;
+ h+=`<h2 class="sec">Les ${LEVELS.length} zones</h2><div class="grid">`;
  LEVELS.forEach(L=>{const st=S.stars[L.id]||0;const b=S.best[L.id]||0;
-  h+=`<button class="lvl" style="--c:${L.color}" onclick="startLevel(${L.id})"><div class="st">${"★".repeat(st)}<span style="opacity:.25">${"★".repeat(3-st)}</span></div><div class="ic">${L.icon}</div><div class="nm">${L.id}. ${L.name}</div><div class="bs">Boss : ${L.boss} · ${L.qs.length} défis · maîtrise ${levelMastery(L)}%</div><div class="bar"><i style="width:${b}%"></i></div></button>`});
+  h+=`<button class="lvl" style="--c:${L.color}" onclick="levelIntro(${L.id})"><div class="st">${"★".repeat(st)}<span style="opacity:.25">${"★".repeat(3-st)}</span></div><div class="ic">${L.icon}</div><div class="nm">${L.id}. ${L.name}</div><div class="bs">Boss : ${L.boss} · ${L.qs.length} défis · maîtrise ${levelMastery(L)}%</div><div class="bar"><i style="width:${b}%"></i></div></button>`});
  h+=`</div><h2 class="sec">Modes de jeu</h2><div class="modes">
  <button class="mode en" onclick="vHome()"><div>🇬🇧</div><div class="t">Cyber English 🔥 ${streakNow()} j</div><div class="d">Vocabulaire cyber et entretien en anglais, façon Duolingo. ${S.v.learned.length} mots appris.</div></button>
  <button class="mode" onclick="startBoss()"><div>👑</div><div class="t">Boss final</div><div class="d">25 questions de toutes les zones, 3 cœurs, pas de seconde chance.</div></button>
  <button class="mode" onclick="startSpeed()"><div>⏱️</div><div class="t">Contre-la-montre</div><div class="d">90 secondes, un maximum de bonnes réponses. Record : ${S.speed}</div></button>
  <button class="mode" onclick="startWrong()"><div>🩹</div><div class="t">Mes erreurs (${S.wrong.length})</div><div class="d">Rejoue uniquement les questions ratées jusqu'à les maîtriser.</div></button>
+ <button class="mode" onclick="coursHome()"><div>📚</div><div class="t">Fiches de cours</div><div class="d">Une fiche illustrée par zone, avec des schémas, à lire avant de jouer.</div></button>
  <button class="mode" onclick="flashHome()"><div>🧠</div><div class="t">Flashcards</div><div class="d">${FLASH.length} questions d'entretien des fiches, avec les réponses.</div></button>
  </div><h2 class="sec">Badges</h2><div class="badges">${BADGES.map(b=>`<span class="badge ${S.badges.includes(b.id)?"on":""}">${b.n}</span>`).join("")}</div>
  <h2 class="sec">Sauvegarde</h2><div class="savebox"><button onclick="exportSave()">💾 Exporter (fichier)</button><button onclick="copySave()">📋 Copier le code</button><button onclick="importSave()">📥 Importer</button></div>
@@ -661,6 +1073,7 @@ function result(ok,qual){G.answered=true;const q=G.cur.q;const id=qid(q);const s
  const fb=$("#fb");fb.className="fb show "+(ok?"ok":"ko");
  const nc=S.r.cards[sid];const nxt=nc?(nc.d-dayNum()):0;const when=`<div class="muted" style="margin-top:6px">Prochaine révision : ${nxt<=0?"aujourd'hui":nxt===1?"demain":"dans "+nxt+" jours"} · maîtrise ${nc?nc.b:0}/7</div>`;
  fb.innerHTML=`<b>${q.t==="flash"?(ok?"Noté !":"On la revoit bientôt"):ok?["Bien joué !","Exact !","Parfait !","Correct !"][Math.floor(Math.random()*4)]:"Pas tout à fait…"}</b>${esc(q.e)}${G.extra||""}${when}`;G.extra="";
+ if(G.mode!=="speed")fb.insertAdjacentHTML("beforeend",detailBlock(q,G.cur.L,!ok));
  if(q.say&&canSpeak())say(q.say);
  if(G.mode==="speed"){setTimeout(()=>{if(G){G.i++;renderQ()}},ok?600:1600);act("");return}
  act(`<button class="btn" id="nx" onclick="G.i++;renderQ()">${G.lives<=0?"Voir le résultat":"Continuer →"}</button>`);setTimeout(()=>{const n=$("#nx");n&&n.focus()},50)}
@@ -673,11 +1086,11 @@ function finish(){if(G.tick)clearInterval(G.tick);const tot=G.list.length;let h=
  else{const p=Math.round(G.score/tot*100);const dead=G.lives<=0;
   const st=dead?0:p>=90?3:p>=70?2:p>=50?1:0;
   if(G.mode==="level"){const id=G.L.id;S.stars[id]=Math.max(S.stars[id]||0,st);S.best[id]=Math.max(S.best[id]||0,dead?Math.round(G.score/tot*100):p);if(!dead)S.xp+=st*20;
-   if(!dead)award("first");if(!dead&&G.errors===0)award("perfect");if(LEVELS.every(L=>(S.stars[L.id]||0)>=1))award("all1");if(totalStars()>=27)award("all3")}
+   if(!dead)award("first");if(!dead&&G.errors===0)award("perfect");if(LEVELS.every(L=>(S.stars[L.id]||0)>=1))award("all1");if(totalStars()>=LEVELS.length*3)award("all3")}
   if(G.mode==="boss"&&!dead&&p>=70){S.xp+=150;award("boss")}save();
   h+=dead?`<div class="big">💀</div><h2>${G.mode==="boss"?"Le Grand Attaquant":G.L.boss} t'a eu…</h2><p class="muted">${G.score} bonne(s) réponse(s) avant de tomber. Relis la fiche et retente !</p>`
    :`<div class="big">${st===3?"🏆":st>=1?"🎉":"📚"}</div><h2>${st>=1?(G.mode==="boss"?"Boss final vaincu !":G.L.boss+" vaincu !"):"Presque !"}</h2><div class="stars">${"★".repeat(st)}<span style="opacity:.2">${"★".repeat(3-st)}</span></div><p class="muted">${G.score}/${tot} · ${p}% · meilleur combo x${G.maxStreak}${st?` · +${st*20} XP bonus`:""}</p>`}
- h+=`<div class="row"><button class="btn ghost" onclick="home()">Retour à la carte</button><button class="btn" onclick="${G.mode==="level"?`startLevel(${G.L.id})`:G.mode==="boss"?"startBoss()":G.mode==="speed"?"startSpeed()":G.mode==="review"?"startReview(true)":"startWrong()"}">${G.mode==="review"?"Continuer":"Rejouer"}</button></div></div>`;
+ h+=`<div class="row"><button class="btn ghost" onclick="home()">Retour à la carte</button>${G.mode==="level"?`<button class="btn ghost" onclick="coursView(${G.L.id})">📖 Fiche</button>`:""}<button class="btn" onclick="${G.mode==="level"?`startLevel(${G.L.id})`:G.mode==="boss"?"startBoss()":G.mode==="speed"?"startSpeed()":G.mode==="review"?"startReview(true)":"startWrong()"}">${G.mode==="review"?"Continuer":"Rejouer"}</button></div></div>`;
  app.innerHTML=topbar()+h;G=null}
 
 // ---------- flashcards ----------
