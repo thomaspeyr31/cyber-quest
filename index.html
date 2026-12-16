@@ -192,6 +192,10 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--c,var(--acc));fo
 .why-h{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:700;margin-bottom:4px}
 .when{font-size:12px;opacity:.8}
 .order-pool:empty{display:none}
+.qhead{align-items:stretch}.quest{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 14px}
+.quest-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin-bottom:8px}.quest-n{color:var(--gold);font-weight:800;white-space:nowrap}
+.track{display:flex;gap:4px}.qs{flex:1;height:14px;border-radius:5px;background:#273152;display:grid;place-items:center;font-size:10px;transition:background .3s}.qs.on{background:var(--c,var(--acc))}.qs.cur{box-shadow:0 0 0 2px #ffffffaa}
+.quest-leg{font-size:11.5px;color:var(--mut);margin-top:6px}
 </style>
 </head>
 <body>
@@ -973,7 +977,7 @@ function coursView(id){const L=LEVELS.find(l=>l.id===id);const secs=COURS[id]||[
 function levelIntro(id){const L=LEVELS.find(l=>l.id===id);const st=S.stars[id]||0;const secs=COURS[id]||[];document.documentElement.style.setProperty("--c",L.color);
  app.innerHTML=topbar()+`<div class="card intro" style="--c:${L.color}"><div class="big">${L.icon}</div><h2>${L.id}. ${esc(L.name)}</h2>
  <div class="stars">${"★".repeat(st)}<span style="opacity:.2">${"★".repeat(3-st)}</span></div>
- <p class="muted">${L.qs.length} défis · boss : ${esc(L.boss)} · maîtrise ${levelMastery(L)}% · meilleur score ${S.best[id]||0}%</p>
+ <p class="muted">🏁 Objectif : atteindre la case ${Math.min(12,L.qs.length)} · ✅ +1 case, ❌ −1 case</p><p class="muted">${L.qs.length} défis · boss : ${esc(L.boss)} · maîtrise ${levelMastery(L)}% · meilleur score ${S.best[id]||0}%</p>
  <div class="chapters">${secs.map((s,i)=>`<button onclick="coursView(${id});setTimeout(()=>document.getElementById('s${i}').scrollIntoView(),40)">📖 ${esc(s.t)}</button>`).join("")}</div>
  <div class="row"><button class="btn ghost" onclick="home()">Retour</button><button class="btn ghost" onclick="coursView(${id})">📖 Lire la fiche</button><button class="btn" onclick="startLevel(${id})">⚔️ Jouer</button></div></div>`;window.scrollTo(0,0)}
 function coursHome(){app.innerHTML=topbar()+`<div class="ghead"><button class="back" onclick="home()">←</button><b style="font-size:20px">📚 Fiches de cours</b></div><p class="muted">Une fiche illustrée par zone, à lire avant de jouer ou pour réviser.</p><div class="grid">${LEVELS.map(L=>`<button class="lvl" style="--c:${L.color}" onclick="coursView(${L.id})"><div class="ic">${L.icon}</div><div class="nm">${esc(L.name)}</div><div class="bs">${(COURS[L.id]||[]).length} chapitres · ${(COURS[L.id]||[]).filter(s=>s.g).length} schémas</div></button>`).join("")}</div>`;window.scrollTo(0,0)}
@@ -1003,7 +1007,7 @@ function topbar(){const {r}=rank();return `<div class="top"><div class="logo"><d
 function home(){
  const {r,nx}=rank();const pct=nx?Math.round((S.xp-r[0])/(nx[0]-r[0])*100):100;
  let h=topbar();
- h+=`<div class="hero"><h1>Bienvenue, Thomas 👋</h1><p>${LEVELS.length} zones à sécuriser, chacune avec sa fiche de cours illustrée, un boss final, tes fiches en flashcards et un parcours d'anglais. Chaque bonne réponse rapporte de l'XP, chaque erreur coûte un cœur.</p>
+ h+=`<div class="hero"><h1>Bienvenue, Thomas 👋</h1><p>${LEVELS.length} zones à sécuriser, chacune avec sa fiche de cours illustrée, un boss final, tes fiches en flashcards et un parcours d'anglais. Chaque bonne réponse te fait avancer d'une case, chaque erreur te fait reculer : arrive au drapeau 🏁 pour battre le boss.</p>
  <div class="xpbar"><i style="width:${pct}%"></i></div><div class="xplab"><span>Rang : ${r[1]}</span><span>${nx?`${nx[0]-S.xp} XP avant « ${nx[1]} »`:"Rang maximum atteint"}</span></div></div>`;
  h+=reviewCard();
  h+=`<h2 class="sec">Les ${LEVELS.length} zones</h2><div class="grid">`;
@@ -1011,7 +1015,7 @@ function home(){
   h+=`<button class="lvl" style="--c:${L.color}" onclick="levelIntro(${L.id})"><div class="st">${"★".repeat(st)}<span style="opacity:.25">${"★".repeat(3-st)}</span></div><div class="ic">${L.icon}</div><div class="nm">${L.id}. ${L.name}</div><div class="bs">Boss : ${L.boss} · ${L.qs.length} défis · maîtrise ${levelMastery(L)}%</div><div class="bar"><i style="width:${b}%"></i></div></button>`});
  h+=`</div><h2 class="sec">Modes de jeu</h2><div class="modes">
  <button class="mode en" onclick="vHome()"><div>🇬🇧</div><div class="t">Cyber English 🔥 ${streakNow()} j</div><div class="d">Vocabulaire cyber et entretien en anglais, façon Duolingo. ${S.v.learned.length} mots appris.</div></button>
- <button class="mode" onclick="startBoss()"><div>👑</div><div class="t">Boss final</div><div class="d">25 questions de toutes les zones, 3 cœurs, pas de seconde chance.</div></button>
+ <button class="mode" onclick="startBoss()"><div>👑</div><div class="t">Boss final</div><div class="d">Questions de toutes les zones : atteins la case 20, chaque erreur te fait reculer d'une case.</div></button>
  <button class="mode" onclick="startSpeed()"><div>⏱️</div><div class="t">Contre-la-montre</div><div class="d">90 secondes, un maximum de bonnes réponses. Record : ${S.speed}</div></button>
  <button class="mode" onclick="startWrong()"><div>🩹</div><div class="t">Mes erreurs (${S.wrong.length})</div><div class="d">Rejoue uniquement les questions ratées jusqu'à les maîtriser.</div></button>
  <button class="mode" onclick="coursHome()"><div>📚</div><div class="t">Fiches de cours</div><div class="d">Une fiche illustrée par zone, avec des schémas, à lire avant de jouer.</div></button>
@@ -1380,6 +1384,46 @@ function valMatch(){if(G.answered)return;const P=G.cur.q.pairs;let ok=true;const
   return `<div class="ol ${g?"ok":"ko"}"><span class="t"><b>${esc(p[0])}</b> → ${esc(right)}${g?"":`<small>tu avais mis : ${esc(mine)}</small>`}</span><span class="tag">${g?"✓":"✗"}</span></div>`});
  const diff=`<div class="diff-h"><span>Les bonnes paires</span><span class="score">${nGood}/${P.length} justes</span></div>${rws.join("")}`;
  afterCheck(ok,"match",diff)}
+
+// ===== Système d'avancement / recul (remplace les cœurs en zone et en boss final) =====
+const QUEST_GOAL={level:12,boss:20};
+function startLevel(id){const L=LEVELS.find(l=>l.id===id);newGame({mode:"level",L,color:L.color,list:shuffle(L.qs).map(q=>({q,L})),title:`${L.icon} ${L.name}`,lives:99,quest:{pos:0,goal:Math.min(QUEST_GOAL.level,L.qs.length),best:0}})}
+function startBoss(){let all=[];LEVELS.forEach(L=>L.qs.forEach(q=>all.push({q,L})));newGame({mode:"boss",color:"#f97316",list:shuffle(all).slice(0,QUEST_GOAL.boss),lives:99,title:"👑 Boss final",quest:{pos:0,goal:QUEST_GOAL.boss,best:0}})}
+function questTrack(){const Q=G.quest;let d="";for(let k=1;k<=Q.goal;k++){d+=`<span class="qs ${k<=Q.pos?"on":""} ${k===Q.pos?"cur":""}">${k===Q.goal?"🏁":""}</span>`}
+ return `<div class="quest"><div class="quest-top"><b>${G.mode==="boss"?"👑 Boss final":G.L.icon+" "+esc(G.L.name)}</b><span class="quest-n">Case ${Q.pos} / ${Q.goal}</span></div><div class="track">${d}</div><div class="quest-leg">✅ bonne réponse : +1 case · ❌ erreur : −1 case</div></div>`}
+function header(){const tot=G.list.length;const pct=Math.round(G.i/tot*100);
+ if(G.quest){const Q=G.quest;const hp=100-Math.round(Q.pos/Q.goal*100);const name=G.mode==="boss"?"Le Grand Attaquant":G.L.boss;
+  return `<div class="ghead qhead"><button class="back" onclick="quit()">✕</button>${questTrack()}</div><div class="boss"><span>👾</span><b style="font-size:14px">${name}</b><div class="hp"><i style="width:${hp}%"></i></div><span class="muted">${G.errors} erreur${G.errors>1?"s":""}</span></div>`}
+ let h=`<div class="ghead"><button class="back" onclick="quit()">✕</button><div class="prog"><i style="width:${G.mode==="speed"?100:pct}%"></i></div>`;
+ if(G.mode==="speed")h+=`<span class="timer" id="tm">90 s</span><span class="chip">✅ ${G.score}</span>`;
+ else if(G.lives<50)h+=`<span class="hearts">${"❤️".repeat(G.lives)}${"🖤".repeat(3-G.lives)}</span>`;
+ else h+=`<span class="chip">${G.i+1}/${tot}</span>`;
+ return h+`</div>`}
+const _resultQ=result;
+result=function(ok,qual){
+ if(G&&G.quest&&!G.answered){const Q=G.quest;
+  if(ok){Q.pos=Math.min(Q.goal,Q.pos+1);Q.best=Math.max(Q.best,Q.pos)}
+  else{const was=Q.pos;Q.pos=Math.max(0,Q.pos-1);G.list.splice(Math.min(G.i+4,G.list.length),0,Object.assign({},G.cur));setTimeout(()=>toast(was>0?"↩️ Recul d'une case":"❌ Raté : la question reviendra"),50)}}
+ return _resultQ(ok,qual)};
+const _renderQQ=renderQ;
+renderQ=function(){
+ if(G&&G.quest){const Q=G.quest;if(Q.pos>=Q.goal){finish();return}
+  if(G.i>=G.list.length){const pool=G.mode==="boss"?[].concat(...LEVELS.map(L=>L.qs.map(q=>({q,L})))):G.L.qs.map(q=>({q,L:G.L}));
+   const missed=pool.filter(x=>S.wrong.includes(x.q.q));G.list.push(...shuffle(missed).slice(0,4),...shuffle(pool).slice(0,8))}}
+ return _renderQQ()};
+const _finishQ=finish;
+finish=function(){if(!(G&&G.quest))return _finishQ();
+ if(G.tick)clearInterval(G.tick);const Q=G.quest,answered=G.score+G.errors,acc=Math.round(G.score/Math.max(1,answered)*100);
+ const st=G.errors===0?3:G.errors<=3?2:1;let h=`<div class="card end">`;
+ if(G.mode==="level"){const id=G.L.id;S.stars[id]=Math.max(S.stars[id]||0,st);S.best[id]=Math.max(S.best[id]||0,acc);S.xp+=st*20;
+  award("first");if(G.errors===0)award("perfect");if(LEVELS.every(L=>(S.stars[L.id]||0)>=1))award("all1");if(totalStars()>=LEVELS.length*3)award("all3")}
+ if(G.mode==="boss"){S.xp+=150;award("boss")}
+ save();
+ h+=`<div class="big">${st===3?"🏆":"🎉"}</div><h2>${G.mode==="boss"?"Boss final vaincu !":esc(G.L.boss)+" vaincu !"}</h2><div class="stars">${"★".repeat(st)}<span style="opacity:.2">${"★".repeat(3-st)}</span></div>
+ <p class="muted">Arrivée à la case ${Q.goal} en ${answered} réponses · ${G.errors} erreur${G.errors>1?"s":""} · ${acc}% de réussite · meilleur combo x${G.maxStreak} · +${G.mode==="boss"?150:st*20} XP bonus</p>
+ <p class="muted">⭐⭐⭐ sans erreur · ⭐⭐ jusqu'à 3 erreurs · ⭐ au-delà</p>
+ <div class="row"><button class="btn ghost" onclick="home()">Retour à la carte</button>${G.mode==="level"?`<button class="btn ghost" onclick="coursView(${G.L.id})">📖 Fiche</button><button class="btn" onclick="startLevel(${G.L.id})">Rejouer</button>`:`<button class="btn" onclick="startBoss()">Rejouer</button>`}</div></div>`;
+ app.innerHTML=topbar()+h;G=null};
 
 home();
 </script>
