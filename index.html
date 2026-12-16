@@ -168,6 +168,13 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--c,var(--acc));fo
 .intro .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #sheet{position:fixed;inset:0;background:#0b1020f2;z-index:20;overflow:auto;display:none;padding:calc(14px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
 #sheet.on{display:block}.sheet-in{max-width:900px;margin:0 auto}
+.must{background:#facc1522;border:1px solid #facc15;color:#fde68a;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-weight:600;font-size:14px}
+.pos{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}.pos.ok{background:#14532d;color:#86efac}.pos.ko{background:#7f1d1d;color:#fecaca}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.cmp1{margin-top:10px}.cmp-h{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#cbd5e1;margin-bottom:6px;font-weight:700}
+.cmp-r{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:9px;margin-bottom:6px;font-size:14px;border:1px solid}.cmp-r.ok{border-color:#22c55e88;background:#052e16aa}.cmp-r.ko{border-color:#ef444488;background:#450a0aaa}
+.cmp-r span{width:22px;height:22px;border-radius:6px;background:#ffffff1a;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.fb .cmp-r b{display:inline;font-size:inherit;margin:0}.cmp-r s{opacity:.7}.cmp-r.m{display:block}.cmp-r.m div{margin-top:3px}.was{color:#fecaca}.fix{color:#86efac;font-weight:700}
+@media(max-width:600px){.cmp{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -907,7 +914,7 @@ Object.assign(COURS,{
  {t:"Ansible",kw:["ansible","playbook","inventaire","rôle","module","handler","idempotent","vault","--check","agentless"],
   h:`<p>Ansible se connecte en <b>SSH sans agent</b>. L'<b>inventaire</b> liste les machines, le <b>playbook</b> (YAML) applique des <b>rôles</b> faits de tâches, chacune appelant un <b>module</b> idempotent. Les <b>handlers</b> ne s'exécutent que s'ils sont notifiés. <code>ansible-vault</code> chiffre les secrets, <code>--check --diff</code> simule.</p>`,
   g:()=>DG.nest({l:"ansible-playbook site.yml",c:[{l:"Inventaire",v:1,c:[{l:"[web]",s:"srv1, srv2"},{l:"[db]",s:"srv3"}]},{l:"Playbook",v:1,c:[{l:"rôle nginx",s:"apt, template"},{l:"handler",s:"restart nginx"}]}]})},
- {t:"Terraform + Ansible + CI",kw:["checkov","tfsec","pipeline","oidc","provisioning","ou ansible"],
+ {t:"Terraform + Ansible + CI",kw:["checkov","tfsec","pipeline","oidc","provisioning","ou ansible","commit","merge","revue"],
   h:`<p><b>Terraform</b> crée l'infrastructure, <b>Ansible</b> configure l'intérieur des machines. Dans un pipeline sécurisé, personne n'applique depuis son poste.</p>`,
   g:()=>DG.flow([["Commit sur une branche",""],["PR : fmt, validate, Checkov, plan",""],["Revue et approbation",""],["Merge → apply via OIDC","Terraform crée les EC2"],["Ansible configure","paquets, durcissement"]],{w:380,bh:42})},
 ],
@@ -1316,6 +1323,38 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigat
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 
 const _home=home;home=function(){F=null;V=null;_home()};
+// ===== Correction claire + on refait jusqu'à réussir (ordre et paires) =====
+function nextBtn(){return `<button class="btn" id="nx" onclick="G.retrying=false;G.i++;renderQ()">Continuer →</button>`}
+function retryBtn(kind){return `<button class="btn" id="nx" onclick="retryQ('${kind}')">🔁 Refaire la question</button>`}
+function afterCheck(ok,kind,diff){
+ if(G.retrying){G.answered=true;const fb=$("#fb");fb.className="fb show "+(ok?"ok":"ko");
+  if(ok){beep(true);fb.innerHTML=`<b>✅ Corrigé !</b>Cette fois c'est le bon ${kind==="order"?"ordre":"jeu de paires"}. ${esc(G.cur.q.e)}`;fb.insertAdjacentHTML("beforeend",detailBlock(G.cur.q,G.cur.L,false));act(nextBtn())}
+  else{beep(false);$("#card").classList.remove("shake");void $("#card").offsetWidth;$("#card").classList.add("shake");fb.innerHTML=`<b>Encore une erreur, recommence</b>${diff}`;act(retryBtn(kind))}
+  return}
+ if(!ok)G.extra=diff;
+ result(ok);
+ if(!ok&&G.lives>0&&G.mode!=="speed"){act(retryBtn(kind));$("#fb").insertAdjacentHTML("afterbegin",`<div class="must">Tu dois la réussir avant de passer à la suite.</div>`)}
+}
+function retryQ(kind){G.retrying=true;G.answered=false;$("#fb").className="fb";$("#fb").innerHTML="";$("#card").classList.remove("shake");
+ if(kind==="order"){G.pool=shuffle(G.cur.q.items.map((t,i)=>({t,i})));G.built=[];drawOrder()}
+ else{G.L1=shuffle(G.L1);G.R1=shuffle(G.R1);G.links={};G.selL=null;drawMatch()}
+ $("#zone").insertAdjacentHTML("afterbegin",`<div class="must">🔁 Deuxième essai : remets-le juste pour continuer.</div>`)}
+
+function valOrder(){if(G.answered)return;const items=G.cur.q.items;const ok=G.built.every((p,k)=>p.i===k);
+ document.querySelectorAll(".order-built .tok").forEach((b,k)=>{const p=G.built[k];b.disabled=true;const good=p.i===k;b.classList.add(good?"good":"bad");
+  b.insertAdjacentHTML("beforeend",good?`<em class="pos ok">✓ bien placé</em>`:`<em class="pos ko">va en ${p.i+1}</em>`)});
+ document.querySelectorAll(".order-pool .tok").forEach(b=>b.disabled=true);
+ const nGood=G.built.filter((p,k)=>p.i===k).length;
+ const diff=`<div class="cmp"><div><div class="cmp-h">Ta réponse</div>${G.built.map((p,k)=>`<div class="cmp-r ${p.i===k?"ok":"ko"}"><span>${k+1}</span>${esc(p.t)}</div>`).join("")}</div><div><div class="cmp-h">Bon ordre</div>${items.map((t,k)=>`<div class="cmp-r ok"><span>${k+1}</span>${esc(t)}</div>`).join("")}</div></div><div class="muted" style="margin-top:6px">${nGood}/${items.length} élément(s) à la bonne place.</div>`;
+ afterCheck(ok,"order",diff)}
+
+function valMatch(){if(G.answered)return;const P=G.cur.q.pairs;let ok=true;const rows=[];
+ document.querySelectorAll("[data-l]").forEach(b=>{const li=+b.dataset.l;const mine=P[G.links[li]][1].trim(),good=mine===P[li][1].trim();b.disabled=true;b.style.borderColor="";b.classList.add(good?"good":"bad");if(!good)ok=false});
+ document.querySelectorAll("[data-r]").forEach(b=>b.disabled=true);
+ G.L1.forEach(l=>{const mine=P[G.links[l.i]][1].trim(),right=P[l.i][1].trim();rows.push(`<div class="cmp-r m ${mine===right?"ok":"ko"}"><b>${esc(l.t)}</b>${mine===right?`<div>✓ ${esc(right)}</div>`:`<div class="was">✗ ta réponse : <s>${esc(mine)}</s></div><div class="fix">✓ bonne réponse : ${esc(right)}</div>`}</div>`)});
+ const diff=`<div class="cmp1"><div class="cmp-h">Correction paire par paire</div>${rows.join("")}</div>`;
+ afterCheck(ok,"match",diff)}
+
 home();
 </script>
 </body>
