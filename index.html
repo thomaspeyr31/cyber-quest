@@ -175,6 +175,23 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--c,var(--acc));fo
 .cmp-r span{width:22px;height:22px;border-radius:6px;background:#ffffff1a;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
 .fb .cmp-r b{display:inline;font-size:inherit;margin:0}.cmp-r s{opacity:.7}.cmp-r.m{display:block}.cmp-r.m div{margin-top:3px}.was{color:#fecaca}.fix{color:#86efac;font-weight:700}
 @media(max-width:600px){.cmp{grid-template-columns:1fr}}
+.fb.show.ok,.fb.show.ko{background:#0f1730;border:1px solid var(--line)}
+.fb-h{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;margin-bottom:10px}
+.fb-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;flex:none}
+.fb-h.ok .fb-ic{background:#22c55e;color:#052e16}.fb-h.ko .fb-ic{background:#ef4444;color:#fff}.fb-h.ok{color:#86efac}.fb-h.ko{color:#fca5a5}
+.diff-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#cbd5e1;font-weight:700;margin:4px 0 8px}
+.score{text-transform:none;letter-spacing:0;background:#ffffff14;border-radius:99px;padding:3px 10px;font-size:12px;white-space:nowrap}
+.ol{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;margin-bottom:6px;background:#ffffff08;border-left:4px solid}
+.ol.ok{border-left-color:#22c55e}.ol.ko{border-left-color:#ef4444;background:#ef444412}
+.ol .n{width:24px;height:24px;border-radius:7px;background:#ffffff1a;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.ol .t{flex:1;font-size:14.5px;line-height:1.4}.ol .t small{display:block;color:#fca5a5;font-size:12.5px;margin-top:3px}
+.fb .ol b{display:inline;font-size:inherit;margin:0}
+.ol .tag{font-size:12px;font-weight:700;white-space:nowrap;padding:2px 9px;border-radius:99px;flex:none}.ol.ok .tag{color:#86efac;background:#14532d88}.ol.ko .tag{color:#fecaca;background:#7f1d1d88}
+.ol .tag2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;width:92px;flex:none;color:#cbd5e1}
+.why{background:#0b1020;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px;line-height:1.55}
+.why-h{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:700;margin-bottom:4px}
+.when{font-size:12px;opacity:.8}
+.order-pool:empty{display:none}
 </style>
 </head>
 <body>
@@ -1079,8 +1096,8 @@ function result(ok,qual){G.answered=true;const q=G.cur.q;const id=qid(q);const s
  $("#hd").innerHTML=header();
  const fb=$("#fb");fb.className="fb show "+(ok?"ok":"ko");
  const nc=S.r.cards[sid];const nxt=nc?(nc.d-dayNum()):0;const when=`<div class="muted" style="margin-top:6px">Prochaine révision : ${nxt<=0?"aujourd'hui":nxt===1?"demain":"dans "+nxt+" jours"} · maîtrise ${nc?nc.b:0}/7</div>`;
- fb.innerHTML=`<b>${q.t==="flash"?(ok?"Noté !":"On la revoit bientôt"):ok?["Bien joué !","Exact !","Parfait !","Correct !"][Math.floor(Math.random()*4)]:"Pas tout à fait…"}</b>${esc(q.e)}${G.extra||""}${when}`;G.extra="";
- if(G.mode!=="speed")fb.insertAdjacentHTML("beforeend",detailBlock(q,G.cur.L,!ok));
+ fb.innerHTML=fbHTML(ok,q,when);G.extra="";
+ if(G.mode!=="speed")fb.insertAdjacentHTML("beforeend",detailBlock(q,G.cur.L,false));
  if(q.say&&canSpeak())say(q.say);
  if(G.mode==="speed"){setTimeout(()=>{if(G){G.i++;renderQ()}},ok?600:1600);act("");return}
  act(`<button class="btn" id="nx" onclick="G.i++;renderQ()">${G.lives<=0?"Voir le résultat":"Continuer →"}</button>`);setTimeout(()=>{const n=$("#nx");n&&n.focus()},50)}
@@ -1324,16 +1341,24 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
 
 const _home=home;home=function(){F=null;V=null;_home()};
 // ===== Correction claire + on refait jusqu'à réussir (ordre et paires) =====
+function fbHTML(ok,q,when,title){if(!title)title=q.t==="flash"?(ok?"Noté !":"On la revoit bientôt"):ok?["Bien joué !","Exact !","Parfait !","Correct !"][Math.floor(Math.random()*4)]:"Pas tout à fait";
+ return `<div class="fb-h ${ok?"ok":"ko"}"><span class="fb-ic">${ok?"✓":"✗"}</span><span>${title}</span></div>${G.extra?`<div class="fb-diff">${G.extra}</div>`:""}${q.e?`<div class="why"><div class="why-h">💡 Pourquoi</div><div>${esc(q.e)}</div></div>`:""}${when?`<div class="when">${when}</div>`:""}`}
+function valQcm(){if(G.pick==null||G.answered)return;const q=G.cur.q;const ok=G.opts[G.pick].i===q.a;
+ document.querySelectorAll(".opt").forEach(b=>{const o=G.opts[+b.dataset.k];b.disabled=true;if(o.i===q.a)b.classList.add("good");else if(+b.dataset.k===G.pick)b.classList.add("bad")});
+ if(!ok)G.extra=`<div class="ol ko"><span class="tag2">Ta réponse</span><span class="t">${esc(G.opts[G.pick].t)}</span></div><div class="ol ok"><span class="tag2">Bonne réponse</span><span class="t">${esc(q.o[q.a])}</span></div>`;
+ result(ok)}
 function nextBtn(){return `<button class="btn" id="nx" onclick="G.retrying=false;G.i++;renderQ()">Continuer →</button>`}
 function retryBtn(kind){return `<button class="btn" id="nx" onclick="retryQ('${kind}')">🔁 Refaire la question</button>`}
 function afterCheck(ok,kind,diff){
  if(G.retrying){G.answered=true;const fb=$("#fb");fb.className="fb show "+(ok?"ok":"ko");
-  if(ok){beep(true);fb.innerHTML=`<b>✅ Corrigé !</b>Cette fois c'est le bon ${kind==="order"?"ordre":"jeu de paires"}. ${esc(G.cur.q.e)}`;fb.insertAdjacentHTML("beforeend",detailBlock(G.cur.q,G.cur.L,false));act(nextBtn())}
-  else{beep(false);$("#card").classList.remove("shake");void $("#card").offsetWidth;$("#card").classList.add("shake");fb.innerHTML=`<b>Encore une erreur, recommence</b>${diff}`;act(retryBtn(kind))}
+  G.extra=ok?"":diff;
+  if(ok){beep(true);fb.innerHTML=fbHTML(true,G.cur.q,"","Corrigé, c'est juste cette fois !");fb.insertAdjacentHTML("beforeend",detailBlock(G.cur.q,G.cur.L,false));act(nextBtn())}
+  else{beep(false);$("#card").classList.remove("shake");void $("#card").offsetWidth;$("#card").classList.add("shake");fb.innerHTML=fbHTML(false,{e:""},"","Encore raté, on recommence");act(retryBtn(kind))}
+  G.extra="";
   return}
  if(!ok)G.extra=diff;
  result(ok);
- if(!ok&&G.lives>0&&G.mode!=="speed"){act(retryBtn(kind));$("#fb").insertAdjacentHTML("afterbegin",`<div class="must">Tu dois la réussir avant de passer à la suite.</div>`)}
+ if(!ok&&G.lives>0&&G.mode!=="speed")act(retryBtn(kind));
 }
 function retryQ(kind){G.retrying=true;G.answered=false;$("#fb").className="fb";$("#fb").innerHTML="";$("#card").classList.remove("shake");
  if(kind==="order"){G.pool=shuffle(G.cur.q.items.map((t,i)=>({t,i})));G.built=[];drawOrder()}
@@ -1345,14 +1370,15 @@ function valOrder(){if(G.answered)return;const items=G.cur.q.items;const ok=G.bu
   b.insertAdjacentHTML("beforeend",good?`<em class="pos ok">✓ bien placé</em>`:`<em class="pos ko">va en ${p.i+1}</em>`)});
  document.querySelectorAll(".order-pool .tok").forEach(b=>b.disabled=true);
  const nGood=G.built.filter((p,k)=>p.i===k).length;
- const diff=`<div class="cmp"><div><div class="cmp-h">Ta réponse</div>${G.built.map((p,k)=>`<div class="cmp-r ${p.i===k?"ok":"ko"}"><span>${k+1}</span>${esc(p.t)}</div>`).join("")}</div><div><div class="cmp-h">Bon ordre</div>${items.map((t,k)=>`<div class="cmp-r ok"><span>${k+1}</span>${esc(t)}</div>`).join("")}</div></div><div class="muted" style="margin-top:6px">${nGood}/${items.length} élément(s) à la bonne place.</div>`;
+ const diff=`<div class="diff-h"><span>Le bon ordre</span><span class="score">${nGood}/${items.length} bien placés</span></div>${items.map((t,k)=>{const u=G.built.findIndex(p=>p.i===k);return `<div class="ol ${u===k?"ok":"ko"}"><span class="n">${k+1}</span><span class="t">${esc(t)}</span><span class="tag">${u===k?"✓":"tu l'avais en "+(u+1)}</span></div>`}).join("")}`;
  afterCheck(ok,"order",diff)}
 
 function valMatch(){if(G.answered)return;const P=G.cur.q.pairs;let ok=true;const rows=[];
  document.querySelectorAll("[data-l]").forEach(b=>{const li=+b.dataset.l;const mine=P[G.links[li]][1].trim(),good=mine===P[li][1].trim();b.disabled=true;b.style.borderColor="";b.classList.add(good?"good":"bad");if(!good)ok=false});
  document.querySelectorAll("[data-r]").forEach(b=>b.disabled=true);
- G.L1.forEach(l=>{const mine=P[G.links[l.i]][1].trim(),right=P[l.i][1].trim();rows.push(`<div class="cmp-r m ${mine===right?"ok":"ko"}"><b>${esc(l.t)}</b>${mine===right?`<div>✓ ${esc(right)}</div>`:`<div class="was">✗ ta réponse : <s>${esc(mine)}</s></div><div class="fix">✓ bonne réponse : ${esc(right)}</div>`}</div>`)});
- const diff=`<div class="cmp1"><div class="cmp-h">Correction paire par paire</div>${rows.join("")}</div>`;
+ let nGood=0;const rws=P.map((p,li)=>{const mine=P[G.links[li]][1].trim(),right=p[1].trim();const g=mine===right;if(g)nGood++;
+  return `<div class="ol ${g?"ok":"ko"}"><span class="t"><b>${esc(p[0])}</b> → ${esc(right)}${g?"":`<small>tu avais mis : ${esc(mine)}</small>`}</span><span class="tag">${g?"✓":"✗"}</span></div>`});
+ const diff=`<div class="diff-h"><span>Les bonnes paires</span><span class="score">${nGood}/${P.length} justes</span></div>${rws.join("")}`;
  afterCheck(ok,"match",diff)}
 
 home();
