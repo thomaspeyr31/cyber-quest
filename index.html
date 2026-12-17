@@ -218,6 +218,13 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--c,var(--acc));fo
 .stk i{display:block;width:100%}.stk i.ok{background:#22c55e;border-radius:0 0 4px 4px}.stk i.ko{background:#ef4444;border-radius:4px 4px 0 0}.bc em{font-size:10px;color:var(--mut);font-style:normal}
 .zrow{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px}.zrow>span:first-child{width:150px;flex:none}.zbar{flex:1;height:10px;background:#273152;border-radius:99px;overflow:hidden}.zbar i{display:block;height:100%;border-radius:99px}
 .modes.games{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}@media(max-width:600px){.modes.games{grid-template-columns:1fr 1fr;gap:8px}.modes.games .mode{padding:12px}.modes.games .mode .t{font-size:15px}.modes.games .mode .d{font-size:12px}}
+.mode.scen{background:linear-gradient(135deg,#7f1d1d,#9a3412);border-color:#f87171}.mode.oral{background:linear-gradient(135deg,#701a75,#4c1d95);border-color:#e879f9}
+.sdots{display:flex;gap:6px;margin-bottom:10px}.sdots span{flex:1;text-align:center;padding:6px 0;border-radius:8px;background:#273152;font-weight:800;font-size:13px;color:var(--mut)}.sdots span.on{background:var(--c);color:#0b1020}.sdots span.cur{box-shadow:0 0 0 2px var(--c);color:var(--txt)}
+.impact{display:flex;align-items:center;gap:10px;font-size:13px;margin-bottom:12px;color:var(--mut)}.ibar{flex:1;height:10px;background:#273152;border-radius:99px;overflow:hidden}.ibar i{display:block;height:100%;transition:width .4s}
+.brief{background:#0b1020;border-left:4px solid var(--c);border-radius:10px;padding:12px 14px;line-height:1.55;font-size:15.5px}
+.tlx{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.tlx:last-child{border-bottom:none}.tlx .n{width:26px;height:26px;border-radius:8px;background:#22c55e;color:#052e16;font-weight:800;display:grid;place-items:center;flex:none}
+textarea.ans{width:100%;min-height:150px;background:#0e1428;color:var(--txt);border:2px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-size:16px;line-height:1.5;resize:vertical}textarea.ans:focus{outline:none;border-color:var(--c)}
+.selfg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.selfg button{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 6px;font-weight:700}
 .lexlist{display:grid;gap:6px;text-align:left;margin-top:12px}.lexlist .t b{display:block}
 </style>
 </head>
@@ -1808,8 +1815,264 @@ function statsView(){const zs=LEVELS.map(L=>{const z=S.zst[L.id]||{ok:0,ko:0};co
 
 // ---------- accueil ----------
 const _homeGames=home;home=function(){_homeGames();const m=document.querySelector(".modes");if(!m)return;const ds=S.daily[tday()];
- const cards=[["dailyStart()","🔥","Défi du jour",ds!=null?`Fait : ${ds}/10 · série ${dailyStreak()} j`:"10 questions, les mêmes pour toute la journée","en"],["examStart()","🎓","Examen blanc","30 questions de toutes les zones, correction complète à la fin"],["termStart()","⌨️","Terminal","Tape la bonne commande Linux, PowerShell, AWS, Docker…"],["pickStart('soc')","🕵️","Enquête SOC","Lis des journaux et repère les lignes suspectes"],["pickStart('vuln')","🧱","Trouve la faille","Revue de code : Terraform, IAM, Dockerfile, Python…"],["subStart()","🌐","Sous-réseaux","Calculs de CIDR générés à l'infini"],["hangStart()","🪢","Pendu cyber","Devine le terme à partir de sa définition"],["memStart()","🃏","Memory","Associe les termes à leur définition"],["recallStart()","✍️","Rappel actif","Écris le terme de mémoire, sans choix proposé"],["sortStart()","🗂️","Tri express","Range chaque élément dans la bonne catégorie"],["lexStart()","📚","Lexique",`${GLOSS.length} termes à consulter et rechercher`],["statsView()","📊","Statistiques","Ta progression, tes points faibles, ton activité"]];
+ const cards=[["dailyStart()","🔥","Défi du jour",ds!=null?`Fait : ${ds}/10 · série ${dailyStreak()} j`:"10 questions, les mêmes pour toute la journée","en"],["scenHome()","🚨","Scénarios d'incident",`${SCEN.length} attaques complètes à résoudre étape par étape`,"scen"],["oralHome()","🎤","Entretien oral","Réponds, puis compare avec une réponse modèle et ses points clés","oral"],["examStart()","🎓","Examen blanc","30 questions de toutes les zones, correction complète à la fin"],["termStart()","⌨️","Terminal","Tape la bonne commande Linux, PowerShell, AWS, Docker…"],["pickStart('soc')","🕵️","Enquête SOC","Lis des journaux et repère les lignes suspectes"],["pickStart('vuln')","🧱","Trouve la faille","Revue de code : Terraform, IAM, Dockerfile, Python…"],["subStart()","🌐","Sous-réseaux","Calculs de CIDR générés à l'infini"],["hangStart()","🪢","Pendu cyber","Devine le terme à partir de sa définition"],["memStart()","🃏","Memory","Associe les termes à leur définition"],["recallStart()","✍️","Rappel actif","Écris le terme de mémoire, sans choix proposé"],["sortStart()","🗂️","Tri express","Range chaque élément dans la bonne catégorie"],["lexStart()","📚","Lexique",`${GLOSS.length} termes à consulter et rechercher`],["statsView()","📊","Statistiques","Ta progression, tes points faibles, ton activité"]];
  m.insertAdjacentHTML("afterend",`<h2 class="sec">🎮 Mini-jeux et entraînements</h2><div class="modes games">${cards.map(c=>`<button class="mode ${c[4]||""}" onclick="${c[0]}"><div>${c[1]}</div><div class="t">${c[2]}</div><div class="d">${c[3]}</div></button>`).join("")}</div>`)};
+
+// ===== Scénarios d'incident (une attaque complète, étape par étape) =====
+// Chaque option : [texte, correcte ?, explication]
+const SCEN=[
+{id:"cle",z:4,icon:"🔑",t:"La clé AWS oubliée sur GitHub",intro:"Lundi 8 h 30. Tu es analyste cloud chez une PME. Un e-mail automatique d'AWS signale une clé d'accès « possiblement exposée ». La facture du compte a bondi pendant le week-end.",
+steps:[
+{ctx:"Le message d'AWS cite la clé AKIA…7QX de l'utilisateur IAM dev-ci. GitHub montre qu'elle a été poussée vendredi soir dans un dépôt public.",q:"Quelle est ta toute première action ?",o:[
+["Désactiver la clé dans IAM",1,"La clé est utilisable par n'importe qui tant qu'elle est active. La désactiver coupe l'accès tout de suite, et on la garde (désactivée) pour l'enquête."],
+["Supprimer le commit du dépôt GitHub",0,"Utile plus tard, mais des robots ont déjà copié la clé : la retirer de GitHub ne l'empêche pas de fonctionner."],
+["Envoyer un e-mail à l'équipe pour prévenir",0,"Pendant ce temps, l'attaquant continue d'utiliser la clé. On coupe d'abord, on communique ensuite."],
+["Supprimer le compte AWS",0,"Disproportionné et destructeur : tu perdrais aussi les preuves et la production."]]},
+{ctx:"La clé est désactivée. Il faut maintenant comprendre ce que l'attaquant a fait avec.",q:"Où cherches-tu en priorité ?",o:[
+["Dans CloudTrail, filtré sur la clé d'accès",1,"CloudTrail journalise chaque appel d'API avec la clé utilisée, l'IP source et la région : c'est la chronologie de l'attaque."],
+["Dans les VPC Flow Logs",0,"Ils montrent le trafic réseau entre IP, pas les actions faites avec une clé IAM."],
+["Dans les journaux nginx des serveurs",0,"L'attaque passe par l'API AWS, pas par ton site web."],
+["Dans GuardDuty seulement",0,"GuardDuty aide à repérer l'activité suspecte, mais le détail des actions vient de CloudTrail."]],
+ev:["vendredi 23:12  CreateAccessKey      user=dev-ci  ip=45.142.x.x","vendredi 23:13  CreateUser           name=support-backup","vendredi 23:15  AttachUserPolicy     user=support-backup policy=AdministratorAccess","vendredi 23:20  RunInstances         region=us-east-1 type=g5.12xlarge count=12","samedi   02:04  RunInstances         region=ap-south-1 type=g5.12xlarge count=12"]},
+{ctx:"CloudTrail montre une nouvelle clé pour dev-ci, un utilisateur support-backup avec AdministratorAccess, et 24 grosses instances GPU dans deux régions lointaines.",q:"Que fais-tu de ces éléments créés par l'attaquant ?",o:[
+["Désactiver la 2e clé et l'utilisateur support-backup, puis isoler et arrêter les instances après un snapshot",1,"L'attaquant s'est créé des accès de secours (persistance) : il faut tous les couper. Les instances servent au minage ; on garde une trace (snapshot, métadonnées) avant de les arrêter."],
+["Arrêter seulement les instances, le reste n'est pas grave",0,"L'utilisateur admin et la 2e clé lui permettraient de tout relancer dans 5 minutes."],
+["Changer le mot de passe du compte root",0,"Bonne idée en complément, mais l'attaquant n'utilise pas root : il utilise les accès qu'il a créés."],
+["Attendre la fin du mois pour voir la facture",0,"Chaque heure coûte cher : 24 instances GPU peuvent coûter des milliers d'euros par jour."]]},
+{ctx:"L'attaque est stoppée. Tu vérifies les autres régions : rien d'autre. Il reste à éviter que ça recommence.",q:"Quelle mesure empêche le mieux ce scénario à l'avenir ?",o:[
+["Supprimer les clés d'accès longues durée du pipeline et passer en OIDC avec un rôle temporaire",1,"Sans clé permanente, il n'y a plus rien à faire fuiter. Le pipeline obtient des identifiants valables une heure, limités à ce dépôt."],
+["Rendre tous les dépôts privés",0,"Ça réduit l'exposition, mais une clé fuit aussi par un poste volé ou un log. Le problème reste la clé permanente."],
+["Changer la clé tous les 90 jours",0,"Une clé exposée reste exploitable jusqu'à sa rotation, et les robots l'utilisent en quelques minutes."],
+["Ajouter un antivirus sur les postes des développeurs",0,"Ça ne concerne pas ce chemin d'attaque."]]},
+{ctx:"Pour finir, tu ajoutes des garde-fous de détection et de prévention.",q:"Quelle combinaison est la plus utile ?",o:[
+["Gitleaks en pre-commit et en CI + une SCP qui refuse les régions non utilisées + des alertes de budget",1,"Gitleaks bloque la fuite à la source, la SCP empêche de lancer des ressources hors de tes régions, et l'alerte de budget prévient en quelques heures au lieu d'un week-end."],
+["Une seule alerte de budget mensuelle",0,"Elle arriverait trop tard."],
+["Désactiver CloudTrail pour économiser",0,"Tu perdrais justement la trace qui t'a permis de comprendre l'attaque."],
+["Interdire GitHub dans l'entreprise",0,"Irréaliste et ça ne traite pas la cause."]]}],
+debrief:"Fuite de clé → persistance (nouvelle clé, utilisateur admin) → minage dans des régions lointaines. La réponse : couper l'accès, retracer avec CloudTrail, supprimer toute la persistance, puis supprimer la cause (clés permanentes → OIDC) et détecter plus tôt."},
+
+{id:"ssrf",z:8,icon:"🌐",t:"La faille SSRF et le bucket vidé",intro:"Une boutique en ligne hébergée sur AWS. Le WAF signale des requêtes étranges sur la fonction « aperçu d'image par URL ».",
+steps:[
+{ctx:"Le journal de l'appli montre ces requêtes vers le paramètre url :",ev:["GET /preview?url=https://cdn.exemple.fr/a.png 200","GET /preview?url=http://169.254.169.254/latest/meta-data/ 200","GET /preview?url=http://169.254.169.254/latest/meta-data/iam/security-credentials/app-role 200"],q:"Comment s'appelle cette attaque ?",o:[
+["SSRF : le serveur est forcé d'appeler une URL interne choisie par l'attaquant",1,"L'attaquant utilise ton serveur pour joindre le service de métadonnées, accessible seulement depuis l'instance."],
+["XSS",0,"Le XSS exécute du script dans le navigateur d'une victime ; ici c'est le serveur qui fait la requête."],
+["Injection SQL",0,"Aucune base de données n'est visée dans ces requêtes."],
+["Attaque DDoS",0,"Il y a trois requêtes ciblées, pas une saturation."]]},
+{ctx:"La dernière requête a renvoyé 200 : l'attaquant a obtenu les identifiants temporaires du rôle app-role.",q:"Pourquoi cette attaque a-t-elle marché ?",o:[
+["L'instance accepte encore IMDSv1, qui répond à un simple GET",1,"Avec IMDSv2 obligatoire, il faut d'abord obtenir un jeton par une requête PUT avec un en-tête spécial, ce qu'une SSRF classique ne sait pas faire."],
+["Le Security Group était ouvert",0,"169.254.169.254 est joignable depuis l'instance elle-même, quel que soit le SG."],
+["Le bucket était public",0,"L'attaquant passe par les identifiants du rôle, pas par un accès public."],
+["Le mot de passe root était faible",0,"Le compte root n'intervient pas ici."]]},
+{ctx:"CloudTrail montre, depuis une IP externe, des appels ListBucket puis des milliers de GetObject sur le bucket clients-factures avec les identifiants d'app-role.",q:"Que fais-tu en premier ?",o:[
+["Révoquer les sessions actives du rôle (Revoke active sessions) et bloquer la fonction /preview",1,"Les identifiants volés restent valables jusqu'à leur expiration : la révocation les invalide tout de suite. Couper /preview empêche d'en voler de nouveaux."],
+["Supprimer le rôle IAM",0,"L'application tomberait en panne et tu perdrais une partie de la trace. La révocation suffit à couper l'attaquant."],
+["Rendre le bucket public pour voir ce qui manque",0,"Ça aggraverait la fuite."],
+["Redémarrer l'instance",0,"Les identifiants volés restent utilisables ailleurs, et tu perds la mémoire de l'instance."]]},
+{ctx:"Les données exfiltrées contiennent des noms, adresses et factures de clients.",q:"Quelle obligation légale s'applique ?",o:[
+["Notifier la CNIL sous 72 h et, si le risque est élevé, informer les clients",1,"C'est une violation de données personnelles au sens du RGPD. Le délai court à partir du moment où tu en as connaissance."],
+["Aucune, puisque ce sont des factures",0,"Noms et adresses sont des données personnelles."],
+["Prévenir l'ANSSI sous 1 mois",0,"La CNIL est l'autorité pour les données personnelles ; NIS2 ne concerne que certaines entités."],
+["Attendre la fin de l'enquête complète",0,"Le RGPD impose 72 h ; on peut compléter la notification ensuite."]]},
+{ctx:"Il faut corriger durablement.",q:"Quelles corrections choisis-tu ?",o:[
+["IMDSv2 obligatoire, liste blanche des domaines autorisés pour /preview, rôle limité au strict nécessaire",1,"Défense en profondeur : la faille SSRF est corrigée, les métadonnées sont protégées, et même volé le rôle ne pourrait plus lister tout le bucket."],
+["Ajouter un captcha sur /preview",0,"Un captcha n'empêche pas de passer une URL interne."],
+["Changer de région AWS",0,"Le problème est dans le code et la configuration, pas dans la région."],
+["Chiffrer le bucket avec KMS",0,"Le rôle autorisé à lire déchiffre automatiquement : ça n'aurait pas arrêté l'attaquant qui utilise ce rôle."]]}],
+debrief:"SSRF → vol des identifiants du rôle via IMDSv1 → exfiltration S3 → violation RGPD. Réponse : révoquer les sessions, couper la fonction vulnérable, notifier sous 72 h, puis IMDSv2, liste blanche d'URL et moindre privilège."},
+
+{id:"ad",z:11,icon:"🪟",t:"Du phishing au rançongiciel",intro:"Mardi 7 h. Plusieurs utilisateurs ne peuvent plus ouvrir leurs fichiers : ils finissent tous par .lock et un fichier LISEZ-MOI.txt demande une rançon.",
+steps:[
+{ctx:"Les serveurs de fichiers sont touchés, et le chiffrement continue.",q:"Premier réflexe ?",o:[
+["Isoler du réseau les machines touchées (sans les éteindre) et couper les partages",1,"Isoler stoppe la propagation tout en gardant la mémoire, utile pour l'enquête et parfois pour récupérer des clés."],
+["Éteindre tous les serveurs immédiatement",0,"Ça stoppe le chiffrement mais détruit les preuves en mémoire. On isole d'abord, puis on décide."],
+["Payer la rançon",0,"Aucune garantie de récupération, et l'ANSSI comme les forces de l'ordre recommandent de ne pas payer."],
+["Restaurer tout de suite les sauvegardes",0,"Tant que l'attaquant est dans le réseau, il rechiffrera ce que tu restaures."]]},
+{ctx:"Sur le poste PC-RH-07, l'EDR montre la chaîne suivante :",ev:["08/12 09:14  OUTLOOK.EXE → WINWORD.EXE  facture_decembre.docm","08/12 09:14  WINWORD.EXE → powershell.exe -enc JABj...","08/12 09:15  powershell.exe → connexion 185.x.x.x:443","10/12 22:40  rundll32.exe accède à lsass.exe"],q:"Comment l'attaquant est-il entré ?",o:[
+["Par une pièce jointe Word avec macro, ouverte depuis un e-mail de phishing",1,"Outlook ouvre un .docm, Word lance un PowerShell encodé qui se connecte à l'extérieur : accès initial classique par phishing."],
+["Par une faille du pare-feu",0,"La chaîne de processus part d'Outlook, pas d'un service exposé."],
+["Par un mot de passe RDP faible",0,"Aucune connexion RDP n'apparaît ici."],
+["Par une clé USB",0,"Le parent est OUTLOOK.EXE."]]},
+{ctx:"La dernière ligne montre un accès à LSASS. Ensuite, le compte adm-jdupont (admin du domaine) se connecte depuis PC-RH-07.",q:"Que s'est-il passé ?",o:[
+["L'attaquant a volé en mémoire les identifiants d'un admin qui s'était connecté sur ce poste",1,"Un admin du domaine connecté sur un poste utilisateur y laisse ses identifiants dans LSASS ; un outil type Mimikatz les récupère. C'est ce qu'empêche le modèle de tiering."],
+["Le mot de passe de l'admin était écrit sur un post-it",0,"Les journaux montrent un accès à LSASS, typique d'un vol en mémoire."],
+["Kerberos est cassé",0,"Le protocole fonctionne ; c'est la réutilisation d'identifiants volés qui pose problème."],
+["Le poste n'avait pas d'antivirus",0,"Même avec un antivirus, l'erreur de fond est l'admin du domaine connecté sur un poste de niveau 2."]]},
+{ctx:"Avec ce compte, l'attaquant a créé une GPO qui lance le rançongiciel sur toutes les machines.",q:"Avant de restaurer, que dois-tu faire ?",o:[
+["Supprimer la GPO malveillante, réinitialiser les comptes admin et changer deux fois le mot de passe de krbtgt",1,"Sinon l'attaquant garde la main : la GPO relancerait le chiffrement et un ticket Kerberos forgé resterait valable."],
+["Restaurer directement, l'urgence c'est la production",0,"Les machines restaurées seraient rechiffrées par la GPO dès le démarrage."],
+["Changer seulement le mot de passe d'adm-jdupont",0,"L'attaquant a pu créer d'autres accès ou tickets ; il faut traiter toute la persistance."],
+["Réinstaller uniquement PC-RH-07",0,"Le problème est désormais dans tout le domaine."]]},
+{ctx:"Le domaine est assaini. Tu prépares la restauration et le plan pour l'avenir.",q:"Quel ensemble de mesures choisis-tu ?",o:[
+["Sauvegardes 3-2-1 avec une copie hors ligne, tiering AD, LAPS, macros bloquées pour les fichiers venus d'Internet",1,"Chaque mesure coupe une étape de l'attaque : entrée (macros), vol d'identifiants (tiering, LAPS), impact (sauvegarde que le rançongiciel ne peut pas atteindre)."],
+["Un second antivirus",0,"Ne traite aucune des causes : macros, admin sur un poste, sauvegardes atteignables."],
+["Former les utilisateurs une fois par an, rien d'autre",0,"La sensibilisation aide, mais il faut aussi des mesures techniques."],
+["Payer une assurance",0,"Elle transfère une partie du coût, sans empêcher l'attaque."]]}],
+debrief:"Phishing (macro) → vol d'identifiants admin dans LSASS → GPO de déploiement → chiffrement. Réponse : isoler sans éteindre, retracer avec l'EDR, éliminer la persistance (GPO, comptes, krbtgt), restaurer depuis une copie saine, puis tiering, LAPS et blocage des macros."},
+
+{id:"ssh",z:10,icon:"🐧",t:"Le serveur Linux qui mine en silence",intro:"Le CPU d'un serveur web Linux est à 100 % depuis deux jours, sans hausse de trafic.",
+steps:[
+{ctx:"La commande ps montre un processus inconnu :",ev:["USER   PID  %CPU COMMAND","admin  4412 395  /tmp/.x/kdevtmpfsi","www    812  1.2  nginx: worker process"],q:"Que conclus-tu ?",o:[
+["Un mineur de cryptomonnaie caché dans /tmp, lancé par le compte admin",1,"Un binaire au nom trompeur dans un dossier caché de /tmp qui prend tout le CPU : signature classique d'un mineur."],
+["Un processus système normal du noyau",0,"Les vrais threads noyau apparaissent entre crochets et ne tournent pas depuis /tmp."],
+["Une mise à jour en cours",0,"apt ou dnf n'exécutent rien depuis /tmp/.x."],
+["Nginx est mal configuré",0,"nginx est à 1,2 % : il n'est pas en cause."]]},
+{ctx:"Comment est-il entré avec le compte admin ? Tu lis /var/log/auth.log :",ev:["Failed password for admin from 103.x.x.x (x 4 812)","Accepted password for admin from 103.x.x.x port 51022"],q:"Quelle est la cause ?",o:[
+["Force brute SSH réussie sur un mot de passe faible, avec l'authentification par mot de passe autorisée",1,"Des milliers d'échecs puis un succès depuis la même IP : le mot de passe a été deviné."],
+["Une faille dans nginx",0,"Les journaux montrent une connexion SSH, pas une requête web."],
+["Une clé SSH volée",0,"Le journal dit « Accepted password », pas « publickey »."],
+["Le pare-feu était éteint",0,"Même avec un pare-feu, le port 22 était ouvert ; le vrai problème est l'authentification par mot de passe."]]},
+{ctx:"Avant de nettoyer, tu cherches comment l'attaquant revient si on tue le processus.",q:"Où regardes-tu ?",o:[
+["crontab des utilisateurs, /etc/cron.d, services systemd récents et ~/.ssh/authorized_keys",1,"Ce sont les points de persistance classiques sous Linux. Ici, une ligne cron relance le mineur toutes les minutes et une clé SSH inconnue a été ajoutée."],
+["Le fichier /etc/hostname",0,"Il ne contient que le nom de la machine."],
+["Le cache du navigateur",0,"Il n'y a pas de navigateur sur un serveur."],
+["Les journaux nginx",0,"L'attaquant n'est pas passé par le web."]]},
+{ctx:"Tu as trouvé une tâche cron et une clé SSH ajoutée. L'attaquant avait-il les droits root ?",q:"Quelle décision prends-tu pour le serveur ?",o:[
+["Le reconstruire à partir d'une image saine et de l'IaC, après avoir sauvegardé les preuves",1,"On ne peut jamais être sûr d'avoir tout nettoyé sur un système compromis : un rootkit a pu être installé. Reconstruire est plus sûr et rapide avec Terraform et Ansible."],
+["Supprimer la tâche cron et tuer le processus, c'est réglé",0,"Rien ne garantit qu'il n'existe pas d'autre porte dérobée."],
+["Redémarrer le serveur",0,"La persistance relancera le mineur au démarrage."],
+["Changer le port SSH en 2222",0,"Ça réduit le bruit des scans, sans régler la compromission."]]},
+{ctx:"Le nouveau serveur est déployé. Il faut empêcher la même attaque.",q:"Quelle configuration choisis-tu ?",o:[
+["Authentification SSH par clé uniquement, root interdit, fail2ban, et idéalement aucun port SSH ouvert (SSM)",1,"Sans mot de passe, la force brute n'a plus rien à deviner ; sans port ouvert, il n'y a même plus de cible."],
+["Un mot de passe plus long pour admin",0,"Mieux, mais l'authentification par mot de passe reste attaquable."],
+["Désactiver les journaux pour gagner de la place",0,"Ce sont eux qui ont permis l'enquête."],
+["Lancer le service web en root",0,"Ça aggraverait l'impact d'une future compromission."]]}],
+debrief:"Force brute SSH → mineur dans /tmp → persistance cron et clé SSH. Réponse : identifier le processus, retrouver l'entrée dans auth.log, lister la persistance, reconstruire à partir de l'IaC, puis SSH par clé, root interdit, ou SSM sans port ouvert."},
+
+{id:"k8s",z:7,icon:"☸️",t:"Le pod qui s'est échappé",intro:"Falco envoie une alerte critique sur le cluster de production : « Shell spawned in a container » dans le pod api-7c9.",
+steps:[
+{ctx:"Le pod api-7c9 sert l'API publique. Un shell bash a été lancé en root à l'intérieur.",q:"Première action ?",o:[
+["Isoler le pod avec une NetworkPolicy qui bloque tout, et le retirer du Service, sans le supprimer",1,"Le pod ne peut plus communiquer ni recevoir de trafic, mais il reste disponible pour l'enquête (fichiers, processus, mémoire)."],
+["kubectl delete pod api-7c9",0,"Le Deployment le recrée immédiatement avec la même faille, et toutes les preuves disparaissent."],
+["Redémarrer tout le cluster",0,"Disproportionné et ça détruit les preuves."],
+["Ignorer, c'est sûrement un développeur",0,"Un shell root dans un pod de production doit toujours être vérifié."]]},
+{ctx:"Le manifeste du pod montre ceci :",ev:["securityContext:","  privileged: true","volumes:","  - hostPath: { path: /var/run/docker.sock }"],q:"Quel est le risque principal ?",o:[
+["Évasion vers le nœud : privileged et docker.sock donnent quasiment le contrôle de l'hôte",1,"Depuis ce pod, l'attaquant peut lancer des conteneurs sur le nœud ou accéder à ses périphériques, donc sortir du conteneur."],
+["Le pod consomme trop de mémoire",0,"Ce n'est pas un problème de ressources."],
+["Le pod ne peut pas écrire de logs",0,"Ça n'a pas de rapport avec ces paramètres."],
+["Aucun, ces options sont normales",0,"Ce sont deux des configurations les plus dangereuses de Kubernetes."]]},
+{ctx:"Le ServiceAccount du pod a aussi un ClusterRole qui permet de lire les Secrets de tous les namespaces.",q:"Que fais-tu des secrets du cluster ?",o:[
+["Considérer tous les secrets lisibles comme compromis et les faire tourner (base de données, API, jetons)",1,"Si l'attaquant pouvait les lire, il faut partir du principe qu'il les a copiés : on les remplace tous."],
+["Rien, les Secrets sont chiffrés",0,"Le pod y avait accès par l'API : un accès autorisé les déchiffre."],
+["Les supprimer sans les remplacer",0,"Les applications tomberaient en panne."],
+["Changer uniquement le mot de passe admin du cluster",0,"Les secrets applicatifs restent compromis."]]},
+{ctx:"Il faut corriger la cause.",q:"Quelle mesure empêche de déployer à nouveau un tel pod ?",o:[
+["Pod Security Standards en mode restricted + Kyverno qui refuse privileged, hostPath et root",1,"Le contrôle d'admission bloque ces configurations avant qu'elles n'atteignent le cluster."],
+["Une revue manuelle de chaque déploiement",0,"Utile, mais un oubli humain suffit. Une règle automatique est plus fiable."],
+["Passer à une image plus grosse",0,"La taille de l'image n'a aucun rapport."],
+["Désactiver Falco pour éviter les fausses alertes",0,"C'est Falco qui a détecté l'attaque."]]},
+{ctx:"Dernière étape : réduire l'impact d'une future compromission.",q:"Quelle mesure complète le mieux ?",o:[
+["RBAC minimal par ServiceAccount, NetworkPolicy default deny, automountServiceAccountToken: false quand l'API n'est pas utilisée",1,"Même si un pod est compromis, il ne voit ni les secrets des autres, ni les autres pods."],
+["Donner cluster-admin à tous les pods pour simplifier",0,"C'est exactement ce qui a aggravé l'incident."],
+["Mettre tous les pods dans le namespace default",0,"Ça supprime le cloisonnement."],
+["Utiliser l'étiquette latest pour avoir les correctifs",0,"Ça rend les déploiements imprévisibles et n'isole rien."]]}],
+debrief:"Faille applicative → shell root → pod privileged avec docker.sock (évasion possible) → ServiceAccount trop puissant (secrets). Réponse : isoler sans supprimer, faire tourner les secrets, puis Pod Security restricted, Kyverno, RBAC minimal et default deny."},
+
+{id:"supply",z:6,icon:"📦",t:"La dépendance piégée",intro:"Un chercheur publie une alerte : la version 4.2.1 du paquet npm « color-format-utils » contient un script qui vole les variables d'environnement. Ton projet l'utilise.",
+steps:[
+{ctx:"Ton équipe veut savoir très vite si vos applications sont concernées.",q:"Quel outil te répond le plus vite ?",o:[
+["Le SBOM de chaque application, ou le lockfile, pour chercher la version 4.2.1",1,"Le SBOM liste toutes les dépendances, y compris indirectes, avec leurs versions : la recherche prend quelques minutes."],
+["Relire tout le code source",0,"Le paquet peut être une dépendance indirecte, invisible dans ton code."],
+["Demander à chaque développeur",0,"Trop lent et peu fiable."],
+["Attendre une alerte de l'antivirus",0,"Ce type de paquet passe souvent inaperçu."]]},
+{ctx:"La version 4.2.1 a été installée lors des builds CI d'hier. Son script postinstall envoie les variables d'environnement vers un serveur externe.",q:"Qu'est-ce qui a pu être volé ?",o:[
+["Tous les secrets présents en variables d'environnement pendant le build (jetons npm, clés, accès au registre…)",1,"Le script tourne dans le job CI, avec les mêmes variables que lui."],
+["Rien, le paquet n'est utilisé qu'en développement",0,"Il s'exécute à l'installation, donc pendant le build CI."],
+["Seulement le code source",0,"Le script vise justement les variables d'environnement."],
+["Uniquement les données des clients en production",0,"Le build n'a pas accès à la production, sauf si on lui a donné des secrets de prod."]]},
+{ctx:"Le pipeline utilise des secrets GitHub : NPM_TOKEN, DOCKERHUB_TOKEN et une clé AWS statique.",q:"Que fais-tu de ces secrets ?",o:[
+["Les révoquer et les remplacer tous, puis vérifier dans CloudTrail et sur Docker Hub s'ils ont été utilisés",1,"Ils étaient exposés au script : on les considère tous comme compromis."],
+["Les garder, ils sont stockés de façon chiffrée sur GitHub",0,"Ils sont déchiffrés dans le job, donc lisibles par le script."],
+["Supprimer le dépôt",0,"Ça ne révoque aucun secret."],
+["Changer seulement NPM_TOKEN",0,"Les autres secrets étaient tout aussi exposés."]]},
+{ctx:"Tu as mis à jour vers une version saine. Il faut que ça ne se reproduise pas.",q:"Quelle combinaison réduit ce risque ?",o:[
+["Versions verrouillées (lockfile + npm ci), SCA dans la CI, scripts d'installation désactivés quand c'est possible, OIDC au lieu de clés statiques",1,"On n'installe que des versions connues, on détecte les paquets malveillants connus, on limite ce qu'un script peut exécuter, et il n'y a plus de clé permanente à voler."],
+["Toujours prendre la dernière version de chaque paquet",0,"C'est ce qui a fait entrer la version piégée."],
+["Ne plus jamais mettre à jour",0,"Tu accumulerais des failles connues."],
+["Désactiver la CI",0,"Tu perdrais tous les contrôles automatiques."]]}],
+debrief:"Paquet compromis → script exécuté pendant le build CI → vol des secrets du pipeline. Réponse : SBOM pour mesurer l'impact, rotation de tous les secrets exposés, vérification de leur usage, puis versions verrouillées, SCA et OIDC."},
+];
+
+// ===== Entretien oral : questions avec points clés attendus =====
+// pts : [libellé, [mots-clés dont un suffit]]
+const ORAL=[
+{z:1,q:"Que se passe-t-il quand tu tapes une URL dans ton navigateur ?",pts:[["Résolution DNS",["dns","résol"]],["Connexion TCP (3 temps)",["tcp","syn","handshake","3 temps","trois temps"]],["Négociation TLS / certificat",["tls","certificat","https"]],["Requête et réponse HTTP",["http","get","requête"]]],m:"Le navigateur cherche d'abord l'adresse IP : cache, puis résolveur DNS. Il ouvre une connexion TCP en trois temps (SYN, SYN-ACK, ACK) sur le port 443, négocie TLS en vérifiant le certificat du site, puis envoie la requête HTTP chiffrée et affiche la réponse."},
+{z:3,q:"Quelle différence entre un Security Group et une NACL ?",pts:[["SG stateful",["stateful","état"]],["NACL stateless",["stateless","sans état"]],["SG sur l'instance / NACL sur le subnet",["subnet","sous-réseau","instance","interface"]],["Deny possible seulement en NACL",["deny","refus"]]],m:"Le Security Group s'applique à l'interface d'une instance, il est stateful (les réponses passent toutes seules) et n'a que des règles Allow. La NACL s'applique à tout le subnet, elle est stateless (il faut ouvrir le retour, ports éphémères) et accepte des règles Deny évaluées par numéro."},
+{z:4,q:"Comment appliques-tu le moindre privilège sur AWS ?",pts:[["Rôles et identifiants temporaires",["rôle","role","temporaire","sts"]],["Permissions limitées aux actions/ressources nécessaires",["action","ressource","arn","limit"]],["Analyse de l'usage réel",["access analyzer","cloudtrail","usage"]],["Garde-fous (SCP, boundary, conditions)",["scp","boundary","condition"]]],m:"J'utilise des rôles avec des identifiants temporaires plutôt que des clés. Je donne seulement les actions nécessaires sur les ressources précises (ARN), j'ajoute des conditions (région, MFA, tags), et j'ajuste grâce à IAM Access Analyzer qui part de l'usage réel dans CloudTrail. Au niveau de l'organisation, des SCP posent des limites que personne ne peut dépasser."},
+{z:4,q:"Comment un pipeline CI peut-il déployer sur AWS sans clé d'accès ?",pts:[["OIDC",["oidc","openid"]],["AssumeRoleWithWebIdentity / rôle",["assumerole","rôle","role"]],["Identifiants temporaires",["temporaire","sts"]],["Trust policy limitée au dépôt/branche",["trust","sub","dépôt","branche","repo"]]],m:"Avec OIDC : GitHub Actions obtient un jeton signé qui décrit le dépôt et la branche. AWS le vérifie et, via AssumeRoleWithWebIdentity, donne des identifiants temporaires. La trust policy du rôle n'accepte que mon dépôt et ma branche main grâce au claim sub. Aucune clé n'est stockée."},
+{z:2,q:"Pourquoi TLS utilise-t-il à la fois de l'asymétrique et du symétrique ?",pts:[["Asymétrique pour authentifier / échanger",["asymétrique","échange","ecdhe","authentif"]],["Symétrique pour les données",["symétrique","aes","données"]],["Performance",["rapide","lent","performance"]],["Forward secrecy / clé de session",["forward","session","éphémère"]]],m:"L'asymétrique est lent mais permet d'authentifier le serveur avec son certificat et de créer un secret commun (ECDHE) sans l'envoyer. Ensuite le symétrique (AES-GCM), beaucoup plus rapide, chiffre les données avec la clé de session. Les clés ECDHE étant éphémères, on obtient la forward secrecy."},
+{z:5,q:"Quelle différence entre OAuth2 et OpenID Connect ?",pts:[["OAuth2 = autorisation / délégation",["autorisation","délég"]],["OIDC = authentification",["authentification","identité"]],["Access token",["access token","jeton d'accès"]],["ID token (JWT)",["id token","jwt"]]],m:"OAuth2 sert à déléguer un accès à une API grâce à un access token : c'est de l'autorisation. OpenID Connect ajoute par-dessus un ID token (un JWT) qui décrit l'utilisateur : c'est de l'authentification. Pour un bouton « Se connecter avec… », il faut OIDC."},
+{z:5,q:"Explique Kerberos simplement.",pts:[["KDC / contrôleur de domaine",["kdc","contrôleur","dc"]],["TGT",["tgt"]],["Ticket de service",["ticket de service","tgs","service"]],["Le mot de passe ne circule pas",["mot de passe","circule"]]],m:"L'utilisateur prouve son identité au KDC, le contrôleur de domaine, et reçoit un TGT. Avec ce TGT, il demande un ticket pour chaque service, qu'il présente ensuite au serveur. Le mot de passe ne circule jamais sur le réseau, et les tickets sont horodatés."},
+{z:6,q:"Un développeur a poussé une clé AWS sur GitHub. Que fais-tu ?",pts:[["Désactiver/révoquer la clé tout de suite",["désactiv","révoqu"]],["Vérifier l'usage dans CloudTrail",["cloudtrail"]],["Nettoyer l'historique Git",["historique","filter-repo","bfg"]],["Prévention (Gitleaks, OIDC)",["gitleaks","pre-commit","oidc"]]],m:"Je désactive la clé immédiatement et j'en crée une nouvelle si besoin, car des robots scannent GitHub en continu. Je vérifie dans CloudTrail ce qui a été fait avec, je nettoie l'historique Git, et j'ajoute Gitleaks en pre-commit et en CI. Idéalement, je supprime les clés permanentes au profit d'OIDC."},
+{z:6,q:"SAST, DAST et SCA : quelle différence ?",pts:[["SAST analyse le code sans l'exécuter",["sast","code source","sans l'exécuter","statique"]],["DAST teste l'appli en fonctionnement",["dast","exécution","fonctionnement","dynamique"]],["SCA vérifie les dépendances",["sca","dépendance","bibliothèque"]],["Complémentaires dans le pipeline",["complément","pipeline","ci"]]],m:"Le SAST lit le code source sans l'exécuter (Semgrep). Le DAST attaque l'application en fonctionnement, depuis l'extérieur (OWASP ZAP). Le SCA compare les dépendances aux vulnérabilités connues (Dependabot, Trivy). Ils sont complémentaires et se placent à différentes étapes du pipeline."},
+{z:7,q:"Comment sécurises-tu un cluster Kubernetes ?",pts:[["RBAC minimal",["rbac"]],["NetworkPolicy default deny",["networkpolicy","network policy","default deny"]],["Pods non-root / Pod Security",["non-root","root","pod security","restricted","privileged"]],["Contrôle d'admission / images",["kyverno","gatekeeper","admission","signé","trivy"]],["Secrets protégés",["secret","etcd","kms"]]],m:"RBAC minimal par ServiceAccount, NetworkPolicy avec un default deny, Pod Security Standards en restricted (non-root, pas de privileged), contrôle d'admission avec Kyverno pour refuser les images non signées ou non conformes, secrets chiffrés ou externalisés, et détection à l'exécution avec Falco."},
+{z:8,q:"Une instance EC2 mine de la cryptomonnaie. Que fais-tu ?",pts:[["Isoler (SG vide) sans éteindre",["isol","security group","sg"]],["Préserver les preuves (snapshot)",["snapshot","preuve"]],["Révoquer les sessions du rôle",["révoqu","rôle","session"]],["Enquêter (CloudTrail, Flow Logs)",["cloudtrail","flow logs"]],["Reconstruire",["reconstru","terraform","image"]]],m:"J'isole l'instance en remplaçant son Security Group par un SG vide, sans l'éteindre. Je fais un snapshot des disques pour l'enquête, je révoque les sessions du rôle IAM attaché, j'analyse CloudTrail et les Flow Logs pour trouver le point d'entrée, puis je reconstruis proprement depuis l'IaC et je corrige la cause."},
+{z:8,q:"Explique l'injection SQL et comment l'éviter.",pts:[["L'entrée modifie la requête",["entrée","concat","requête"]],["Requêtes paramétrées",["paramétr","préparée","prepared"]],["Moindre privilège sur la base",["privilège","droit"]],["Validation / WAF en complément",["valid","waf"]]],m:"L'entrée de l'utilisateur est collée dans la requête SQL et en change la logique. La vraie parade est la requête paramétrée : la donnée est envoyée séparément du code SQL. En complément : un compte de base avec des droits minimaux, la validation des entrées et un WAF."},
+{z:9,q:"Quelle différence entre RTO et RPO ?",pts:[["RTO = durée d'interruption max",["rto","interruption","durée"]],["RPO = perte de données max",["rpo","perte","données"]],["Lien avec les sauvegardes",["sauvegarde","backup"]]],m:"Le RTO est la durée maximale d'interruption acceptable, le RPO la quantité maximale de données qu'on accepte de perdre. Le RPO fixe la fréquence des sauvegardes, le RTO la vitesse de restauration à prévoir."},
+{z:9,q:"Qu'est-ce que NIS2 change pour une entreprise ?",pts:[["Plus d'entités concernées",["entités","plus d'entreprises","essentielles","importantes"]],["Gestion des risques",["risque"]],["Notification 24 h / 72 h",["24","72","notif"]],["Responsabilité des dirigeants / sanctions",["dirigeant","sanction","amende"]]],m:"NIS2 concerne beaucoup plus d'entités, classées essentielles ou importantes. Elles doivent gérer leurs risques cyber, sécuriser leur chaîne d'approvisionnement, notifier les incidents (alerte sous 24 h, notification sous 72 h, rapport sous 1 mois), et les dirigeants deviennent responsables, avec des sanctions jusqu'à 10 M€ ou 2 % du chiffre d'affaires pour les entités essentielles."},
+{z:10,q:"Comment sécurises-tu un nouveau serveur Linux ?",pts:[["Mises à jour",["mise à jour","update","upgrade","patch"]],["SSH par clé, root interdit",["clé","permitrootlogin","root"]],["Pare-feu",["pare-feu","firewall","ufw","firewalld"]],["Comptes nominatifs + sudo",["sudo","nominatif"]],["Journaux / supervision",["journa","log","supervision"]]],m:"Mises à jour et correctifs automatiques, compte d'administration nominatif avec sudo, SSH par clé uniquement et root interdit, pare-feu qui refuse tout sauf le nécessaire, suppression des services inutiles, journaux centralisés, et SELinux ou AppArmor actifs."},
+{z:11,q:"Comment protèges-tu un Active Directory ?",pts:[["Tiering / comptes admin séparés",["tier","admin séparé","compte d'administration"]],["LAPS",["laps"]],["Limiter NTLM / Credential Guard",["ntlm","credential guard"]],["Audit (BloodHound, PingCastle)",["bloodhound","pingcastle","audit"]],["Surveillance des événements",["événement","4625","4728","siem","journal"]]],m:"Modèle de tiering avec des comptes admin séparés utilisés uniquement sur des postes dédiés, LAPS pour les mots de passe admin locaux, restriction de NTLM et Credential Guard, comptes de service en gMSA, audits réguliers avec BloodHound ou PingCastle, et surveillance des événements clés dans un SIEM."},
+{z:12,q:"Terraform ou Ansible : comment les utilises-tu ensemble ?",pts:[["Terraform pour l'infrastructure",["infrastructure","provision","vpc","ec2"]],["State Terraform",["state"]],["Ansible pour la configuration des machines",["configur","paquet","service"]],["Sans agent / SSH",["ssh","agent"]]],m:"Terraform crée l'infrastructure (réseau, instances, IAM) et garde un state qui lui permet de planifier les changements. Ansible configure ensuite l'intérieur des machines en SSH, sans agent : paquets, fichiers, services, durcissement. Les deux sont versionnés et passent par une PR."},
+{z:13,q:"Comment sécurises-tu une image Docker ?",pts:[["Image de base minimale épinglée",["minimal","distroless","alpine","digest"]],["Multi-stage",["multi-stage","multistage"]],["Utilisateur non-root",["non-root","user"]],["Pas de secret dans les couches",["secret","couche"]],["Scan (Trivy) et signature",["trivy","scan","cosign","sign"]]],m:"Image de base minimale épinglée par digest, build multi-stage pour ne garder que le binaire, USER non-root, aucun secret dans les couches, scan Trivy bloquant dans la CI et signature cosign. À l'exécution : système de fichiers en lecture seule et capabilities retirées."},
+{z:0,q:"Présente-toi en deux minutes.",pts:[["Formation actuelle",["bachelor","étudiant","formation","master"]],["Expérience / alternance",["alternance","entreprise","stage","expérience"]],["Projets concrets",["projet"]],["Ce que tu cherches",["cherche","souhaite","objectif","poste"]]],m:"Structure conseillée : qui tu es et ta formation actuelle, ton alternance et ce que tu y fais concrètement (avec un résultat chiffré si possible), un ou deux projets techniques dont tu es fier, puis ce que tu cherches et pourquoi ce poste. Adapte avec tes vrais projets (AWS, Terraform, DevSecOps…)."},
+{z:0,q:"Parle-moi d'un projet technique dont tu es fier.",pts:[["Contexte / objectif",["objectif","contexte","besoin"]],["Ce que TU as fait",["j'ai","mis en place","construit","développé"]],["Difficulté rencontrée",["difficulté","problème","bloqu"]],["Résultat / ce que tu as appris",["résultat","appris","amélior"]]],m:"Utilise la méthode STAR : Situation (le contexte), Tâche (ton objectif), Action (ce que TU as fait, avec les choix techniques et pourquoi), Résultat (ce qui a marché, un chiffre si possible, et ce que tu as appris). Garde une difficulté concrète : c'est souvent ce que le recruteur retient."},
+{z:0,q:"Pourquoi la cybersécurité, et pourquoi le cloud ?",pts:[["Motivation personnelle",["passion","intéress","motiv","aime"]],["Lien avec ton parcours",["alternance","projet","formation"]],["Vision / enjeux",["enjeu","menace","entreprise","avenir"]]],m:"Une bonne réponse relie une motivation sincère (ce qui t'a donné envie), ton parcours concret (ce que tu as déjà fait dans le cloud) et une vision des enjeux (les entreprises migrent vers le cloud et les erreurs de configuration y sont la première cause d'incident)."},
+];
+
+// ===== 🚨 Scénarios d'incident =====
+S.scen=S.scen||{};S.oral=S.oral||{};
+BADGES.push({id:"scen1",n:"🚨 Premier incident résolu"},{id:"scenp",n:"🛡️ Incident maîtrisé sans erreur"},{id:"scenall",n:"🏅 Tous les scénarios résolus"},{id:"oral10",n:"🎤 10 réponses d'entretien"});
+function scenHome(){app.innerHTML=topbar()+`<div class="ghead"><button class="back" onclick="home()">←</button><b style="font-size:20px">🚨 Scénarios d'incident</b></div><p class="muted">Tu es dans l'équipe sécurité. Une attaque est en cours : à chaque étape, choisis la bonne action. Une mauvaise décision fait monter l'impact, et tu recommences l'étape jusqu'à trouver la bonne.</p>
+ <div class="grid">${SCEN.map(s=>{const r=S.scen[s.id];const L=zoneOf(s.z);return `<button class="lvl" style="--c:${L?L.color:"#f87171"}" onclick="scenStart('${s.id}')"><div class="ic">${s.icon}</div><div class="nm">${esc(s.t)}</div><div class="bs">${s.steps.length} étapes · ${L?L.icon+" "+esc(L.name):""}</div><div class="st">${r?(r.best===0?"🛡️":"✅"):""}</div><div class="bs" style="margin-top:6px">${r?`Meilleur : ${r.best} erreur${r.best>1?"s":""}`:"Pas encore joué"}</div></button>`}).join("")}</div>`;window.scrollTo(0,0)}
+function scenStart(id){const s=SCEN.find(x=>x.id===id);window.GM={k:"scen",s,i:-1,err:0,wrong:new Set(),okd:false,opts:null};scenDraw()}
+function scenDots(){const g=GM;return `<div class="sdots">${g.s.steps.map((_,k)=>`<span class="${k<g.i||(k===g.i&&g.okd)?"on":k===g.i?"cur":""}">${k+1}</span>`).join("")}</div>`}
+function scenImpact(){const g=GM;const p=Math.min(100,g.err*15);return `<div class="impact"><span>Impact</span><div class="ibar"><i style="width:${p}%;background:${p<30?"#22c55e":p<60?"#facc15":"#ef4444"}"></i></div><b>${p<30?"Faible":p<60?"Moyen":"Élevé"}</b></div>`}
+function scenDraw(){const g=GM,s=g.s;const L=zoneOf(s.z);const col=L?L.color:"#f87171";
+ if(g.i<0){gShell(`🚨 ${esc(s.t)}`,col,`<div class="card"><div class="qtype">Briefing · ${zoneTag(s.z)}</div><div class="brief">${esc(s.intro)}</div><p class="muted">${s.steps.length} décisions à prendre. Réfléchis comme en vrai : d'abord limiter les dégâts, ensuite comprendre, enfin corriger.</p><div class="actions"><button class="btn" onclick="GM.i=0;scenDraw()">Prendre l'incident en main →</button></div></div>`);return}
+ const st=s.steps[g.i];if(!g.opts)g.opts=shuffle(st.o.map((o,k)=>({o,k})));
+ let fb="";if(g.last!=null){const o=st.o[g.last];fb=`<div class="fb show ${o[1]?"ok":"ko"}"><div class="fb-h ${o[1]?"ok":"ko"}"><span class="fb-ic">${o[1]?"✓":"✗"}</span><span>${o[1]?"Bonne décision":"Mauvaise décision, l'impact augmente"}</span></div><div class="why"><div class="why-h">💡 Pourquoi</div>${esc(o[2])}</div>${o[1]?"":`<p class="muted" style="margin-top:8px">Choisis une autre action.</p>`}</div>`}
+ gShell(`🚨 ${esc(s.t)}`,col,`${scenDots()}${scenImpact()}<div class="card"><div class="qtype">Étape ${g.i+1}/${s.steps.length}</div><div class="brief">${esc(st.ctx)}</div>${st.ev?`<div class="term" style="margin:10px 0"><div class="term-bar"><i></i><i></i><i></i><span>preuves</span></div>${st.ev.map(l=>`<div class="tl" style="font-size:12.5px;white-space:pre-wrap">${esc(l)}</div>`).join("")}</div>`:""}
+ <p class="qtext" style="font-size:19px">${esc(st.q)}</p><div class="opts">${g.opts.map((x,k)=>{const cls=g.wrong.has(x.k)?"bad":(g.okd&&x.o[1])?"good":"";return `<button class="opt ${cls}" ${g.okd||g.wrong.has(x.k)?"disabled":""} onclick="scenPick(${x.k})"><span class="k">${k+1}</span>${esc(x.o[0])}</button>`}).join("")}</div>${fb}
+ <div class="actions">${g.okd?`<button class="btn" id="nx" onclick="scenNext()">${g.i+1<s.steps.length?"Étape suivante →":"Voir le débriefing →"}</button>`:""}</div></div>`,`<span class="chip">❌ ${g.err}</span>`);
+ if(g.last!=null){const f=$(".fb");if(f)f.scrollIntoView({behavior:"smooth",block:"nearest"})}}
+function scenPick(k){const g=GM,o=g.s.steps[g.i].o[k];g.last=k;if(o[1]){g.okd=true;beep(true)}else{g.err++;g.wrong.add(k);beep(false)}logAns(!!o[1]&&g.wrong.size===0,g.s.z);scenDraw()}
+function scenNext(){const g=GM;g.i++;g.okd=false;g.wrong=new Set();g.last=null;g.opts=null;if(g.i>=g.s.steps.length)return scenEnd();scenDraw();window.scrollTo(0,0)}
+function scenEnd(){const g=GM,s=g.s;const r=S.scen[s.id]=S.scen[s.id]||{best:99,done:0};r.done++;const first=r.best===99;r.best=Math.min(r.best,g.err);
+ const xp=Math.max(10,50-g.err*8);S.xp+=xp;award("scen1");if(g.err===0)award("scenp");if(SCEN.every(x=>S.scen[x.id]))award("scenall");save();
+ const verdict=g.err===0?["🛡️","Incident maîtrisé","Toutes tes décisions étaient les bonnes du premier coup."]:g.err<=2?["✅","Incident bien géré",`${g.err} mauvaise(s) décision(s) en route, mais la réponse est solide.`]:["⚠️","Incident résolu, avec des dégâts",`${g.err} mauvaises décisions : relis le débriefing et rejoue ce scénario.`];
+ app.innerHTML=topbar()+`<div class="card end"><div class="big">${verdict[0]}</div><h2>${verdict[1]}</h2><p class="muted">${verdict[2]} · +${xp} XP</p></div>
+ <h2 class="sec">Débriefing</h2><div class="card"><div class="brief">${esc(s.debrief)}</div></div>
+ <h2 class="sec">Les bonnes décisions, dans l'ordre</h2><div class="card">${s.steps.map((st,k)=>{const o=st.o.find(x=>x[1]);return `<div class="tlx"><span class="n">${k+1}</span><div><div class="muted">${esc(st.q)}</div><b>${esc(o[0])}</b></div></div>`}).join("")}</div>
+ <div class="row" style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="btn ghost" onclick="scenHome()">Autres scénarios</button><button class="btn" onclick="scenStart('${s.id}')">Rejouer</button></div>`;window.GM=null;window.scrollTo(0,0)}
+
+// ===== 🎤 Entretien oral =====
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function oralHome(){const n=Object.keys(S.oral).length;const rev=ORAL.filter(o=>S.oral[o.q]&&S.oral[o.q].g<2).length;
+ app.innerHTML=topbar()+`<div class="ghead"><button class="back" onclick="home()">←</button><b style="font-size:20px">🎤 Entretien oral</b></div>
+ <div class="card"><p style="margin-top:0">Une question d'entretien s'affiche. Réponds comme devant un recruteur, à voix haute${SR?" (micro)":""} ou à l'écrit, puis compare avec une réponse modèle et les points clés attendus.</p><p class="muted">${n} question(s) déjà travaillée(s) · ${rev} à revoir</p>
+ <div class="actions" style="justify-content:flex-start"><button class="btn" onclick="oralStart('tech')">🧠 Questions techniques (avec points clés)</button><button class="btn ghost" onclick="oralStart('perso')">🙋 Questions de présentation</button><button class="btn ghost" onclick="oralStart('flash')">🗂️ Questions des fiches</button>${rev?`<button class="btn ghost" onclick="oralStart('rev')">🔁 Mes questions à revoir (${rev})</button>`:""}</div></div>
+ <h2 class="sec">Conseils</h2><div class="card"><ul style="margin:0;padding-left:20px;line-height:1.7"><li>Commence par une phrase qui répond directement, puis détaille.</li><li>Donne un exemple concret tiré de tes projets.</li><li>Vise 1 à 2 minutes par réponse technique.</li><li>Pour les questions sur toi, utilise la méthode STAR : Situation, Tâche, Action, Résultat.</li></ul></div>`;window.scrollTo(0,0)}
+function oralStart(kind){let list;if(kind==="flash")list=shuffle(FLASH).slice(0,5).map(f=>({z:f.lvl,q:f.q,m:f.a,pts:null}));
+ else if(kind==="perso")list=ORAL.filter(o=>o.z===0);else if(kind==="rev")list=ORAL.filter(o=>S.oral[o.q]&&S.oral[o.q].g<2);else list=shuffle(ORAL.filter(o=>o.z!==0)).slice(0,5);
+ window.GM={k:"oral",list:shuffle(list),i:0,shown:false,res:[],t0:Date.now()};oralDraw()}
+function oralDraw(){const g=GM,o=g.list[g.i];
+ let res="";if(g.shown){const a=gnorm(g.txt||"");let hit=0;const pts=o.pts?o.pts.map(p=>{const ok=p[1].some(k=>a.includes(gnorm(k)));if(ok)hit++;return `<div class="ol ${ok?"ok":"ko"}"><span class="t">${esc(p[0])}</span><span class="tag">${ok?"✓ cité":"à ajouter"}</span></div>`}).join(""):"";g.hit=hit;
+  res=`${o.pts?`<div class="diff-h" style="margin-top:14px"><span>Points clés</span><span class="score">${hit}/${o.pts.length} détectés</span></div>${pts}<p class="muted" style="font-size:12px">Détection par mots-clés : elle peut rater une formulation différente, fie-toi aussi à ton jugement.</p>`:""}
+  <div class="why" style="margin-top:12px"><div class="why-h">🎯 Réponse modèle</div>${esc(o.m)}</div>
+  <p style="margin:14px 0 6px;font-weight:700">Comment c'était ?</p><div class="selfg"><button onclick="oralGrade(0)">😕 À revoir</button><button onclick="oralGrade(1)">🙂 À peu près</button><button onclick="oralGrade(2)">😎 Je maîtrise</button></div>`}
+ gShell("🎤 Entretien oral","#e879f9",`<div class="card"><div class="qtype">Question ${g.i+1}/${g.list.length} ${o.z?"· "+zoneTag(o.z):""}</div><p class="qtext">${esc(o.q)}</p>
+ <textarea class="ans" id="oin" placeholder="Ta réponse, comme si tu parlais au recruteur…" ${g.shown?"disabled":""} oninput="GM.txt=this.value">${esc(g.txt||"")}</textarea>
+ <div class="actions" style="justify-content:space-between">${SR&&!g.shown?`<button class="btn ghost" id="mic" onclick="oralMic()">🎙️ Dicter</button>`:"<span></span>"}${g.shown?"":`<button class="btn" onclick="oralShow()">Comparer avec la réponse modèle</button>`}</div>${res}</div>`,`<span class="chip">⏱️ ${Math.round((Date.now()-g.t0)/60000)} min</span>`)}
+function oralMic(){const g=GM;if(g.rec){g.rec.stop();return}const r=new SR();r.lang="fr-FR";r.interimResults=true;r.continuous=true;const base=(g.txt||"")+(g.txt?" ":"");
+ r.onresult=e=>{let t="";for(let k=0;k<e.results.length;k++)t+=e.results[k][0].transcript;g.txt=base+t;const i=$("#oin");if(i)i.value=g.txt};
+ r.onend=()=>{g.rec=null;const b=$("#mic");if(b)b.textContent="🎙️ Dicter"};r.onerror=()=>{toast("Micro indisponible : écris ta réponse")};
+ try{r.start();g.rec=r;$("#mic").textContent="⏹️ Arrêter"}catch(e){toast("Micro indisponible")}}
+function oralShow(){const g=GM;if(g.rec)g.rec.stop();g.txt=$("#oin").value;g.shown=true;oralDraw()}
+function oralGrade(v){const g=GM,o=g.list[g.i];S.oral[o.q]={g:v,d:tday()};g.res.push({o,v,hit:g.hit,n:o.pts?o.pts.length:0});logAns(v===2,o.z||null);if(Object.keys(S.oral).length>=10)award("oral10");save();
+ g.i++;g.shown=false;g.txt="";if(g.i>=g.list.length)return oralEnd();oralDraw();window.scrollTo(0,0)}
+function oralEnd(){const g=GM;const ok=g.res.filter(r=>r.v===2).length;S.xp+=g.res.length*4;save();
+ app.innerHTML=topbar()+`<div class="card end"><div class="big">🎤</div><h2>Entraînement terminé</h2><p class="muted">${ok}/${g.res.length} réponse(s) maîtrisée(s) · +${g.res.length*4} XP</p></div>
+ <h2 class="sec">Récapitulatif</h2><div class="card">${g.res.map(r=>`<div class="ol ${r.v===2?"ok":"ko"}"><span class="t">${esc(r.o.q)}${r.n?`<small style="color:#cbd5e1">${r.hit}/${r.n} points clés</small>`:""}</span><span class="tag">${["À revoir","À peu près","Maîtrisé"][r.v]}</span></div>`).join("")}</div>
+ <div class="row" style="display:flex;gap:10px;justify-content:center;margin-top:14px"><button class="btn ghost" onclick="oralHome()">Retour</button><button class="btn" onclick="oralStart('tech')">Encore</button></div>`;window.GM=null;window.scrollTo(0,0)}
 
 home();
 </script>
