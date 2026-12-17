@@ -2,7 +2,7 @@
 
 Jeu de révision en cybersécurité et cloud, qui fonctionne hors ligne.
 
-- 13 zones de quiz : réseau, cryptographie, réseau AWS, IAM, identité, DevSecOps, Kubernetes, attaques et SOC, gouvernance, Linux, Windows et Active Directory, Terraform et Ansible, Docker.
+- 17 zones de quiz (dont 4 dédiées à AWS : logs et détection, données et chiffrement, multi-comptes, serverless et conteneurs) : réseau, cryptographie, réseau AWS, IAM, identité, DevSecOps, Kubernetes, attaques et SOC, gouvernance, Linux, Windows et Active Directory, Terraform et Ansible, Docker.
 - Une fiche de cours illustrée de schémas par zone, et une explication détaillée après chaque question.
 - 244 défis : QCM, vrai/faux, remise en ordre, association de paires.
 - Révision intelligente (répétition espacée) sur 372 éléments.
