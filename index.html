@@ -225,6 +225,15 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--c,var(--acc));fo
 .tlx{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.tlx:last-child{border-bottom:none}.tlx .n{width:26px;height:26px;border-radius:8px;background:#22c55e;color:#052e16;font-weight:800;display:grid;place-items:center;flex:none}
 textarea.ans{width:100%;min-height:150px;background:#0e1428;color:var(--txt);border:2px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-size:16px;line-height:1.5;resize:vertical}textarea.ans:focus{outline:none;border-color:var(--c)}
 .selfg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.selfg button{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 6px;font-weight:700}
+.now{background:linear-gradient(135deg,#0f2a1d,#0b1a33);border:1px solid #22c55e66;border-radius:18px;padding:16px;margin-bottom:18px}
+.now-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:16px}.lnk{background:none;color:#86efac;font-size:13px;text-decoration:underline;padding:0}
+.pbar{height:8px;background:#ffffff14;border-radius:99px;overflow:hidden;margin-bottom:12px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#22d3ee)}.pbar.big{height:12px;margin:10px 0 4px}
+.tip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.tip.main{background:#14532d;border-color:#22c55e}.tip .ti{font-size:24px;flex:none}.tip .tt{flex:1;display:flex;flex-direction:column;gap:2px}.tip .tt small{color:var(--mut);font-size:12.5px}.tip.main .tt small{color:#bbf7d0}.tip .go{font-weight:800;color:#86efac;white-space:nowrap}
+.steps{padding:6px}.step{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border-radius:10px;padding:10px;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:none}
+.step .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}.step.done .ck{background:#22c55e;border-color:#22c55e;color:#052e16}.step.done .tt{color:var(--mut);text-decoration:line-through}
+.step.cur{background:#14532d}.step.cur .ck{border-color:#86efac;color:#86efac}.step .si{flex:none}.step .tt{flex:1}.step .go{font-weight:800;color:#86efac;font-size:13px;white-space:nowrap}
+.ol-plain{margin:0;padding-left:22px;line-height:1.8}
 .lexlist{display:grid;gap:6px;text-align:left;margin-top:12px}.lexlist .t b{display:block}
 </style>
 </head>
@@ -2073,6 +2082,48 @@ function oralEnd(){const g=GM;const ok=g.res.filter(r=>r.v===2).length;S.xp+=g.r
  app.innerHTML=topbar()+`<div class="card end"><div class="big">🎤</div><h2>Entraînement terminé</h2><p class="muted">${ok}/${g.res.length} réponse(s) maîtrisée(s) · +${g.res.length*4} XP</p></div>
  <h2 class="sec">Récapitulatif</h2><div class="card">${g.res.map(r=>`<div class="ol ${r.v===2?"ok":"ko"}"><span class="t">${esc(r.o.q)}${r.n?`<small style="color:#cbd5e1">${r.hit}/${r.n} points clés</small>`:""}</span><span class="tag">${["À revoir","À peu près","Maîtrisé"][r.v]}</span></div>`).join("")}</div>
  <div class="row" style="display:flex;gap:10px;justify-content:center;margin-top:14px"><button class="btn ghost" onclick="oralHome()">Retour</button><button class="btn" onclick="oralStart('tech')">Encore</button></div>`;window.GM=null;window.scrollTo(0,0)}
+
+// ===== 🧭 Guide : quoi faire maintenant, parcours conseillé, mode d'emploi =====
+S.read=S.read||{};
+const _coursViewG=coursView;coursView=function(id){S.read[id]=1;save();return _coursViewG(id)};
+const played=k=>!!(S.games[k]&&S.games[k].played);
+const zn=id=>{const L=zoneOf(id);return L.icon+" "+L.name};
+function pathPhases(){const Z=(id)=>[
+  {t:`Lire la fiche ${zn(id)}`,done:!!S.read[id],go:`coursView(${id})`,i:"📖"},
+  {t:`Terminer la zone ${zn(id)}`,done:(S.stars[id]||0)>=1,go:`levelIntro(${id})`,i:"⚔️"}];
+ const sc=id=>!!S.scen[id];
+ return[
+ {n:"1. Les bases",d:"Réseau, cryptographie, Linux et Windows : tout le reste repose dessus.",s:[...Z(1),{t:"Faire une série de Sous-réseaux",done:played("subnet"),go:"subStart()",i:"🌐"},...Z(2),...Z(10),{t:"Faire une partie de Terminal",done:played("term"),go:"termStart()",i:"⌨️"},{t:"Résoudre le scénario « Le serveur Linux qui mine »",done:sc("ssh"),go:"scenStart('ssh')",i:"🚨"},...Z(11)]},
+ {n:"2. Le cloud AWS",d:"Réseau AWS, IAM et identité : le cœur de ton métier.",s:[...Z(3),...Z(4),{t:"Résoudre le scénario « La clé AWS oubliée »",done:sc("cle"),go:"scenStart('cle')",i:"🚨"},...Z(5),{t:"Faire une partie de Trouve la faille",done:played("vuln"),go:"pickStart('vuln')",i:"🧱"}]},
+ {n:"3. DevOps et conteneurs",d:"Automatiser et sécuriser : Terraform, Ansible, Docker, CI/CD, Kubernetes.",s:[...Z(12),...Z(13),...Z(6),{t:"Résoudre le scénario « La dépendance piégée »",done:sc("supply"),go:"scenStart('supply')",i:"🚨"},...Z(7),{t:"Résoudre le scénario « Le pod qui s'est échappé »",done:sc("k8s"),go:"scenStart('k8s')",i:"🚨"}]},
+ {n:"4. Défense et gouvernance",d:"Détecter, répondre aux incidents et parler risques avec la direction.",s:[...Z(8),{t:"Faire une Enquête SOC",done:played("soc"),go:"pickStart('soc')",i:"🕵️"},{t:"Résoudre le scénario « La faille SSRF »",done:sc("ssrf"),go:"scenStart('ssrf')",i:"🚨"},{t:"Résoudre le scénario « Du phishing au rançongiciel »",done:sc("ad"),go:"scenStart('ad')",i:"🚨"},...Z(9)]},
+ {n:"5. Prêt pour l'entretien",d:"Vérifier que tout tient ensemble et s'entraîner à l'oral.",s:[{t:"Obtenir au moins 80 % à l'Examen blanc",done:(S.games.exam&&S.games.exam.best>=80),go:"examStart()",i:"🎓"},{t:"Travailler 10 questions d'Entretien oral",done:Object.keys(S.oral).length>=10,go:"oralHome()",i:"🎤"},{t:"Vaincre le Boss final",done:S.badges.includes("boss"),go:"startBoss()",i:"👑"},{t:"Obtenir 3 étoiles dans toutes les zones",done:totalStars()>=LEVELS.length*3,go:"pathView()",i:"⭐"}]}]}
+function pathNext(){for(const p of pathPhases())for(const s of p.s)if(!s.done)return Object.assign({phase:p.n},s);return null}
+function nowTips(){const tips=[];let due=0;try{due=srsStats().dueN}catch(e){}
+ if(due>0)tips.push({i:"🧠",t:`Fais ta révision du jour (${due} carte${due>1?"s":""})`,d:"Les cartes que tu risques d'oublier aujourd'hui : c'est le plus rentable.",go:"startReview()"});
+ const nx=pathNext();if(nx)tips.push({i:nx.i,t:nx.t,d:`Prochaine étape de ton parcours · ${nx.phase}`,go:nx.go});
+ if(S.daily[tday()]==null)tips.push({i:"🔥",t:"Fais le défi du jour",d:"10 questions variées, environ 5 minutes.",go:"dailyStart()"});
+ if(S.wrong.length>=5)tips.push({i:"🩹",t:`Corrige tes erreurs (${S.wrong.length})`,d:"Rejoue seulement les questions ratées.",go:"startWrong()"});
+ return tips.slice(0,3)}
+function nowCard(){const tips=nowTips();const ph=pathPhases();const all=ph.reduce((a,p)=>a+p.s.length,0),dn=ph.reduce((a,p)=>a+p.s.filter(s=>s.done).length,0);
+ if(!tips.length)return `<div class="now"><div class="now-h"><b>🧭 Quoi faire maintenant ?</b><button class="lnk" onclick="pathView()">Mon parcours ${dn}/${all}</button></div><p class="muted">Tout est à jour 🎉 Rejoue un scénario ou un examen blanc pour garder le rythme.</p></div>`;
+ return `<div class="now"><div class="now-h"><b>🧭 Quoi faire maintenant ?</b><span><button class="lnk" onclick="pathView()">Mon parcours ${dn}/${all}</button> · <button class="lnk" onclick="guideView()">Mode d'emploi</button></span></div><div class="pbar"><i style="width:${Math.round(dn/all*100)}%"></i></div>
+ ${tips.map((t,k)=>`<button class="tip ${k===0?"main":""}" onclick="${t.go}"><span class="ti">${t.i}</span><span class="tt"><b>${esc(t.t)}</b><small>${esc(t.d)}</small></span><span class="go">${k===0?"Go →":"→"}</span></button>`).join("")}</div>`}
+function pathView(){const ph=pathPhases();const all=ph.reduce((a,p)=>a+p.s.length,0),dn=ph.reduce((a,p)=>a+p.s.filter(s=>s.done).length,0);const nx=pathNext();
+ app.innerHTML=topbar()+`<div class="ghead"><button class="back" onclick="home()">←</button><b style="font-size:20px">🗺️ Mon parcours</b><span class="chip">${dn}/${all}</span></div>
+ <p class="muted">Un chemin dans l'ordre conseillé : suis les étapes une par une. Elles se cochent toutes seules quand tu les fais.</p><div class="pbar big"><i style="width:${Math.round(dn/all*100)}%"></i></div>
+ ${ph.map(p=>{const d=p.s.filter(s=>s.done).length;return `<h2 class="sec">${esc(p.n)} <span style="opacity:.7">· ${d}/${p.s.length}</span></h2><p class="muted" style="margin-top:-4px">${esc(p.d)}</p><div class="card steps">${p.s.map(s=>{const cur=nx&&s.t===nx.t;return `<button class="step ${s.done?"done":""} ${cur?"cur":""}" onclick="${s.go}"><span class="ck">${s.done?"✓":cur?"▶":""}</span><span class="si">${s.i}</span><span class="tt">${esc(s.t)}</span>${cur?`<span class="go">Commencer →</span>`:""}</button>`}).join("")}</div>`}).join("")}`;window.scrollTo(0,0)}
+function guideView(){const R=(i,t,d,go)=>`<button class="tip" onclick="${go}"><span class="ti">${i}</span><span class="tt"><b>${t}</b><small>${d}</small></span><span class="go">→</span></button>`;
+ app.innerHTML=topbar()+`<div class="ghead"><button class="back" onclick="home()">←</button><b style="font-size:20px">❓ Mode d'emploi</b></div>
+ <div class="card"><h3 style="margin-top:0">Si tu es perdu, fais simplement ceci</h3><ol class="ol-plain"><li>Ouvre l'accueil et regarde la carte <b>🧭 Quoi faire maintenant ?</b></li><li>Touche le premier bouton : c'est toujours l'action la plus utile du moment.</li><li>Recommence quand tu as fini. C'est tout.</li></ol></div>
+ <h2 class="sec">Ma routine conseillée (15 à 20 min par jour)</h2><div class="card"><ol class="ol-plain"><li><b>5 min</b> · 🧠 Révision du jour : les cartes que tu risques d'oublier.</li><li><b>5 min</b> · 🔥 Défi du jour.</li><li><b>10 min</b> · L'étape suivante de 🗺️ Mon parcours (une fiche, une zone ou un scénario).</li></ol><p class="muted">Une fois par semaine : un 🎓 Examen blanc pour voir tes zones faibles dans 📊 Statistiques.</p></div>
+ <h2 class="sec">Pour apprendre une notion nouvelle</h2><div class="card">${R("📚","Fiches de cours","Lis la fiche d'une zone avant de jouer : explications et schémas.","coursHome()")}${R("⚔️","Zones","Questions variées. Bonne réponse +1 case, erreur −1 case : arrive au drapeau.","home()")}${R("📖","Lexique","Le sens d'un terme en un coup d'œil.","lexStart()")}</div>
+ <h2 class="sec">Pour retenir sur la durée</h2><div class="card">${R("🧠","Révision du jour","Répétition espacée : chaque carte revient juste avant que tu l'oublies.","startReview()")}${R("🩹","Mes erreurs","Seulement les questions ratées, jusqu'à ce qu'elles soient sues.","startWrong()")}${R("✍️","Rappel actif","Écrire un terme de mémoire, sans choix proposé.","recallStart()")}${R("🗂️","Flashcards","Questions d'entretien avec la réponse au dos.","flashHome()")}</div>
+ <h2 class="sec">Pour s'entraîner comme au travail</h2><div class="card">${R("🚨","Scénarios d'incident","Une attaque réelle, décision après décision.","scenHome()")}${R("⌨️","Terminal","Taper la vraie commande.","termStart()")}${R("🕵️","Enquête SOC","Lire des journaux et repérer l'attaque.","pickStart('soc')")}${R("🧱","Trouve la faille","Revue de code et de configuration.","pickStart('vuln')")}${R("🌐","Sous-réseaux","Calculs CIDR à l'infini.","subStart()")}</div>
+ <h2 class="sec">Pour se tester et préparer l'entretien</h2><div class="card">${R("🎓","Examen blanc","30 questions, correction à la fin, score par zone.","examStart()")}${R("🎤","Entretien oral","Répondre puis comparer avec une réponse modèle.","oralHome()")}${R("👑","Boss final","20 cases à franchir avec des questions de toutes les zones.","startBoss()")}${R("📊","Statistiques","Voir tes points faibles et ce qu'il faut retravailler.","statsView()")}</div>
+ <h2 class="sec">Pour se détendre</h2><div class="card">${R("🪢","Pendu cyber","Deviner un terme à partir de sa définition.","hangStart()")}${R("🃏","Memory","Associer termes et définitions.","memStart()")}${R("🗂️","Tri express","Ranger chaque élément dans la bonne catégorie.","sortStart()")}${R("⏱️","Contre-la-montre","Un maximum de bonnes réponses en 90 secondes.","startSpeed()")}</div>`;window.scrollTo(0,0)}
+const _homeGuide=home;home=function(){_homeGuide();const h=document.querySelector(".hero");if(h)h.insertAdjacentHTML("afterend",nowCard());
+ const t=document.querySelector(".top .stats");if(t&&!document.getElementById("helpb"))t.insertAdjacentHTML("beforeend",`<button class="iconbtn" id="helpb" onclick="guideView()" title="Mode d'emploi">❓</button>`)};
 
 home();
 </script>
