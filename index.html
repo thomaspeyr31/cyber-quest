@@ -196,6 +196,29 @@ details.more summary{cursor:pointer;font-weight:700;color:var(--c,var(--acc));fo
 .quest-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin-bottom:8px}.quest-n{color:var(--gold);font-weight:800;white-space:nowrap}
 .track{display:flex;gap:4px}.qs{flex:1;height:14px;border-radius:5px;background:#273152;display:grid;place-items:center;font-size:10px;transition:background .3s}.qs.on{background:var(--c,var(--acc))}.qs.cur{box-shadow:0 0 0 2px #ffffffaa}
 .quest-leg{font-size:11.5px;color:var(--mut);margin-top:6px}
+.ztag{color:var(--c);font-weight:800}
+.hang-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;margin:6px 0}.hang{width:130px;height:auto}
+.word{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.word span{min-width:24px;border-bottom:3px solid var(--c);text-align:center;font-size:24px;font-weight:800;padding:2px 2px}
+.kb{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-top:10px}.key{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 0;font-weight:800;font-size:15px}.key.ok{background:#14532d;border-color:#22c55e}.key.ko{background:#450a0a;border-color:#ef4444;opacity:.6}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}@media(max-width:600px){.mem{grid-template-columns:repeat(3,1fr)}}
+.mc{min-height:104px;background:linear-gradient(135deg,#1e3a8a,#6d28d9);border:2px solid var(--line);border-radius:12px;font-size:22px;padding:8px;line-height:1.3}
+.mc.up{background:var(--panel2);font-size:12.5px;font-weight:600}.mc.up.t{font-size:15px;font-weight:800;color:#c4b5fd}.mc.ok{border-color:#22c55e;background:#052e16}
+.term{background:#05070f;border:1px solid var(--line);border-radius:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#111827;color:var(--mut);font-size:12px}.term-bar i{width:10px;height:10px;border-radius:50%;background:#ef4444}.term-bar i:nth-child(2){background:#facc15}.term-bar i:nth-child(3){background:#22c55e}.term-bar span{margin-left:8px}
+.tl{padding:8px 12px;display:flex;gap:8px;align-items:center;color:#e5e7eb}.tl.ok{color:#86efac}.tl.ko{color:#fca5a5;text-decoration:line-through}.pr{color:#22c55e}
+.tl input{flex:1;background:transparent;border:none;outline:none;color:#fff;font:inherit;font-size:16px}
+.lines{display:grid;gap:5px}.ln{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#05070f;border:2px solid var(--line);border-radius:9px;padding:8px 10px}
+.ln code{background:none;border:none;padding:0;font-size:12.5px;white-space:pre-wrap;word-break:break-word;line-height:1.45}.ln .no{color:var(--mut);font-size:12px;min-width:18px;font-family:monospace}
+.ln.sel{border-color:var(--c);background:#1e2b52}.ln.hit{border-color:#22c55e;background:#052e16}.ln.miss{border-color:#f59e0b;background:#451a03}.ln.wrong{border-color:#ef4444;background:#450a0a}
+.sort-item{font-size:22px;font-weight:800;text-align:center;background:var(--panel2);border:2px solid var(--c);border-radius:14px;padding:18px;margin:8px 0}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:8px}.bucket{background:var(--panel2);border:2px dashed var(--line);border-radius:12px;padding:12px;text-align:left;min-height:70px}
+.bucket b{display:block;margin-bottom:6px}.bucket span{display:flex;flex-wrap:wrap;gap:4px}.bucket i{font-style:normal;font-size:12px;padding:2px 7px;border-radius:99px}.bucket i.ok{background:#14532d}.bucket i.ko{background:#7f1d1d}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.kpi b{display:block;font-size:24px;color:var(--gold)}.kpi span{font-size:12.5px;color:var(--mut)}
+.bars{display:flex;gap:5px;align-items:flex-end;height:130px}.bc{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}.stk{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.stk i{display:block;width:100%}.stk i.ok{background:#22c55e;border-radius:0 0 4px 4px}.stk i.ko{background:#ef4444;border-radius:4px 4px 0 0}.bc em{font-size:10px;color:var(--mut);font-style:normal}
+.zrow{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px}.zrow>span:first-child{width:150px;flex:none}.zbar{flex:1;height:10px;background:#273152;border-radius:99px;overflow:hidden}.zbar i{display:block;height:100%;border-radius:99px}
+.modes.games{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}@media(max-width:600px){.modes.games{grid-template-columns:1fr 1fr;gap:8px}.modes.games .mode{padding:12px}.modes.games .mode .t{font-size:15px}.modes.games .mode .d{font-size:12px}}
+.lexlist{display:grid;gap:6px;text-align:left;margin-top:12px}.lexlist .t b{display:block}
 </style>
 </head>
 <body>
@@ -1424,6 +1447,369 @@ finish=function(){if(!(G&&G.quest))return _finishQ();
  <p class="muted">⭐⭐⭐ sans erreur · ⭐⭐ jusqu'à 3 erreurs · ⭐ au-delà</p>
  <div class="row"><button class="btn ghost" onclick="home()">Retour à la carte</button>${G.mode==="level"?`<button class="btn ghost" onclick="coursView(${G.L.id})">📖 Fiche</button><button class="btn" onclick="startLevel(${G.L.id})">Rejouer</button>`:`<button class="btn" onclick="startBoss()">Rejouer</button>`}</div></div>`;
  app.innerHTML=topbar()+h;G=null};
+
+// ===== Contenu des mini-jeux =====
+// Glossaire : [terme, définition, zone]
+const GLOSS=[
+["FIREWALL","Filtre le trafic réseau selon des règles (ports, IP, protocoles).",1],
+["ROUTEUR","Équipement de couche 3 qui achemine les paquets entre réseaux grâce aux adresses IP.",1],
+["SWITCH","Équipement de couche 2 qui relie les machines d'un même réseau grâce aux adresses MAC.",1],
+["DNS","Service qui traduit un nom de domaine en adresse IP.",1],
+["DHCP","Protocole qui attribue automatiquement une adresse IP aux machines.",1],
+["ARP","Protocole qui trouve l'adresse MAC correspondant à une IP sur le réseau local.",1],
+["DMZ","Zone réseau isolée qui accueille les serveurs exposés à Internet.",1],
+["VLAN","Réseau local virtuel qui segmente un switch en plusieurs réseaux logiques.",1],
+["NAT","Traduction d'adresses privées en une adresse publique.",1],
+["WIREGUARD","VPN moderne, avec très peu de code et des algorithmes imposés.",1],
+["CHIFFREMENT","Transformation réversible avec une clé, qui protège la confidentialité.",2],
+["HACHAGE","Fonction à sens unique qui produit une empreinte de taille fixe.",2],
+["SEL","Valeur aléatoire ajoutée à un mot de passe avant hachage pour rendre les rainbow tables inutiles.",2],
+["CERTIFICAT","Document signé par une autorité qui associe une clé publique à un nom de domaine.",2],
+["SIGNATURE","Preuve, faite avec une clé privée, de l'auteur et de l'intégrité d'un message.",2],
+["ARGON2","Algorithme lent, conçu pour hacher les mots de passe.",2],
+["HSTS","En-tête qui oblige le navigateur à n'utiliser que HTTPS pour un site.",2],
+["KMS","Service AWS de gestion des clés de chiffrement, adossé à des HSM.",2],
+["SUBNET","Découpage d'un réseau en plus petits réseaux ; sur AWS, il appartient à une seule zone de disponibilité.",3],
+["NACL","Pare-feu AWS stateless appliqué à tout un subnet.",3],
+["BASTION","Serveur d'accès intermédiaire exposé, à éviter au profit de SSM.",3],
+["ENDPOINT","Point d'accès privé d'un VPC vers un service AWS sans passer par Internet.",3],
+["IMDSV2","Version du service de métadonnées EC2 qui exige un jeton obtenu par PUT.",3],
+["GUARDDUTY","Service AWS de détection des menaces à partir des journaux.",3],
+["ROLE","Identité IAM sans mot de passe, endossée pour obtenir des identifiants temporaires.",4],
+["POLICY","Document JSON qui autorise ou refuse des actions sur des ressources.",4],
+["PASSROLE","Permission IAM qui permet d'attacher un rôle à un service ; dangereuse si mal limitée.",4],
+["BOUNDARY","Plafond de permissions appliqué à un utilisateur ou un rôle IAM.",4],
+["STS","Service AWS qui délivre des identifiants temporaires.",4],
+["ABAC","Contrôle d'accès fondé sur des attributs, comme les tags.",4],
+["KERBEROS","Protocole d'authentification par tickets utilisé par Active Directory.",5],
+["OAUTH","Protocole de délégation d'accès à une API par jeton.",5],
+["JWT","Jeton signé en trois parties : en-tête, contenu, signature.",5],
+["SAML","Standard de SSO d'entreprise fondé sur des assertions XML signées.",5],
+["PKCE","Extension OAuth qui protège le code d'autorisation contre l'interception.",5],
+["PASSKEY","Identifiant FIDO2 sans mot de passe, résistant au phishing.",5],
+["SAST","Analyse du code source sans l'exécuter.",6],
+["DAST","Test d'une application en fonctionnement, depuis l'extérieur.",6],
+["SBOM","Inventaire de tous les composants logiciels d'une application.",6],
+["GITLEAKS","Outil qui détecte les secrets dans un dépôt Git.",6],
+["CHECKOV","Outil qui analyse la sécurité du code d'infrastructure (Terraform…).",6],
+["COSIGN","Outil qui signe les images de conteneur.",6],
+["ETCD","Base clé-valeur qui stocke tout l'état d'un cluster Kubernetes.",7],
+["KUBELET","Agent présent sur chaque nœud Kubernetes qui lance les pods.",7],
+["NAMESPACE","Cloisonnement logique d'un cluster Kubernetes.",7],
+["KYVERNO","Contrôleur d'admission qui refuse les ressources non conformes.",7],
+["FALCO","Outil qui détecte les comportements suspects dans les conteneurs à l'exécution.",7],
+["PHISHING","Faux message qui pousse la victime à donner ses identifiants.",8],
+["RANSOMWARE","Logiciel qui chiffre les données et exige une rançon.",8],
+["SSRF","Faille qui force un serveur à appeler une URL choisie par l'attaquant.",8],
+["SIEM","Outil qui centralise et corrèle les journaux de sécurité.",8],
+["EDR","Outil qui surveille le comportement de chaque poste ou serveur.",8],
+["EXFILTRATION","Sortie non autorisée de données vers l'extérieur.",8],
+["SMSI","Système de management de la sécurité de l'information, au cœur d'ISO 27001.",9],
+["RGPD","Règlement européen sur la protection des données personnelles.",9],
+["EBIOS","Méthode d'analyse de risques publiée par l'ANSSI.",9],
+["RPO","Perte de données maximale acceptable après un incident.",9],
+["RTO","Durée d'interruption maximale acceptable après un incident.",9],
+["SUDO","Commande Linux qui exécute une action avec les droits d'un autre utilisateur, souvent root.",10],
+["CRONTAB","Fichier qui planifie des tâches répétées sous Linux.",10],
+["SELINUX","Contrôle d'accès obligatoire qui confine les processus Linux.",10],
+["SYSVOL","Partage répliqué entre contrôleurs de domaine qui contient les GPO.",11],
+["LAPS","Solution Microsoft qui donne un mot de passe admin local unique à chaque poste.",11],
+["MIMIKATZ","Outil qui extrait identifiants et tickets de la mémoire de LSASS.",11],
+["BLOODHOUND","Outil qui cartographie les chemins d'attaque dans Active Directory.",11],
+["STATE","Fichier Terraform qui relie le code aux ressources réellement créées.",12],
+["PLAYBOOK","Fichier YAML Ansible qui décrit les tâches à exécuter.",12],
+["IDEMPOTENCE","Propriété d'une action qui donne le même résultat si on la relance.",12],
+["DOCKERFILE","Fichier qui décrit comment construire une image de conteneur.",13],
+["DISTROLESS","Image de base minimale, sans shell ni gestionnaire de paquets.",13],
+["VOLUME","Stockage Docker qui persiste après la suppression du conteneur.",13],
+];
+
+// Terminal : tâche → commande attendue (expressions régulières acceptées)
+const TERM=[
+{z:10,t:"Affiche les ports TCP en écoute avec le processus associé.",acc:["^ss -[tlnp]{4}$","^sudo ss -[tlnp]{4}$","^netstat -[tlnp]{4}$","^sudo netstat -[tlnp]{4}$"],sol:"ss -tlnp",e:"-t TCP, -l en écoute, -n sans résolution de noms, -p processus. netstat -tlnp fait la même chose sur les anciens systèmes."},
+{z:10,t:"Donne les droits rw-r----- au fichier config.yml.",acc:["^chmod 640 config\\.yml$","^chmod u=rw,g=r,o= config\\.yml$"],sol:"chmod 640 config.yml",e:"6 = rw- pour le propriétaire, 4 = r-- pour le groupe, 0 = --- pour les autres."},
+{z:10,t:"Rends l'utilisateur web et le groupe www propriétaires de /srv/app et de tout son contenu.",acc:["^chown -r web:www /srv/app/?$","^sudo chown -r web:www /srv/app/?$"],sol:"chown -R web:www /srv/app",e:"chown utilisateur:groupe, avec -R pour tout le contenu du dossier."},
+{z:10,t:"Liste tous les fichiers SUID du système, sans afficher les erreurs.",acc:["^find / -perm -4000( -type f)? 2>/dev/null$","^find / -type f -perm -4000 2>/dev/null$","^find / -perm -u=s( -type f)? 2>/dev/null$","^find / -type f -perm -u=s 2>/dev/null$"],sol:"find / -perm -4000 -type f 2>/dev/null",e:"-perm -4000 cible le bit SUID ; 2>/dev/null masque les « Permission denied »."},
+{z:10,t:"Affiche ce que ton utilisateur a le droit de lancer avec sudo.",acc:["^sudo -l$"],sol:"sudo -l",e:"Première commande d'un pentester après un accès : une règle trop large donne souvent root."},
+{z:10,t:"Affiche les journaux du service ssh.",acc:["^journalctl -u (ssh|sshd)(\\.service)?$","^sudo journalctl -u (ssh|sshd)(\\.service)?$"],sol:"journalctl -u ssh",e:"journalctl lit les journaux systemd ; -u filtre sur une unité (ssh sur Debian/Ubuntu, sshd sur Red Hat)."},
+{z:10,t:"Avec ufw, autorise les connexions entrantes en SSH (port 22 TCP).",acc:["^(sudo )?ufw allow (22/tcp|ssh|22)$"],sol:"ufw allow 22/tcp",e:"ufw allow 22/tcp ou ufw allow ssh. Pense à le faire AVANT ufw enable sur un serveur distant."},
+{z:10,t:"Génère une paire de clés SSH de type Ed25519.",acc:["^ssh-keygen -t ed25519( .*)?$"],sol:"ssh-keygen -t ed25519",e:"Ed25519 : rapide, sûr, clés courtes. Ajoute -C \"commentaire\" pour identifier la clé."},
+{z:10,t:"Copie ta clé publique sur le serveur srv1 pour l'utilisateur admin.",acc:["^ssh-copy-id (-i \\S+ )?admin@srv1$"],sol:"ssh-copy-id admin@srv1",e:"ssh-copy-id ajoute ta clé publique dans ~/.ssh/authorized_keys du serveur."},
+{z:10,t:"Affiche la liste des tâches planifiées de ton utilisateur.",acc:["^crontab -l$"],sol:"crontab -l",e:"crontab -l liste, crontab -e édite. Pour root et le système : /etc/crontab et /etc/cron.d/."},
+{z:11,t:"En PowerShell, liste tous les utilisateurs Active Directory.",acc:["^get-aduser -filter \\*$","^get-aduser -filter \\* -properties \\*$"],sol:"Get-ADUser -Filter *",e:"Module ActiveDirectory. Ajoute -Properties * pour voir tous les attributs."},
+{z:11,t:"En PowerShell, liste les membres du groupe « Admins du domaine ».",acc:["^get-adgroupmember -identity \"admins du domaine\"$","^get-adgroupmember \"admins du domaine\"$","^get-adgroupmember -identity 'admins du domaine'$","^get-adgroupmember 'admins du domaine'$"],sol:"Get-ADGroupMember -Identity \"Admins du domaine\"",e:"Ajoute -Recursive pour voir aussi les membres des groupes imbriqués. En anglais : « Domain Admins »."},
+{z:11,t:"Force l'application immédiate des GPO sur ce poste.",acc:["^gpupdate /force$"],sol:"gpupdate /force",e:"gpresult /r affiche ensuite les GPO appliquées."},
+{z:11,t:"Affiche les GPO appliquées à l'utilisateur et à l'ordinateur.",acc:["^gpresult /r$","^gpresult /h \\S+$"],sol:"gpresult /r",e:"/r pour un résumé, /h rapport.html pour un rapport complet."},
+{z:4,t:"Affiche quelle identité AWS tu utilises en ce moment.",acc:["^aws sts get-caller-identity$"],sol:"aws sts get-caller-identity",e:"Renvoie le compte, l'ARN et l'ID de l'utilisateur ou du rôle actif."},
+{z:3,t:"Ouvre une session SSM sur l'instance i-0abc123.",acc:["^aws ssm start-session --target i-0abc123$"],sol:"aws ssm start-session --target i-0abc123",e:"Nécessite le plugin Session Manager en local et l'agent SSM avec un rôle adapté sur l'instance."},
+{z:3,t:"Liste les buckets S3 du compte.",acc:["^aws s3 ls$","^aws s3api list-buckets$"],sol:"aws s3 ls",e:"aws s3api list-buckets renvoie la même liste en JSON."},
+{z:12,t:"Initialise un dossier Terraform (providers et backend).",acc:["^terraform init$"],sol:"terraform init",e:"Toujours la première commande, et à relancer après un changement de backend ou de provider."},
+{z:12,t:"Affiche les changements que Terraform ferait, sans rien modifier.",acc:["^terraform plan( .*)?$"],sol:"terraform plan",e:"Ajoute -out=plan.tfplan pour appliquer ensuite exactement ce plan."},
+{z:12,t:"Reformate automatiquement tous les fichiers .tf du dossier.",acc:["^terraform fmt( -recursive)?$"],sol:"terraform fmt",e:"terraform fmt -check en CI échoue si un fichier n'est pas bien formaté."},
+{z:12,t:"Lance le playbook site.yml en mode simulation, en affichant les différences.",acc:["^ansible-playbook site\\.yml (--check --diff|--diff --check|-C --diff|--diff -C)$"],sol:"ansible-playbook site.yml --check --diff",e:"--check ne change rien, --diff montre ce qui serait modifié."},
+{z:12,t:"Chiffre le fichier secrets.yml avec Ansible Vault.",acc:["^ansible-vault encrypt secrets\\.yml$"],sol:"ansible-vault encrypt secrets.yml",e:"ansible-vault edit pour le modifier, --ask-vault-pass à l'exécution du playbook."},
+{z:13,t:"Liste les conteneurs Docker en cours d'exécution.",acc:["^docker ps$","^docker container ls$"],sol:"docker ps",e:"docker ps -a affiche aussi les conteneurs arrêtés."},
+{z:13,t:"Ouvre un shell interactif dans le conteneur web.",acc:["^docker exec -it web (sh|bash|/bin/sh|/bin/bash)$"],sol:"docker exec -it web sh",e:"-i garde l'entrée ouverte, -t alloue un terminal. Une image distroless n'a pas de shell."},
+{z:13,t:"Affiche les couches de l'image app:1.0.",acc:["^docker (image )?history app:1\\.0$"],sol:"docker history app:1.0",e:"Utile pour repérer un secret ajouté dans une couche."},
+{z:13,t:"Scanne l'image app:1.0 avec Trivy.",acc:["^trivy image app:1\\.0$","^trivy image (--severity \\S+ )?app:1\\.0$"],sol:"trivy image app:1.0",e:"Ajoute --severity HIGH,CRITICAL --exit-code 1 pour bloquer un pipeline."},
+{z:13,t:"Lance nginx avec le port 8080 de l'hôte accessible uniquement en local (127.0.0.1), vers le port 80 du conteneur.",acc:["^docker run (-d )?-p 127\\.0\\.0\\.1:8080:80 (-d )?nginx$"],sol:"docker run -d -p 127.0.0.1:8080:80 nginx",e:"Sans 127.0.0.1, le port est publié sur toutes les interfaces, souvent malgré ufw."},
+{z:7,t:"Vérifie si le ServiceAccount app du namespace prod peut lister les secrets.",acc:["^kubectl auth can-i list secrets --as system:serviceaccount:prod:app( -n prod)?$","^kubectl auth can-i list secrets (-n prod )?--as=system:serviceaccount:prod:app( -n prod)?$","^kubectl auth can-i list secrets -n prod --as system:serviceaccount:prod:app$"],sol:"kubectl auth can-i list secrets --as system:serviceaccount:prod:app -n prod",e:"Renvoie yes ou no : pratique pour auditer le RBAC."},
+{z:7,t:"Liste les pods de tous les namespaces.",acc:["^kubectl get pods? (-a|--all-namespaces)$","^kubectl get po (-a|--all-namespaces)$"],sol:"kubectl get pods -A",e:"-A est le raccourci de --all-namespaces."},
+{z:1,t:"Scanne les ports 1 à 1000 de 10.0.0.5 avec nmap en scan SYN.",acc:["^(sudo )?nmap -ss (-p ?1-1000 )?10\\.0\\.0\\.5( -p ?1-1000)?$"],sol:"nmap -sS -p 1-1000 10.0.0.5",e:"-sS = scan SYN (demi-ouvert), nécessite les droits root. Uniquement sur des machines que tu es autorisé à tester."},
+{z:1,t:"Affiche l'enregistrement MX du domaine exemple.fr.",acc:["^dig (mx exemple\\.fr|exemple\\.fr mx)( \\+short)?$","^nslookup -type=mx exemple\\.fr$"],sol:"dig MX exemple.fr",e:"dig exemple.fr MX +short pour une réponse courte."},
+];
+
+// Enquête SOC : repère les lignes suspectes
+const LOGS=[
+{z:10,t:"auth.log d'un serveur Linux exposé",lines:[
+"Dec 17 08:01:12 srv sshd[812]: Accepted publickey for thomas from 192.168.1.20 port 52314",
+"Dec 17 08:14:55 srv sshd[901]: Failed password for root from 185.220.101.4 port 40122",
+"Dec 17 08:14:57 srv sshd[903]: Failed password for root from 185.220.101.4 port 40126",
+"Dec 17 08:14:59 srv sshd[905]: Failed password for admin from 185.220.101.4 port 40130",
+"Dec 17 09:02:10 srv sudo: thomas : TTY=pts/0 ; COMMAND=/usr/bin/apt upgrade",
+"Dec 17 09:30:44 srv sshd[1120]: Accepted password for admin from 185.220.101.4 port 41002"],
+bad:[1,2,3,5],e:"Une même IP externe enchaîne les échecs sur root et admin (force brute), puis réussit à se connecter en admin par mot de passe : le compte est probablement compromis. Actions : bloquer l'IP, désactiver le mot de passe SSH, changer le mot de passe d'admin, vérifier ce qui a été fait après 09:30."},
+{z:4,t:"Événements CloudTrail",lines:[
+"09:00 ConsoleLogin user=thomas mfa=true ip=91.160.x.x (Paris) SUCCESS",
+"09:12 DescribeInstances user=thomas region=eu-west-3",
+"03:41 ConsoleLogin user=dev-ci mfa=false ip=45.142.x.x (Moscou) SUCCESS",
+"03:43 CreateAccessKey user=dev-ci target=dev-ci",
+"03:44 StopLogging trail=main user=dev-ci",
+"03:50 RunInstances type=p4d.24xlarge count=8 region=us-east-1 user=dev-ci"],
+bad:[2,3,4,5],e:"Connexion sans MFA depuis un pays inhabituel en pleine nuit, création d'une clé (persistance), arrêt de CloudTrail (évasion), puis lancement de grosses instances GPU dans une autre région : schéma classique de minage de cryptomonnaie après vol d'identifiants."},
+{z:11,t:"Journal de sécurité Windows d'un contrôleur de domaine",lines:[
+"4624 Connexion réussie  compte=j.martin  type=2  poste=PC-042",
+"4625 Échec de connexion compte=a.durand  source=10.0.3.77",
+"4625 Échec de connexion compte=b.leroy   source=10.0.3.77",
+"4625 Échec de connexion compte=c.petit   source=10.0.3.77",
+"4625 Échec de connexion compte=d.moreau  source=10.0.3.77",
+"4728 Membre ajouté à « Admins du domaine »  membre=svc-backup  par=c.petit",
+"1102 Le journal d'audit a été effacé  par=c.petit"],
+bad:[1,2,3,4,5,6],e:"Un même poste tente un mot de passe sur plein de comptes différents (password spraying). Ensuite, c.petit, dont le compte faisait partie des cibles, ajoute un compte de service aux admins du domaine puis efface le journal : compromission probable du compte c.petit et élévation de privilèges."},
+{z:8,t:"Journal d'accès d'un serveur web",lines:[
+"10.0.0.8 - GET /index.html 200",
+"203.0.113.9 - GET /produits?id=12 200",
+"203.0.113.9 - GET /produits?id=12' OR '1'='1 500",
+"203.0.113.9 - GET /produits?id=12 UNION SELECT username,password FROM users-- 200",
+"10.0.0.8 - POST /login 302",
+"198.51.100.4 - GET /fetch?url=http://169.254.169.254/latest/meta-data/iam/ 200"],
+bad:[2,3,5],e:"Lignes 3 et 4 : tentatives d'injection SQL, la seconde semble avoir réussi (code 200). Ligne 6 : SSRF qui vise le service de métadonnées AWS pour voler les identifiants du rôle. Parades : requêtes paramétrées, IMDSv2, filtrage des URL sortantes."},
+{z:3,t:"VPC Flow Logs (srcaddr dstaddr dstport action)",lines:[
+"10.0.1.15 10.0.2.20 5432 ACCEPT",
+"10.0.2.20 10.0.1.15 49812 ACCEPT",
+"10.0.2.31 198.51.100.77 4444 ACCEPT",
+"203.0.113.50 10.0.1.15 22 REJECT",
+"10.0.2.31 198.51.100.77 4444 ACCEPT",
+"10.0.1.15 52.95.x.x 443 ACCEPT"],
+bad:[2,4],e:"Une instance privée parle vers une IP externe sur le port 4444, très utilisé par les reverse shells (Metasploit). Le scan sur le port 22 est rejeté : c'est du bruit, pas une compromission. La ligne vers 52.95.x.x en 443 ressemble à un appel normal vers un service AWS."},
+{z:7,t:"Sortie de Falco sur un cluster Kubernetes",lines:[
+"Notice: Container started (image=nginx:1.27 pod=web-7f9)",
+"Warning: Shell spawned in a container (user=root pod=api-55c cmd=bash)",
+"Notice: Pod scheduled (pod=batch-1 node=worker-2)",
+"Critical: Write below /etc (file=/etc/passwd pod=api-55c)",
+"Warning: Outbound connection to known mining pool (pod=api-55c dst=pool.minexmr.com:4444)"],
+bad:[1,3,4],e:"Le pod api-55c ouvre un shell root, modifie /etc/passwd puis se connecte à un pool de minage : conteneur compromis. Il faut isoler le pod, garder une copie pour l'enquête, et reconstruire à partir d'une image saine."},
+];
+
+// Trouve la faille : touche la ligne vulnérable
+const VULNS=[
+{z:6,lang:"Terraform",code:['resource "aws_security_group" "web" {','  ingress {','    from_port   = 22','    to_port     = 22','    protocol    = "tcp"','    cidr_blocks = ["0.0.0.0/0"]','  }','}'],bad:[5],e:"SSH ouvert à tout Internet. Retire cette règle et passe par SSM Session Manager, ou limite à une IP d'administration précise."},
+{z:6,lang:"Terraform",code:['resource "aws_s3_bucket_public_access_block" "logs" {','  bucket                  = aws_s3_bucket.logs.id','  block_public_acls       = true','  block_public_policy     = false','  ignore_public_acls      = true','  restrict_public_buckets = true','}'],bad:[3],e:"block_public_policy = false permet d'attacher une bucket policy publique. Les 4 options doivent être à true."},
+{z:4,lang:"Policy IAM (JSON)",code:['{','  "Version": "2012-10-17",','  "Statement": [{','    "Effect": "Allow",','    "Action": "*",','    "Resource": "*"','  }]','}'],bad:[4,5],e:"Action * sur Resource * = administrateur complet. Applique le moindre privilège : liste les actions nécessaires et limite les ressources par ARN."},
+{z:4,lang:"Trust policy IAM (JSON)",code:['{','  "Effect": "Allow",','  "Principal": { "Federated": "arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com" },','  "Action": "sts:AssumeRoleWithWebIdentity",','  "Condition": { "StringLike": {','    "token.actions.githubusercontent.com:sub": "repo:*"','  } }','}'],bad:[5],e:"sub = repo:* accepte N'IMPORTE QUEL dépôt GitHub : n'importe qui peut endosser le rôle. Il faut repo:thomaspeyr31/projet:ref:refs/heads/main et vérifier aussi l'audience (aud = sts.amazonaws.com)."},
+{z:13,lang:"Dockerfile",code:['FROM node:latest','WORKDIR /app','COPY . .','RUN npm install','ENV DB_PASSWORD=SuperSecret123','EXPOSE 3000','CMD ["node","server.js"]'],bad:[0,4],e:"latest n'est pas figé (épingler une version ou un digest), et le mot de passe est inscrit dans l'image : n'importe qui avec l'image le lit. Il manque aussi un USER non-root."},
+{z:13,lang:"docker-compose.yml",code:['services:','  web:','    image: app:1.4','    ports: ["443:443"]','  db:','    image: postgres:16','    ports: ["5432:5432"]','    privileged: true'],bad:[6,7],e:"La base est publiée sur toutes les interfaces (souvent malgré ufw) et tourne en privileged. Retire le port publié (l'appli la joint par le réseau interne) et supprime privileged."},
+{z:7,lang:"Manifest Kubernetes",code:['apiVersion: v1','kind: Pod','metadata: { name: api }','spec:','  hostNetwork: true','  containers:','  - name: api','    image: registry/api@sha256:4f2a...','    securityContext:','      privileged: true'],bad:[4,9],e:"hostNetwork donne accès au réseau du nœud et privileged quasiment à tout l'hôte. Le digest sha256 est, lui, une bonne pratique."},
+{z:8,lang:"Python (Flask)",code:['@app.route("/user")','def user():','    uid = request.args.get("id")','    q = "SELECT * FROM users WHERE id = " + uid','    return db.execute(q).fetchall()'],bad:[3],e:"Concaténation de l'entrée dans la requête : injection SQL. Utilise une requête paramétrée : db.execute(\"SELECT * FROM users WHERE id = ?\", (uid,))."},
+{z:8,lang:"JavaScript (navigateur)",code:['const nom = new URLSearchParams(location.search).get("nom");','document.getElementById("hello").innerHTML = "Bonjour " + nom;','localStorage.setItem("token", jwt);'],bad:[1,2],e:"innerHTML avec une donnée de l'URL = XSS (utilise textContent). Et un jeton dans localStorage est volable par n'importe quel script injecté : préfère un cookie HttpOnly; Secure; SameSite."},
+{z:6,lang:"GitHub Actions",code:['on: pull_request_target','jobs:','  build:','    runs-on: ubuntu-latest','    steps:','      - uses: actions/checkout@v4','        with: { ref: ${{ github.event.pull_request.head.sha }} }','      - run: echo "${{ github.event.pull_request.title }}"'],bad:[6,7],e:"pull_request_target a accès aux secrets, et le job récupère le code de la PR d'un inconnu : il peut l'exécuter avec ces secrets. Le titre de la PR est interpolé dans un script : injection de commande. Passe le titre par une variable d'environnement."},
+{z:10,lang:"sshd_config",code:['Port 22','PermitRootLogin yes','PasswordAuthentication yes','PubkeyAuthentication yes','X11Forwarding no'],bad:[1,2],e:"Connexion root directe et mots de passe autorisés : la force brute vise directement root. Mets PermitRootLogin no et PasswordAuthentication no (après avoir testé ta clé)."},
+{z:12,lang:"Playbook Ansible",code:['- hosts: web','  become: true','  vars:','    db_password: "Azerty2026!"','  tasks:','    - name: Installer nginx','      apt: { name: nginx, state: present }'],bad:[3],e:"Mot de passe en clair dans le dépôt. Mets-le dans un fichier chiffré avec ansible-vault, ou lis-le depuis Secrets Manager."},
+];
+
+// Tri : range chaque élément dans la bonne case
+const SORTS=[
+{z:2,t:"Chiffrement, hachage ou encodage ?",b:["Chiffrement","Hachage","Encodage"],it:[["AES-256-GCM",0],["SHA-256",1],["Base64",2],["ChaCha20",0],["Argon2",1],["URL-encoding (%20)",2],["RSA-OAEP",0],["bcrypt",1]],e:"Le chiffrement se déchiffre avec une clé, le hachage ne se « déchiffre » pas, l'encodage se décode sans clé."},
+{z:1,t:"TCP ou UDP (usage principal) ?",b:["TCP","UDP"],it:[["SSH",0],["HTTPS (HTTP/1.1 et 2)",0],["DNS (requête simple)",1],["DHCP",1],["SMTP",0],["WireGuard",1],["RDP (session)",0],["NTP",1]],e:"TCP quand il faut une connexion fiable ; UDP pour les échanges courts ou temps réel. HTTP/3 utilise QUIC, donc UDP."},
+{z:4,t:"Accorde des droits ou ne fait que plafonner ?",b:["Peut accorder","Plafonne seulement"],it:[["Policy d'identité",0],["Bucket policy",0],["SCP",1],["Permission boundary",1],["Session policy",1],["Policy de clé KMS",0]],e:"Seules les policies d'identité et de ressource accordent. SCP, boundary et session policy limitent ce que les autres accordent."},
+{z:8,t:"Tactique MITRE ATT&CK",b:["Persistance","Évasion","Exfiltration","Impact"],it:[["Créer une nouvelle clé d'accès",0],["Désactiver CloudTrail",1],["Copier un bucket vers un autre compte",2],["Chiffrer les serveurs (rançongiciel)",3],["Ajouter une tâche cron",0],["Effacer le journal Windows",1],["Envoyer des données par DNS",2],["Miner de la cryptomonnaie",3]],e:"Penser en tactiques aide à savoir quoi surveiller à chaque étape d'une attaque."},
+{z:6,t:"SAST, DAST, SCA ou secrets ?",b:["SAST","DAST","SCA","Secrets"],it:[["Semgrep",0],["OWASP ZAP",1],["Dependabot",2],["Gitleaks",3],["SonarQube",0],["Burp Suite (scan)",1],["npm audit",2],["trufflehog",3]],e:"SAST lit le code, DAST attaque l'appli qui tourne, SCA vérifie les dépendances, et les scanners de secrets cherchent les clés oubliées."},
+{z:12,t:"Plutôt Terraform ou plutôt Ansible ?",b:["Terraform","Ansible"],it:[["Créer un VPC et ses subnets",0],["Installer et configurer nginx",1],["Créer des rôles IAM",0],["Durcir sshd_config sur 50 serveurs",1],["Créer un bucket S3",0],["Ajouter des utilisateurs Linux",1]],e:"Les deux peuvent parfois tout faire, mais en pratique : Terraform pour l'infrastructure (avec son state), Ansible pour configurer l'intérieur des machines."},
+{z:9,t:"Quel texte ou référentiel ?",b:["RGPD","NIS2","ISO 27001","DORA"],it:[["Notifier la CNIL sous 72 h",0],["Alerte précoce sous 24 h à l'ANSSI",1],["Déclaration d'applicabilité",2],["Résilience numérique des banques",3],["Droit d'accès d'une personne à ses données",0],["Certification par un organisme accrédité",2]],e:"RGPD = données personnelles, NIS2 = cybersécurité des entités essentielles et importantes, ISO 27001 = SMSI certifiable, DORA = secteur financier."},
+{z:11,t:"Quel tier AD ?",b:["Tier 0","Tier 1","Tier 2"],it:[["Contrôleur de domaine",0],["Serveur de fichiers",1],["Poste de travail RH",2],["Compte Admins du domaine",0],["Serveur d'application métier",1],["Portable d'un commercial",2],["Autorité de certification interne",0]],e:"Tier 0 contrôle l'identité de tout le domaine (DC, PKI, admins), Tier 1 les serveurs, Tier 2 les postes."},
+];
+
+// ===== Mini-jeux, méthodes d'apprentissage et statistiques =====
+S.games=S.games||{};S.zst=S.zst||{};S.hist=S.hist||{};S.daily=S.daily||{};S.gloss=S.gloss||{};
+const tday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const zoneOf=id=>LEVELS.find(l=>l.id===id);
+const gnorm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").replace(/\s+/g," ").trim();
+function glev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function gstat(k){return S.games[k]=S.games[k]||{played:0,best:0,ok:0,tot:0}}
+function logAns(ok,zid){const t=tday();const h=S.hist[t]=S.hist[t]||{ok:0,ko:0};ok?h.ok++:h.ko++;if(zid){const z=S.zst[zid]=S.zst[zid]||{ok:0,ko:0};ok?z.ok++:z.ko++}}
+BADGES.push({id:"hang5",n:"🪢 Pendu : 5 mots d'affilée"},{id:"term10",n:"⌨️ 10 commandes justes"},{id:"soc",n:"🕵️ Enquête SOC parfaite"},{id:"vuln",n:"🧱 5 failles trouvées sans erreur"},{id:"subnet",n:"🌐 Sous-réseaux 10/10"},{id:"exam80",n:"🎓 Examen blanc ≥ 80 %"},{id:"daily",n:"🔥 Défi du jour réussi"},{id:"memory",n:"🃏 Memory sans faute"});
+
+// suivi des réponses du jeu principal
+const _resultStat=result;result=function(ok,qual){if(G&&!G.answered&&G.cur&&G.cur.L&&G.cur.L.id)logAns(ok,G.cur.L.id);return _resultStat(ok,qual)};
+
+// ---------- interface commune ----------
+function gShell(title,color,body,right){document.documentElement.style.setProperty("--c",color);app.innerHTML=`<div class="ghead"><button class="back" onclick="gQuit()">✕</button><b style="flex:1;font-size:17px">${title}</b>${right||""}</div>${body}`;window.scrollTo(0,0)}
+function gQuit(){if(window.GM&&GM.tick)clearInterval(GM.tick);window.GM=null;home()}
+function gEnd(key,icon,titre,lignes,score,best,replay,xp){const st=gstat(key);st.played++;if(score!=null&&score>st.best)st.best=score;if(xp)S.xp+=xp;save();window.GM=null;
+ app.innerHTML=topbar()+`<div class="card end"><div class="big">${icon}</div><h2>${titre}</h2>${lignes.map(l=>`<p class="muted">${l}</p>`).join("")}${xp?`<p class="muted">+${xp} XP</p>`:""}<div class="row"><button class="btn ghost" onclick="home()">Retour</button><button class="btn" onclick="${replay}">Rejouer</button></div></div>`}
+function zoneTag(z){const L=zoneOf(z);return L?`<span class="ztag" style="--c:${L.color}">${L.icon} ${esc(L.name)}</span>`:""}
+
+// ---------- 🪢 Pendu ----------
+function hangStart(){window.GM={k:"hang",word:null,streak:0,won:0,lost:0};hangNext()}
+function hangNext(){const g=GM;const w=shuffle(GLOSS)[0];g.word=w;g.found=new Set();g.miss=0;g.over=false;hangDraw()}
+function hangDraw(){const g=GM,[term,def,z]=g.word;const max=6;
+ const shown=term.split("").map(ch=>/[A-Z]/.test(ch)?(g.found.has(ch)||g.over?ch:"_"):ch);
+ const done=shown.every((c,i)=>c!=="_");
+ const parts=["#94a3b8",...Array(6).fill(0)];
+ const svg=`<svg viewBox="0 0 160 150" class="hang"><path d="M20 140h80M40 140V12h60v18" stroke="#8e9ac0" stroke-width="4" fill="none" stroke-linecap="round"/>${g.miss>0?'<circle cx="100" cy="42" r="12" stroke="#f87171" stroke-width="4" fill="none"/>':""}${g.miss>1?'<path d="M100 54v38" stroke="#f87171" stroke-width="4"/>':""}${g.miss>2?'<path d="M100 64l-16 14" stroke="#f87171" stroke-width="4"/>':""}${g.miss>3?'<path d="M100 64l16 14" stroke="#f87171" stroke-width="4"/>':""}${g.miss>4?'<path d="M100 92l-14 22" stroke="#f87171" stroke-width="4"/>':""}${g.miss>5?'<path d="M100 92l14 22" stroke="#f87171" stroke-width="4"/>':""}</svg>`;
+ let kb="";"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(L=>{const used=g.found.has(L)||g.tried&&g.tried.has(L);const ok=term.includes(L);kb+=`<button class="key ${used?(ok?"ok":"ko"):""}" ${used||g.over||done?"disabled":""} onclick="hangTry('${L}')">${L}</button>`});
+ let fb="";if(done&&!g.over){g.over=true;g.won++;g.streak++;S.gloss[term]=(S.gloss[term]||0)+1;if(g.streak>=5)award("hang5");beep(true);logAns(true,z);fb=`<div class="fb show ok"><div class="fb-h ok"><span class="fb-ic">✓</span><span>Trouvé : ${esc(term)}</span></div><div class="why"><div class="why-h">💡 Définition</div>${esc(def)}</div></div>`}
+ else if(g.miss>=max&&!g.over){g.over=true;g.lost++;g.streak=0;beep(false);logAns(false,z);fb=`<div class="fb show ko"><div class="fb-h ko"><span class="fb-ic">✗</span><span>Perdu, c'était ${esc(term)}</span></div><div class="why"><div class="why-h">💡 Définition</div>${esc(def)}</div></div>`}
+ else if(g.over)fb=g.lastFb||"";
+ g.lastFb=fb;
+ gShell("🪢 Pendu cyber","#f472b6",`<div class="card"><div class="qtype">Devine le terme · ${zoneTag(z)}</div><p class="qtext" style="font-size:18px">${esc(def)}</p><div class="hang-row">${svg}<div class="word">${shown.map(c=>`<span>${c===" "?"&nbsp;":esc(c)}</span>`).join("")}</div></div><p class="muted">Erreurs : ${g.miss}/${max}</p><div class="kb">${kb}</div>${fb}<div class="actions">${g.over?`<button class="btn ghost" onclick="hangStop()">Terminer</button><button class="btn" id="nx" onclick="hangNext()">Mot suivant →</button>`:""}</div></div>`,`<span class="chip">🔥 ${g.streak} · ✅ ${g.won}</span>`)}
+function hangTry(L){const g=GM;g.tried=g.tried||new Set();if(g.word[0].includes(L))g.found.add(L);else{g.tried.add(L);g.miss++}hangDraw()}
+const _hangNext=hangNext;hangNext=function(){if(GM)GM.tried=new Set();_hangNext()};
+function hangStop(){const g=GM;gEnd("hang","🪢","Pendu terminé",[`${g.won} mot(s) trouvé(s), ${g.lost} raté(s)`,`Record de série : ${Math.max(gstat("hang").best,g.streak)}`],g.won,null,"hangStart()",g.won*5)}
+
+// ---------- 🃏 Memory ----------
+function memStart(z){const pool=z?GLOSS.filter(x=>x[2]===z):GLOSS;const pick=shuffle(pool).slice(0,6);const cards=[];pick.forEach((w,i)=>{cards.push({id:i,t:w[0],k:"t"},{id:i,t:w[1],k:"d"})});
+ window.GM={k:"mem",cards:shuffle(cards),open:[],done:new Set(),moves:0,lock:false,pick,t0:Date.now()};memDraw()}
+function memDraw(){const g=GM;gShell("🃏 Memory","#a78bfa",`<p class="muted">Associe chaque terme à sa définition. Coups : ${g.moves}</p><div class="mem">${g.cards.map((c,i)=>{const up=g.open.includes(i)||g.done.has(c.id);return `<button class="mc ${up?"up":""} ${g.done.has(c.id)?"ok":""} ${c.k}" onclick="memFlip(${i})">${up?esc(c.t):"🛡️"}</button>`}).join("")}</div>`,`<span class="chip">${g.done.size}/6</span>`)}
+function memFlip(i){const g=GM;if(g.lock||g.open.includes(i)||g.done.has(g.cards[i].id))return;g.open.push(i);if(g.open.length===2){g.moves++;const [a,b]=g.open.map(x=>g.cards[x]);
+  if(a.id===b.id&&a.k!==b.k){g.done.add(a.id);g.open=[];beep(true);if(g.done.size===6){memDraw();setTimeout(memEnd,600);return}}
+  else{g.lock=true;memDraw();setTimeout(()=>{g.open=[];g.lock=false;memDraw()},1100);return}}memDraw()}
+function memEnd(){const g=GM;const sec=Math.round((Date.now()-g.t0)/1000);if(g.moves===6)award("memory");
+ const st=gstat("mem");const better=!st.best||g.moves<st.best;if(better)st.best=g.moves;st.played++;S.xp+=15;save();const pick=g.pick;window.GM=null;
+ app.innerHTML=topbar()+`<div class="card end"><div class="big">🃏</div><h2>Bravo !</h2><p class="muted">${g.moves} coups (6 = parfait) · ${sec} s · meilleur : ${st.best} coups · +15 XP</p><div class="lexlist">${pick.map(w=>`<div class="ol ok"><span class="t"><b>${esc(w[0])}</b><small style="color:#cbd5e1">${esc(w[1])}</small></span></div>`).join("")}</div><div class="row"><button class="btn ghost" onclick="home()">Retour</button><button class="btn" onclick="memStart()">Rejouer</button></div></div>`}
+
+// ---------- ⌨️ Terminal ----------
+function termStart(){window.GM={k:"term",list:shuffle(TERM).slice(0,8),i:0,ok:0,tries:0,hist:[]};termDraw()}
+function termCheck(raw){const v=gnorm(raw).replace(/^\$ ?/,"");const c=GM.list[GM.i];const tests=[v,v.replace(/^sudo /,"")];return c.acc.some(r=>tests.some(x=>new RegExp(r).test(x)))}
+function termDraw(msg){const g=GM,c=g.list[g.i];const L=zoneOf(c.z);
+ gShell("⌨️ Terminal","#22c55e",`<div class="card"><div class="qtype">Mission ${g.i+1}/${g.list.length} · ${zoneTag(c.z)}</div><p class="qtext">${esc(c.t)}</p>
+ <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>${c.z===11?"PS C:\\>":"thomas@srv:~$"}</span></div>${g.hist.map(h=>`<div class="tl ${h.ok?"ok":"ko"}"><span class="pr">$</span> ${esc(h.v)}</div>`).join("")}
+ ${g.done?"":`<div class="tl"><span class="pr">$</span> <input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter')termRun()"></div>`}</div>
+ ${msg||""}<div class="actions">${g.done?`<button class="btn" id="nx" onclick="termNext()">Mission suivante →</button>`:`<button class="btn ghost" onclick="termGive()">Voir la réponse</button><button class="btn" onclick="termRun()">Exécuter ⏎</button>`}</div></div>`,`<span class="chip">✅ ${g.ok}</span>`);
+ const i=$("#tin");if(i)i.focus()}
+function termRun(){const g=GM,c=g.list[g.i];const v=$("#tin").value;if(!v.trim())return;const ok=termCheck(v);g.hist.push({v,ok});g.tries++;
+ if(ok){g.ok++;g.done=true;beep(true);logAns(true,c.z);const s=gstat("term");s.ok++;if(s.ok>=10)award("term10");
+  termDraw(`<div class="fb show ok"><div class="fb-h ok"><span class="fb-ic">✓</span><span>Commande correcte</span></div><div class="ol ok"><span class="tag2">Référence</span><span class="t"><code>${esc(c.sol)}</code></span></div><div class="why"><div class="why-h">💡 À retenir</div>${esc(c.e)}</div></div>`)}
+ else{beep(false);if(g.tries>=3)return termGive();termDraw(`<div class="fb show ko"><div class="fb-h ko"><span class="fb-ic">✗</span><span>Pas encore (essai ${g.tries}/3)</span></div><p class="muted">Indice : la commande commence par <code>${esc(c.sol.split(" ")[0])}</code>.</p></div>`)}}
+function termGive(){const g=GM,c=g.list[g.i];g.done=true;logAns(false,c.z);termDraw(`<div class="fb show ko"><div class="fb-h ko"><span class="fb-ic">✗</span><span>Réponse</span></div><div class="ol ok"><span class="tag2">Commande</span><span class="t"><code>${esc(c.sol)}</code></span></div><div class="why"><div class="why-h">💡 À retenir</div>${esc(c.e)}</div></div>`)}
+function termNext(){const g=GM;g.i++;g.tries=0;g.hist=[];g.done=false;if(g.i>=g.list.length)return gEnd("term","⌨️","Missions terminées",[`${g.ok}/${g.list.length} commandes trouvées`],g.ok,null,"termStart()",g.ok*5);termDraw()}
+
+// ---------- 🕵️ Enquête SOC et 🧱 Trouve la faille (sélection de lignes) ----------
+function pickStart(kind){const src=kind==="soc"?LOGS:VULNS;window.GM={k:kind,list:shuffle(src).slice(0,kind==="soc"?4:5),i:0,perfect:0,sel:new Set(),done:false};pickDraw()}
+function pickDraw(){const g=GM,c=g.list[g.i],soc=g.k==="soc";const lines=soc?c.lines:c.code;
+ const body=lines.map((l,k)=>{let cls="";if(g.done){const bad=c.bad.includes(k),s=g.sel.has(k);cls=bad&&s?"hit":bad?"miss":s?"wrong":""}else if(g.sel.has(k))cls="sel";
+  return `<button class="ln ${cls}" ${g.done?"disabled":""} onclick="pickTog(${k})"><span class="no">${k+1}</span><code>${esc(l)}</code></button>`}).join("");
+ let fb="";if(g.done){const ok=c.bad.every(k=>g.sel.has(k))&&[...g.sel].every(k=>c.bad.includes(k));const found=c.bad.filter(k=>g.sel.has(k)).length,extra=[...g.sel].filter(k=>!c.bad.includes(k)).length;
+  fb=`<div class="fb show ${ok?"ok":"ko"}"><div class="fb-h ${ok?"ok":"ko"}"><span class="fb-ic">${ok?"✓":"✗"}</span><span>${ok?"Analyse parfaite":"Analyse incomplète"}</span></div><div class="diff-h"><span>Résultat</span><span class="score">${found}/${c.bad.length} trouvée(s)${extra?` · ${extra} fausse(s) alerte(s)`:""}</span></div><p class="muted">🟩 bien vu · 🟧 oublié · 🟥 fausse alerte</p><div class="why"><div class="why-h">💡 ${soc?"Ce qui s'est passé":"La faille et la correction"}</div>${esc(c.e)}</div></div>`}
+ gShell(soc?"🕵️ Enquête SOC":"🧱 Trouve la faille",soc?"#f87171":"#fb923c",`<div class="card"><div class="qtype">${soc?"Cas":"Extrait"} ${g.i+1}/${g.list.length} · ${zoneTag(c.z)}</div><p class="qtext" style="font-size:18px">${soc?esc(c.t)+" : touche toutes les lignes suspectes.":"Touche la ou les lignes dangereuses : "+esc(c.lang)}</p><div class="lines">${body}</div>${fb}<div class="actions">${g.done?`<button class="btn" id="nx" onclick="pickNext()">Suivant →</button>`:`<button class="btn" ${g.sel.size?"":"disabled"} onclick="pickVal()">Valider</button>`}</div></div>`,`<span class="chip">🎯 ${g.perfect}</span>`)}
+function pickTog(k){const g=GM;g.sel.has(k)?g.sel.delete(k):g.sel.add(k);pickDraw()}
+function pickVal(){const g=GM,c=g.list[g.i];g.done=true;const ok=c.bad.every(k=>g.sel.has(k))&&[...g.sel].every(k=>c.bad.includes(k));if(ok)g.perfect++;beep(ok);logAns(ok,c.z);pickDraw()}
+function pickNext(){const g=GM;g.i++;g.sel=new Set();g.done=false;if(g.i>=g.list.length){if(g.k==="soc"&&g.perfect===g.list.length)award("soc");if(g.k==="vuln"&&g.perfect===g.list.length)award("vuln");
+  return gEnd(g.k,g.k==="soc"?"🕵️":"🧱",g.k==="soc"?"Enquêtes terminées":"Revue de code terminée",[`${g.perfect}/${g.list.length} analyse(s) parfaite(s)`],g.perfect,null,`pickStart('${g.k}')`,g.perfect*10)}pickDraw()}
+
+// ---------- ✍️ Rappel actif ----------
+function recallStart(){window.GM={k:"recall",list:shuffle(GLOSS).slice(0,10),i:0,ok:0,done:false};recallDraw()}
+function recallDraw(msg){const g=GM,[term,def,z]=g.list[g.i];
+ gShell("✍️ Rappel actif","#38bdf8",`<div class="card"><div class="qtype">Terme ${g.i+1}/10 · ${zoneTag(z)}</div><p class="qtext">${esc(def)}</p><p class="muted">Écris le terme (${term.length} caractères, première lettre : <b>${term[0]}</b>).</p>
+ <input class="inp" id="rin" autocomplete="off" autocapitalize="characters" spellcheck="false" ${g.done?"disabled":""} onkeydown="if(event.key==='Enter')recallVal()">${msg||""}
+ <div class="actions">${g.done?`<button class="btn" id="nx" onclick="recallNext()">Suivant →</button>`:`<button class="btn ghost" onclick="recallVal(true)">Je ne sais pas</button><button class="btn" onclick="recallVal()">Valider</button>`}</div></div>`,`<span class="chip">✅ ${g.ok}</span>`);const i=$("#rin");if(i&&!g.done)i.focus()}
+function recallVal(skip){const g=GM,[term,def,z]=g.list[g.i];const v=skip?"":$("#rin").value;const a=gnorm(v).replace(/[\s-]/g,""),b=gnorm(term).replace(/[\s-]/g,"");
+ const ok=!skip&&(a===b||(b.length>5&&glev(a,b)<=1));g.done=true;if(ok){g.ok++;S.gloss[term]=(S.gloss[term]||0)+1}beep(ok);logAns(ok,z);
+ recallDraw(`<div class="fb show ${ok?"ok":"ko"}"><div class="fb-h ${ok?"ok":"ko"}"><span class="fb-ic">${ok?"✓":"✗"}</span><span>${ok?(a===b?"Exact !":"Accepté (petite faute de frappe)"):"Réponse : "+esc(term)}</span></div></div>`);const i=$("#rin");if(i)i.value=v}
+function recallNext(){const g=GM;g.i++;g.done=false;if(g.i>=g.list.length)return gEnd("recall","✍️","Rappel terminé",[`${g.ok}/10 termes retrouvés de mémoire`],g.ok,null,"recallStart()",g.ok*3);recallDraw()}
+
+// ---------- 🗂️ Tri ----------
+function sortStart(){window.GM={k:"sort",ex:shuffle(SORTS)[0],i:0,ok:0,res:[]};GM.items=shuffle(GM.ex.it);sortDraw()}
+function sortDraw(msg){const g=GM,ex=g.ex;const it=g.items[g.i];
+ gShell("🗂️ Tri express","#facc15",`<div class="card"><div class="qtype">${esc(ex.t)} · ${zoneTag(ex.z)}</div>
+ ${it?`<div class="sort-item">${esc(it[0])}</div><p class="muted" style="text-align:center">${g.i+1}/${g.items.length} · range-le dans la bonne case</p><div class="buckets">${ex.b.map((b,k)=>`<button class="bucket" onclick="sortPick(${k})"><b>${esc(b)}</b><span>${g.res.filter(r=>r.k===k).map(r=>`<i class="${r.ok?"ok":"ko"}">${esc(r.t)}</i>`).join("")}</span></button>`).join("")}</div>`:""}${msg||""}</div>`,`<span class="chip">✅ ${g.ok}</span>`)}
+function sortPick(k){const g=GM,it=g.items[g.i];const ok=it[1]===k;if(ok)g.ok++;beep(ok);logAns(ok,g.ex.z);g.res.push({t:it[0],k:it[1],ok});if(!ok)toast(`↪ ${it[0]} → ${g.ex.b[it[1]]}`);g.i++;
+ if(g.i>=g.items.length){const ex=g.ex;const n=g.items.length;
+  sortDraw(`<div class="buckets done">${ex.b.map((b,kk)=>`<div class="bucket"><b>${esc(b)}</b><span>${g.res.filter(r=>r.k===kk).map(r=>`<i class="${r.ok?"ok":"ko"}">${esc(r.t)}</i>`).join("")}</span></div>`).join("")}</div><div class="fb show ${g.ok===n?"ok":"ko"}"><div class="fb-h ${g.ok===n?"ok":"ko"}"><span class="fb-ic">${g.ok===n?"✓":"✗"}</span><span>${g.ok}/${n} bien rangés</span></div><p class="muted">🟥 = placé au mauvais endroit au départ (montré ici dans la bonne case)</p><div class="why"><div class="why-h">💡 À retenir</div>${esc(ex.e)}</div></div><div class="actions"><button class="btn ghost" onclick="gEnd('sort','🗂️','Tri terminé',['${g.ok}/${n} bien rangés'],${g.ok},null,'sortStart()',${g.ok*2})">Terminer</button><button class="btn" onclick="sortStart()">Autre tri →</button></div>`)}
+ else sortDraw()}
+
+// ---------- 🌐 Sous-réseaux ----------
+function subGen(){const R=n=>Math.floor(Math.random()*n);const t=R(3);let a,pfx;
+ if(t===0){a=[10,R(256),R(256),R(256)];pfx=16+R(13)}else if(t===1){a=[172,16+R(16),R(256),R(256)];pfx=16+R(13)}else{a=[192,168,R(256),R(256)];pfx=24+R(7)}
+ const ip=((a[0]*16777216)+(a[1]*65536)+(a[2]*256)+a[3]);const size=2**(32-pfx);const net=ip-(ip%size);const bc=net+size-1;
+ const kinds=["hosts","net","bc","count"];if(pfx<=28)kinds.push("aws");const k=kinds[R(kinds.length)];
+ const Q={hosts:[`Combien d'adresses utilisables pour des machines dans un /${pfx} (réseau classique) ?`,String(size-2),`2^(32−${pfx}) = ${size} adresses, moins l'adresse réseau et le broadcast = ${size-2}.`],
+  aws:[`Sur AWS, combien d'adresses utilisables dans un subnet /${pfx} ?`,String(size-5),`2^(32−${pfx}) = ${size} adresses, moins les 5 réservées par AWS = ${size-5}. (AWS accepte des subnets de /16 à /28.)`],
+  count:[`Combien d'adresses au total dans un /${pfx} ?`,String(size),`2^(32−${pfx}) = ${size}.`],
+  net:[`Quelle est l'adresse réseau de ${ip2s(ip)}/${pfx} ?`,ip2s(net),`Un /${pfx} découpe en blocs de ${size} adresses. On arrondit ${ip2s(ip)} au début de son bloc : ${ip2s(net)}.`],
+  bc:[`Quelle est l'adresse de broadcast de ${ip2s(ip)}/${pfx} ?`,ip2s(bc),`Réseau ${ip2s(net)}, plus ${size} adresses, moins 1 = ${ip2s(bc)}.`]};
+ return{q:Q[k][0],a:Q[k][1],e:Q[k][2]}}
+function ip2s(n){return [Math.floor(n/16777216)%256,Math.floor(n/65536)%256,Math.floor(n/256)%256,n%256].join(".")}
+function subStart(){window.GM={k:"subnet",i:0,ok:0,cur:subGen(),done:false};subDraw()}
+function subDraw(msg){const g=GM;gShell("🌐 Sous-réseaux","#60a5fa",`<div class="card"><div class="qtype">Calcul ${g.i+1}/10 · ${zoneTag(1)}</div><p class="qtext">${esc(g.cur.q)}</p><input class="inp" id="sin" inputmode="decimal" autocomplete="off" ${g.done?"disabled":""} onkeydown="if(event.key==='Enter')subVal()">${msg||""}
+ <details class="more"><summary>📖 Méthode</summary><div class="more-in"><p>Taille du bloc = 2^(32 − préfixe). /24 = 256, /25 = 128, /26 = 64, /27 = 32, /28 = 16, /29 = 8, /30 = 4.</p><p>Adresse réseau = l'adresse arrondie au multiple de la taille du bloc ; broadcast = réseau + taille − 1. Utilisables : taille − 2 (classique) ou taille − 5 (AWS).</p></div></details>
+ <div class="actions">${g.done?`<button class="btn" id="nx" onclick="subNext()">Suivant →</button>`:`<button class="btn" onclick="subVal()">Valider</button>`}</div></div>`,`<span class="chip">✅ ${g.ok}</span>`);const i=$("#sin");if(i&&!g.done)i.focus()}
+function subVal(){const g=GM;const v=$("#sin").value.trim().replace(/\s/g,"");if(!v)return;const ok=v===g.cur.a;g.done=true;if(ok)g.ok++;beep(ok);logAns(ok,1);
+ subDraw(`<div class="fb show ${ok?"ok":"ko"}"><div class="fb-h ${ok?"ok":"ko"}"><span class="fb-ic">${ok?"✓":"✗"}</span><span>${ok?"Exact":"Réponse : "+esc(g.cur.a)}</span></div><div class="why"><div class="why-h">💡 Calcul</div>${esc(g.cur.e)}</div></div>`);$("#sin").value=v}
+function subNext(){const g=GM;g.i++;g.done=false;if(g.i>=10){if(g.ok===10)award("subnet");return gEnd("subnet","🌐","Série terminée",[`${g.ok}/10 calculs justes`],g.ok,null,"subStart()",g.ok*3)}g.cur=subGen();subDraw()}
+
+// ---------- 🔥 Défi du jour ----------
+function seeded(seed){let s=seed;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}}
+function dailyStart(){const t=tday();const r=seeded(+t.replace(/-/g,""));const all=[];LEVELS.forEach(L=>L.qs.forEach(q=>all.push({q,L})));
+ const list=[];const used=new Set();while(list.length<10){const k=Math.floor(r()*all.length);if(!used.has(k)){used.add(k);list.push(all[k])}}
+ newGame({mode:"daily",color:"#f97316",list,lives:99,title:"🔥 Défi du jour"})}
+const _finishD=finish;finish=function(){if(!(G&&G.mode==="daily"))return _finishD();const t=tday();const sc=G.score,n=G.list.length;const prev=S.daily[t];S.daily[t]=Math.max(prev||0,sc);
+ let streak=0;const d=new Date();while(true){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(S.daily[k]!=null){streak++;d.setDate(d.getDate()-1)}else break}
+ if(prev==null)S.xp+=sc*5;if(sc>=8)award("daily");save();G=null;
+ app.innerHTML=topbar()+`<div class="card end"><div class="big">🔥</div><h2>Défi du jour : ${sc}/${n}</h2><p class="muted">${prev==null?`+${sc*5} XP · `:"Déjà fait aujourd'hui (XP déjà compté) · "}série : ${streak} jour(s)</p><p class="muted">Le même défi pour toute la journée, un nouveau demain.</p><div class="row"><button class="btn ghost" onclick="home()">Retour</button><button class="btn" onclick="dailyStart()">Refaire</button></div></div>`};
+function dailyStreak(){let s=0;const d=new Date();while(true){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(S.daily[k]!=null){s++;d.setDate(d.getDate()-1)}else break}return s}
+
+// ---------- 🎓 Examen blanc ----------
+function examStart(){const all=[];LEVELS.forEach(L=>L.qs.forEach(q=>{if(q.t==="qcm"||q.t==="vf")all.push({q,L})}));
+ const byZ={};shuffle(all).forEach(x=>{(byZ[x.L.id]=byZ[x.L.id]||[]).push(x)});let list=[];let k=0;while(list.length<30){const z=LEVELS[k%LEVELS.length].id;if(byZ[z]&&byZ[z].length)list.push(byZ[z].pop());k++}
+ window.GM={k:"exam",list:shuffle(list).map(x=>Object.assign({},x,{o:x.q.t==="qcm"?shuffle(x.q.o.map((t,i)=>({t,i}))):[{t:"Vrai",i:true},{t:"Faux",i:false}]})),i:0,ans:[],t0:Date.now()};
+ GM.tick=setInterval(()=>{const el=$("#etm");if(el){const s=Math.floor((Date.now()-GM.t0)/1000);el.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}},500);examDraw()}
+function examDraw(){const g=GM,x=g.list[g.i];gShell("🎓 Examen blanc","#c084fc",`<div class="prog" style="margin-bottom:12px"><i style="width:${Math.round(g.i/30*100)}%"></i></div><div class="card"><div class="qtype">Question ${g.i+1}/30 · ${zoneTag(x.L.id)}</div><p class="qtext">${esc(x.q.q)}</p><div class="opts">${x.o.map((o,k)=>`<button class="opt" onclick="examAns(${k})"><span class="k">${k+1}</span>${esc(o.t)}</button>`).join("")}</div><p class="muted" style="margin-top:12px">Pas de correction pendant l'examen : tout est expliqué à la fin.</p></div>`,`<span class="chip">⏱️ <span id="etm">0:00</span></span>`)}
+function examAns(k){const g=GM,x=g.list[g.i];const pick=x.o[k].i;const ok=x.q.t==="qcm"?pick===x.q.a:pick===x.q.a;g.ans.push({x,pick:x.o[k].t,ok});logAns(ok,x.L.id);g.i++;if(g.i>=30)return examEnd();examDraw()}
+function examEnd(){const g=GM;clearInterval(g.tick);const ok=g.ans.filter(a=>a.ok).length;const pct=Math.round(ok/30*100);const sec=Math.round((Date.now()-g.t0)/1000);if(pct>=80)award("exam80");
+ const byZ={};g.ans.forEach(a=>{const z=byZ[a.x.L.id]=byZ[a.x.L.id]||{ok:0,n:0,L:a.x.L};z.n++;if(a.ok)z.ok++});
+ g.ans.filter(a=>!a.ok).forEach(a=>{if(!S.wrong.includes(a.x.q.q))S.wrong.push(a.x.q.q)});
+ const st=gstat("exam");st.played++;if(pct>st.best)st.best=pct;S.xp+=ok*2;save();
+ const zones=Object.values(byZ).sort((a,b)=>a.ok/a.n-b.ok/b.n);
+ app.innerHTML=topbar()+`<div class="card end"><div class="big">${pct>=80?"🎓":pct>=60?"📘":"📕"}</div><h2>${pct} % · ${ok}/30</h2><p class="muted">${Math.floor(sec/60)} min ${sec%60} s · meilleur score : ${st.best} % · +${ok*2} XP</p><p class="muted">${pct>=80?"Niveau solide, prêt pour un entretien.":pct>=60?"Bonne base, quelques zones à revoir.":"Reprends les fiches des zones en rouge."}</p></div>
+ <h2 class="sec">Résultat par zone</h2><div class="card">${zones.map(z=>{const p=Math.round(z.ok/z.n*100);return `<div class="zrow"><span>${z.L.icon} ${esc(z.L.name)}</span><div class="zbar"><i style="width:${p}%;background:${p>=80?"#22c55e":p>=50?"#facc15":"#ef4444"}"></i></div><b>${z.ok}/${z.n}</b></div>`}).join("")}</div>
+ <h2 class="sec">Tes erreurs expliquées (${30-ok})</h2>${g.ans.filter(a=>!a.ok).map(a=>`<div class="card" style="margin-bottom:10px"><div class="qtype">${zoneTag(a.x.L.id)}</div><p style="font-weight:650">${esc(a.x.q.q)}</p><div class="ol ko"><span class="tag2">Ta réponse</span><span class="t">${esc(a.pick)}</span></div><div class="ol ok"><span class="tag2">Bonne réponse</span><span class="t">${esc(a.x.q.t==="qcm"?a.x.q.o[a.x.q.a]:(a.x.q.a?"Vrai":"Faux"))}</span></div><div class="why"><div class="why-h">💡 Pourquoi</div>${esc(a.x.q.e)}</div></div>`).join("")||'<p class="muted">Aucune erreur, bravo !</p>'}
+ <p class="muted">Tes erreurs ont été ajoutées à « Mes erreurs ».</p><div class="row" style="display:flex;gap:10px;justify-content:center;margin-top:14px"><button class="btn ghost" onclick="home()">Retour</button><button class="btn" onclick="examStart()">Nouvel examen</button></div>`;window.GM=null;window.scrollTo(0,0)}
+
+// ---------- 📚 Lexique ----------
+function lexStart(f){const q=gnorm(f||"");const list=GLOSS.filter(w=>!q||gnorm(w[0]+" "+w[1]).includes(q));
+ gShell("📚 Lexique","#2dd4bf",`<input class="inp" placeholder="Rechercher un terme…" value="${esc(f||"")}" oninput="lexFilter(this.value)" id="lq"><p class="muted">${list.length} terme(s) · ⭐ = déjà retrouvé dans un jeu</p><div id="lexl">${lexList(list)}</div>`);const i=$("#lq");if(i&&f!=null){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+function lexList(list){return LEVELS.map(L=>{const ws=list.filter(w=>w[2]===L.id);if(!ws.length)return"";return `<h2 class="sec">${L.icon} ${esc(L.name)}</h2><div class="card">${ws.map(w=>`<div class="lexrow"><div><b>${esc(w[0])}${S.gloss[w[0]]?" ⭐":""}</b><div class="muted">${esc(w[1])}</div></div></div>`).join("")}</div>`}).join("")}
+function lexFilter(v){const q=gnorm(v);const list=GLOSS.filter(w=>!q||gnorm(w[0]+" "+w[1]).includes(q));$("#lexl").innerHTML=lexList(list)}
+
+// ---------- 📊 Statistiques ----------
+function statsView(){const zs=LEVELS.map(L=>{const z=S.zst[L.id]||{ok:0,ko:0};const n=z.ok+z.ko;return{L,n,p:n?Math.round(z.ok/n*100):null}});
+ const tot=zs.reduce((a,z)=>a+z.n,0),okT=Object.values(S.zst).reduce((a,z)=>a+z.ok,0);
+ const days=[];const d=new Date();d.setDate(d.getDate()-13);for(let k=0;k<14;k++){const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");const h=S.hist[key]||{ok:0,ko:0};days.push({lab:d.getDate(),ok:h.ok,ko:h.ko});d.setDate(d.getDate()+1)}
+ const mx=Math.max(5,...days.map(x=>x.ok+x.ko));
+ const weak=zs.filter(z=>z.n>=5).sort((a,b)=>a.p-b.p).slice(0,3);const untouched=zs.filter(z=>z.n===0);
+ const G2=[["hang","🪢 Pendu","meilleur",""],["mem","🃏 Memory","meilleur"," coups"],["term","⌨️ Terminal","meilleur","/8"],["soc","🕵️ Enquête SOC","meilleur","/4"],["vuln","🧱 Trouve la faille","meilleur","/5"],["recall","✍️ Rappel actif","meilleur","/10"],["sort","🗂️ Tri","meilleur",""],["subnet","🌐 Sous-réseaux","meilleur","/10"],["exam","🎓 Examen blanc","meilleur"," %"]];
+ app.innerHTML=topbar()+`<div class="ghead"><button class="back" onclick="home()">←</button><b style="font-size:20px">📊 Statistiques</b></div>
+ <div class="kpis"><div class="kpi"><b>${tot}</b><span>réponses</span></div><div class="kpi"><b>${tot?Math.round(okT/tot*100):0}%</b><span>réussite</span></div><div class="kpi"><b>${S.xp}</b><span>XP</span></div><div class="kpi"><b>${dailyStreak()}</b><span>jours de défi</span></div><div class="kpi"><b>${Object.keys(S.gloss).length}/${GLOSS.length}</b><span>termes retrouvés</span></div><div class="kpi"><b>${S.badges.length}/${BADGES.length}</b><span>badges</span></div></div>
+ <h2 class="sec">Activité des 14 derniers jours</h2><div class="card"><div class="bars">${days.map(x=>`<div class="bc"><div class="stk"><i class="ko" style="height:${x.ko/mx*100}%"></i><i class="ok" style="height:${x.ok/mx*100}%"></i></div><em>${x.lab}</em></div>`).join("")}</div><p class="muted">🟩 bonnes réponses · 🟥 erreurs</p></div>
+ <h2 class="sec">Réussite par zone</h2><div class="card">${zs.map(z=>`<div class="zrow"><span>${z.L.icon} ${esc(z.L.name)}</span><div class="zbar"><i style="width:${z.p||0}%;background:${z.p==null?"transparent":z.p>=80?"#22c55e":z.p>=50?"#facc15":"#ef4444"}"></i></div><b>${z.p==null?"—":z.p+"%"}</b></div>`).join("")}</div>
+ <h2 class="sec">À travailler en priorité</h2><div class="card">${weak.length?weak.map(z=>`<div class="lexrow" style="align-items:center"><div style="flex:1"><b>${z.L.icon} ${esc(z.L.name)}</b><div class="muted">${z.p}% de réussite sur ${z.n} réponses</div></div><button class="btn ghost sm" onclick="coursView(${z.L.id})">📖 Fiche</button><button class="btn sm" style="--c:${z.L.color}" onclick="startLevel(${z.L.id})">Jouer</button></div>`).join(""):'<p class="muted">Réponds à au moins 5 questions dans une zone pour voir tes points faibles.</p>'}${untouched.length?`<p class="muted">Pas encore commencées : ${untouched.map(z=>z.L.icon+" "+esc(z.L.name)).join(", ")}</p>`:""}</div>
+ <h2 class="sec">Mini-jeux</h2><div class="card">${G2.map(([k,n,_,u])=>{const s=S.games[k];return `<div class="zrow"><span>${n}</span><span class="muted" style="flex:1;text-align:right">${s&&s.played?`${s.played} partie(s) · record ${s.best}${u}`:"pas encore joué"}</span></div>`}).join("")}</div>`;window.scrollTo(0,0)}
+
+// ---------- accueil ----------
+const _homeGames=home;home=function(){_homeGames();const m=document.querySelector(".modes");if(!m)return;const ds=S.daily[tday()];
+ const cards=[["dailyStart()","🔥","Défi du jour",ds!=null?`Fait : ${ds}/10 · série ${dailyStreak()} j`:"10 questions, les mêmes pour toute la journée","en"],["examStart()","🎓","Examen blanc","30 questions de toutes les zones, correction complète à la fin"],["termStart()","⌨️","Terminal","Tape la bonne commande Linux, PowerShell, AWS, Docker…"],["pickStart('soc')","🕵️","Enquête SOC","Lis des journaux et repère les lignes suspectes"],["pickStart('vuln')","🧱","Trouve la faille","Revue de code : Terraform, IAM, Dockerfile, Python…"],["subStart()","🌐","Sous-réseaux","Calculs de CIDR générés à l'infini"],["hangStart()","🪢","Pendu cyber","Devine le terme à partir de sa définition"],["memStart()","🃏","Memory","Associe les termes à leur définition"],["recallStart()","✍️","Rappel actif","Écris le terme de mémoire, sans choix proposé"],["sortStart()","🗂️","Tri express","Range chaque élément dans la bonne catégorie"],["lexStart()","📚","Lexique",`${GLOSS.length} termes à consulter et rechercher`],["statsView()","📊","Statistiques","Ta progression, tes points faibles, ton activité"]];
+ m.insertAdjacentHTML("afterend",`<h2 class="sec">🎮 Mini-jeux et entraînements</h2><div class="modes games">${cards.map(c=>`<button class="mode ${c[4]||""}" onclick="${c[0]}"><div>${c[1]}</div><div class="t">${c[2]}</div><div class="d">${c[3]}</div></button>`).join("")}</div>`)};
 
 home();
 </script>
