@@ -238,6 +238,9 @@ textarea.ans{width:100%;min-height:150px;background:#0e1428;color:var(--txt);bor
 .warnc{border-color:#f59e0b;background:#2a1d05}.labstep{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px;padding:14px}.labstep.done{opacity:.6}
 .ck2{width:30px;height:30px;border-radius:50%;border:2px solid #f59e0b;background:none;color:#fbbf24;font-weight:800;flex:none}.labstep.done .ck2{background:#22c55e;border-color:#22c55e;color:#052e16}
 .cmd{display:flex;gap:8px;align-items:flex-start;background:#05070f;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.cmd code{flex:1;background:none;border:none;padding:0;font-size:12.5px;white-space:pre-wrap;word-break:break-all}.cmd button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:12px;flex:none}
+.practice{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}.practice .btn.sm{margin-top:0}.practice .lnk{margin-left:auto;color:var(--mut)}
+.lesson.nextstep{border:2px solid var(--c);background:linear-gradient(135deg,var(--panel),#0f1d3a)}.lesson.nextstep h3 span{background:none;font-size:20px}
+.chaprow{display:flex;gap:6px}.chaprow button:first-child{flex:1}.chq{background:var(--panel2);border:1px solid var(--c);border-radius:12px;padding:0 12px;font-weight:800;font-size:13px;white-space:nowrap}.chq.ok{background:#14532d;border-color:#22c55e}
 .lexlist{display:grid;gap:6px;text-align:left;margin-top:12px}.lexlist .t b{display:block}
 </style>
 </head>
@@ -960,7 +963,7 @@ Object.assign(COURS,{
  {t:"Attaques sur l'AD",kw:["mimikatz","lsass","pass-the-hash","ntlm","bloodhound","kerberoasting","golden","krbtgt"],
   h:`<ul><li><b>Mimikatz</b> vole hash et tickets dans la mémoire LSASS.</li><li><b>Pass-the-Hash</b> : réutiliser un hash NTLM sans le casser.</li><li><b>BloodHound</b> dessine le plus court chemin vers « Admins du domaine ».</li><li><b>Golden Ticket</b> : hash krbtgt → TGT forgés (changer krbtgt 2 fois).</li></ul>`,
   g:()=>DG.flow([["Phishing sur un poste","compte utilisateur"],["Mimikatz sur LSASS","hash d'un admin connecté"],["Pass-the-Hash","vers un serveur"],["Admin du domaine","contrôle total"]],{w:380,c:"#f87171"})},
- {t:"Défendre l'AD",kw:["tiering","laps","tier","credential guard","comptes admin","gmsa"],
+ {t:"Défendre l'AD",kw:["tiering","laps","tier 0","credential guard","comptes admin","gmsa","admins du domaine","postes dédiés","deux comptes","sysmon"],
   h:`<p>Le <b>tiering</b> sépare : Tier 0 (DC, admins du domaine), Tier 1 (serveurs), Tier 2 (postes). Un compte ne se connecte jamais sur un tier inférieur. <b>LAPS</b> rend chaque mot de passe admin local unique. Ajoute Credential Guard, restriction de NTLM, gMSA pour les services.</p>`,
   g:()=>DG.stack([["Tier 0","DC, admins du domaine, PKI"],["Tier 1","serveurs, applications"],["Tier 2","postes de travail"]],{off:7})},
  {t:"Journaux Windows",kw:["4624","4625","4720","4728","1102","sysmon","événement","powershell","get-aduser"],
@@ -1898,13 +1901,13 @@ function pickNext(){const g=GM;g.i++;g.sel=new Set();g.done=false;if(g.i>=g.list
 // ---------- ✍️ Rappel actif ----------
 function recallStart(){window.GM={k:"recall",list:shuffle(GLOSS).slice(0,10),i:0,ok:0,done:false};recallDraw()}
 function recallDraw(msg){const g=GM,[term,def,z]=g.list[g.i];
- gShell("✍️ Rappel actif","#38bdf8",`<div class="card"><div class="qtype">Terme ${g.i+1}/10 · ${zoneTag(z)}</div><p class="qtext">${esc(def)}</p><p class="muted">Écris le terme (${term.length} caractères, première lettre : <b>${term[0]}</b>).</p>
+ gShell("✍️ Rappel actif","#38bdf8",`<div class="card"><div class="qtype">Terme ${g.i+1}/${g.list.length} · ${zoneTag(z)}</div><p class="qtext">${esc(def)}</p><p class="muted">Écris le terme (${term.length} caractères, première lettre : <b>${term[0]}</b>).</p>
  <input class="inp" id="rin" autocomplete="off" autocapitalize="characters" spellcheck="false" ${g.done?"disabled":""} onkeydown="if(event.key==='Enter')recallVal()">${msg||""}
  <div class="actions">${g.done?`<button class="btn" id="nx" onclick="recallNext()">Suivant →</button>`:`<button class="btn ghost" onclick="recallVal(true)">Je ne sais pas</button><button class="btn" onclick="recallVal()">Valider</button>`}</div></div>`,`<span class="chip">✅ ${g.ok}</span>`);const i=$("#rin");if(i&&!g.done)i.focus()}
 function recallVal(skip){const g=GM,[term,def,z]=g.list[g.i];const v=skip?"":$("#rin").value;const a=gnorm(v).replace(/[\s-]/g,""),b=gnorm(term).replace(/[\s-]/g,"");
  const ok=!skip&&(a===b||(b.length>5&&glev(a,b)<=1));g.done=true;if(ok){g.ok++;S.gloss[term]=(S.gloss[term]||0)+1}beep(ok);logAns(ok,z);
  recallDraw(`<div class="fb show ${ok?"ok":"ko"}"><div class="fb-h ${ok?"ok":"ko"}"><span class="fb-ic">${ok?"✓":"✗"}</span><span>${ok?(a===b?"Exact !":"Accepté (petite faute de frappe)"):"Réponse : "+esc(term)}</span></div></div>`);const i=$("#rin");if(i)i.value=v}
-function recallNext(){const g=GM;g.i++;g.done=false;if(g.i>=g.list.length)return gEnd("recall","✍️","Rappel terminé",[`${g.ok}/10 termes retrouvés de mémoire`],g.ok,null,"recallStart()",g.ok*3);recallDraw()}
+function recallNext(){const g=GM;g.i++;g.done=false;if(g.i>=g.list.length)return gEnd("recall","✍️","Rappel terminé",[`${g.ok}/${g.list.length} termes retrouvés de mémoire`],g.ok,null,"recallStart()",g.ok*3);recallDraw()}
 
 // ---------- 🗂️ Tri ----------
 function sortStart(){window.GM={k:"sort",ex:shuffle(SORTS)[0],i:0,ok:0,res:[]};GM.items=shuffle(GM.ex.it);sortDraw()}
@@ -2248,7 +2251,7 @@ function oralEnd(){const g=GM;const ok=g.res.filter(r=>r.v===2).length;S.xp+=g.r
 // ===== Fiches des zones AWS 14 à 17 =====
 Object.assign(COURS,{
 14:[
- {t:"Les 4 sources de vérité",kw:["cloudtrail","flow logs","config","cloudwatch","appels d'api"],
+ {t:"Les 4 sources de vérité",kw:["cloudtrail","flow logs","cloudwatch","appels d'api","90 jours","événements de données"],
   h:`<table class="tb"><tr><th>Service</th><th>Répond à</th></tr><tr><td>CloudTrail</td><td>Qui a fait quel appel d'API, quand, d'où ?</td></tr><tr><td>VPC Flow Logs</td><td>Qui parle à qui sur le réseau ?</td></tr><tr><td>AWS Config</td><td>Quelle était la configuration, est-elle conforme ?</td></tr><tr><td>CloudWatch Logs</td><td>Que racontent les applications et les systèmes ?</td></tr></table><p>Par défaut, CloudTrail garde 90 jours d'<b>événements de gestion</b>. Les <b>événements de données</b> (GetObject, Invoke…) sont à activer, et ils sont payants.</p>`,
   g:()=>DG.hub("Ton compte AWS",[["CloudTrail","appels d'API"],["Flow Logs","réseau"],["AWS Config","configuration"],["CloudWatch","logs, métriques"]])},
  {t:"Protéger les journaux",kw:["intégrité","log archive","object lock","falsifier","organisation","90 jours"],
@@ -2257,7 +2260,7 @@ Object.assign(COURS,{
  {t:"Les services de détection",kw:["guardduty","inspector","macie","detective","menace","vulnérab"],
   h:`<ul><li><b>GuardDuty</b> : comportements malveillants (minage, IP connues, identifiants utilisés hors d'AWS). Il lit CloudTrail, Flow Logs et DNS tout seul.</li><li><b>Inspector</b> : vulnérabilités (CVE) d'EC2, des images ECR et de Lambda.</li><li><b>Macie</b> : données sensibles dans S3.</li><li><b>Detective</b> : enquête, graphe des liens autour d'un finding.</li></ul>`,
   g:()=>DG.stack([["GuardDuty","menaces"],["Inspector","vulnérabilités"],["Macie","données sensibles"],["Detective","enquête"]],{off:2})},
- {t:"Security Hub et AWS Config",kw:["security hub","cspm","conformité","config","règle","fsbp"],
+ {t:"Security Hub et AWS Config",kw:["security hub","cspm","conformité","aws config","règles","fsbp","« aucun bucket"],
   h:`<p><b>AWS Config</b> enregistre l'historique de configuration et évalue des règles (ex. « volumes EBS chiffrés »), avec remédiation automatique possible.</p><p><b>Security Hub CSPM</b> (l'ancien Security Hub) applique des standards comme AWS FSBP ou CIS. Depuis décembre 2025, le nouveau <b>Security Hub</b> corrèle les findings de GuardDuty, Inspector, Macie et CSPM pour prioriser les risques, sur toute l'organisation.</p>`,
   g:()=>DG.flow([["GuardDuty · Inspector · Macie · CSPM",""],["Security Hub","corrèle et priorise"],["Compte Audit","administrateur délégué"]],{w:380})},
  {t:"Alerter et réagir automatiquement",kw:["eventbridge","sns","lambda","alerte","automatique","root","consolelogin"],
@@ -2276,7 +2279,7 @@ Object.assign(COURS,{
   g:()=>DG.stack([["Object Lock compliance","immuable, même pour root"],["Copie dans un autre compte","hors d'atteinte du compte compromis"],["Versioning","annuler une erreur"]],{off:4})},
  {t:"Secrets et bases de données",kw:["secrets manager","parameter store","rds","mot de passe","publicly","secret"],
   h:`<p><b>Secrets Manager</b> : secrets chiffrés par KMS, accès par IAM, <b>rotation automatique</b> (RDS). <b>Parameter Store</b> (SecureString) : paramètres simples, sans rotation intégrée.</p><p>RDS : <code>publicly accessible = false</code>, subnets privés, SG qui n'accepte que le SG de l'application, chiffrement au repos et TLS.</p>`},
- {t:"Détecter les données sensibles",kw:["macie","carte","sensible","pii"],
+ {t:"Détecter les données sensibles",kw:["macie","carte bancaire","sensible","pii","numéros de carte"],
   h:`<p><b>Macie</b> analyse S3 pour trouver des données personnelles ou financières et signale aussi les buckets publics ou partagés. En cas de découverte : restreindre l'accès, corriger l'application source, purger, puis évaluer l'impact (RGPD, PCI DSS).</p>`},
 ],
 16:[
@@ -2420,6 +2423,61 @@ function guideView(){const R=(i,t,d,go)=>`<button class="tip" onclick="${go}"><s
  <h2 class="sec">Pour se détendre</h2><div class="card">${R("🪢","Pendu cyber","Deviner un terme à partir de sa définition.","hangStart()")}${R("🃏","Memory","Associer termes et définitions.","memStart()")}${R("🗂️","Tri express","Ranger chaque élément dans la bonne catégorie.","sortStart()")}${R("⏱️","Contre-la-montre","Un maximum de bonnes réponses en 90 secondes.","startSpeed()")}</div>`;window.scrollTo(0,0)}
 const _homeGuide=home;home=function(){_homeGuide();const h=document.querySelector(".hero");if(h)h.insertAdjacentHTML("afterend",nowCard());
  const t=document.querySelector(".top .stats");if(t&&!document.getElementById("helpb"))t.insertAdjacentHTML("beforeend",`<button class="iconbtn" id="helpb" onclick="guideView()" title="Mode d'emploi">❓</button>`)};
+
+// ===== Suivi : après chaque cours, s'exercer directement sur le sujet =====
+S.sec=S.sec||{};
+function secQs(id,i){const L=zoneOf(id);return L.qs.filter(q=>{const b=bestSection(q,L);return b&&b.i===i})}
+const LAB_OF={3:"ssm",4:"base",12:"tf",14:"gd",15:"s3",16:"base"};
+// filtres par zone pour les mini-jeux
+const _termStartF=termStart;termStart=function(z){if(z==null)return _termStartF();const l=shuffle(TERM.filter(c=>c.z===z));if(!l.length)return _termStartF();window.GM={k:"term",list:l.slice(0,8),i:0,ok:0,tries:0,hist:[]};termDraw()};
+const _pickStartF=pickStart;pickStart=function(kind,z){if(z==null)return _pickStartF(kind);const src=(kind==="soc"?LOGS:VULNS).filter(c=>c.z===z);if(!src.length)return _pickStartF(kind);window.GM={k:kind,list:shuffle(src),i:0,perfect:0,sel:new Set(),done:false};pickDraw()};
+const _sortStartF=sortStart;sortStart=function(z){if(z==null)return _sortStartF();const l=SORTS.filter(s=>s.z===z);if(!l.length)return _sortStartF();window.GM={k:"sort",ex:shuffle(l)[0],i:0,ok:0,res:[]};GM.items=shuffle(GM.ex.it);sortDraw()};
+const _oralStartF=oralStart;oralStart=function(kind,z){if(kind!=="zone")return _oralStartF(kind);const l=[...ORAL.filter(o=>o.z===z),...FLASH.filter(f=>f.lvl===z).map(f=>({z,q:f.q,m:f.a,pts:null}))];window.GM={k:"oral",list:shuffle(l).slice(0,5),i:0,shown:false,res:[],t0:Date.now()};oralDraw()};
+function recallZone(z){const l=GLOSS.filter(w=>w[2]===z);if(l.length<4)return recallStart();window.GM={k:"recall",list:shuffle(l).slice(0,10),i:0,ok:0,done:false};GM.list.length<10&&(GM.total=GM.list.length);recallDraw()}
+
+// quiz d'un chapitre ou d'une fiche entière
+function chapStart(id,i){const L=zoneOf(id);const qs=i==null?shuffle(L.qs).slice(0,10):secQs(id,i);if(!qs.length){toast("Pas encore de question sur ce chapitre : joue la zone");return levelIntro(id)}
+ newGame({mode:"chap",color:L.color,L,chap:i,list:shuffle(qs).map(q=>({q,L})),lives:99,title:i==null?`${L.icon} Quiz de la fiche`:`${L.icon} ${COURS[id][i].t}`})}
+const _finishF=finish;finish=function(){if(!(G&&G.mode==="chap"))return _finishF();
+ const id=G.L.id,i=G.chap,n=G.list.length,sc=Math.min(G.score,n);const secs=COURS[id]||[];
+ if(i!=null){const k=id+"-"+i;const r=S.sec[k]=S.sec[k]||{best:0,n};r.best=Math.max(r.best,sc);r.n=n}
+ S.xp+=sc*2;save();const L=G.L;G=null;const pct=Math.round(sc/n*100);const nxt=i!=null&&i+1<secs.length?i+1:null;
+ app.innerHTML=topbar()+`<div class="card end" style="--c:${L.color}"><div class="big">${pct>=80?"🎯":pct>=50?"👍":"📖"}</div><h2>${sc}/${n} sur ${i!=null?"« "+esc(secs[i].t)+" »":"la fiche "+esc(L.name)}</h2><p class="muted">${pct>=80?"Chapitre acquis.":pct>=50?"C'est en bonne voie : relis le passage et refais le quiz.":"Relis ce chapitre avant de recommencer."} · +${sc*2} XP</p>
+ <div class="row" style="flex-direction:column;align-items:stretch;max-width:420px;margin:16px auto 0">
+ ${nxt!=null?`<button class="btn" onclick="coursView(${id});setTimeout(()=>document.getElementById('s${nxt}').scrollIntoView(),40)">📖 Chapitre suivant : ${esc(secs[nxt].t)}</button>`:`<button class="btn" onclick="levelIntro(${id})">⚔️ Jouer la zone ${esc(L.name)}</button>`}
+ ${pct<80?`<button class="btn ghost" onclick="${i!=null?`coursView(${id});setTimeout(()=>document.getElementById('s${i}').scrollIntoView(),40)`:`coursView(${id})`}">📖 Relire ${i!=null?"ce chapitre":"la fiche"}</button><button class="btn ghost" onclick="chapStart(${id},${i==null?"null":i})">🔁 Refaire ce quiz</button>`:""}
+ <button class="btn ghost" onclick="coursView(${id});setTimeout(()=>document.getElementById('nextstep').scrollIntoView(),40)">🚀 Autres exercices sur ce sujet</button></div></div>`;window.scrollTo(0,0)};
+
+// activités proposées pour une zone
+function zoneActs(id){const L=zoneOf(id);const A=[];const c=a=>A.push(a);
+ c(["⚔️",`Jouer la zone ${L.name}`,`${L.qs.length} questions, du drapeau au boss`,`levelIntro(${id})`]);
+ c(["🎯","Quiz rapide de la fiche","10 questions tirées de cette zone",`chapStart(${id},null)`]);
+ const sc=SCEN.filter(s=>s.z===id);sc.forEach(s=>c(["🚨",`Scénario : ${s.t}`,"Une attaque complète à résoudre",`scenStart('${s.id}')`]));
+ if(LAB_OF[id]){const lb=LABS.find(x=>x.id===LAB_OF[id]);c(["🧪",`Lab : ${lb.t}`,"De la vraie pratique dans ton compte AWS",`labView('${lb.id}')`])}
+ const t=TERM.filter(x=>x.z===id).length;if(t)c(["⌨️","Terminal",`${t} commande(s) sur ce sujet`,`termStart(${id})`]);
+ const so=LOGS.filter(x=>x.z===id).length;if(so)c(["🕵️","Enquête SOC",`${so} journal(aux) à analyser`,`pickStart('soc',${id})`]);
+ const v=VULNS.filter(x=>x.z===id).length;if(v)c(["🧱","Trouve la faille",`${v} extrait(s) à corriger`,`pickStart('vuln',${id})`]);
+ const sr=SORTS.filter(x=>x.z===id).length;if(sr)c(["🗂️","Tri express",`${sr} exercice(s) de classement`,`sortStart(${id})`]);
+ if(id===1)c(["🌐","Sous-réseaux","Calculs CIDR à l'infini","subStart()"]);
+ const g=GLOSS.filter(w=>w[2]===id).length;if(g>=4)c(["✍️","Rappel actif",`${g} termes à retrouver de mémoire`,`recallZone(${id})`]);if(g>=6)c(["🃏","Memory",`Les termes de ${L.name}`,`memStart(${id})`]);
+ const o=ORAL.filter(x=>x.z===id).length+FLASH.filter(f=>f.lvl===id).length;if(o)c(["🎤","Entretien oral",`${o} question(s) d'entretien sur ce sujet`,`oralStart('zone',${id})`]);
+ return A}
+
+// fiche : bouton d'entraînement sous chaque chapitre + bloc « Et maintenant ? »
+const _sheetBodyF=sheetBody;sheetBody=function(L,secs){if(G)return _sheetBodyF(L,secs);
+ const toc=`<div class="toc">${secs.map((s,i)=>{const r=S.sec[L.id+"-"+i];return `<a href="#" onclick="document.getElementById('s${i}').scrollIntoView({behavior:'smooth'});return false">${r&&r.best/r.n>=.8?"✅ ":""}${i+1}. ${esc(s.t)}</a>`}).join("")}<a href="#" onclick="document.getElementById('nextstep').scrollIntoView({behavior:'smooth'});return false">🚀 S'entraîner</a></div>`;
+ return toc+secs.map((s,i)=>{const n=secQs(L.id,i).length;const r=S.sec[L.id+"-"+i];
+  return `<section class="lesson" id="s${i}"><h3><span>${i+1}</span>${esc(s.t)}</h3>${secHTML(s)}<div class="practice">${n?`<button class="btn sm" style="--c:${L.color}" onclick="chapStart(${L.id},${i})">🎯 Vérifier ce chapitre (${n} question${n>1?"s":""})</button>`:""}${r?`<span class="muted">Meilleur score : ${r.best}/${r.n}${r.best/r.n>=.8?" ✅":""}</span>`:n?`<span class="muted">Pas encore vérifié</span>`:""}${i+1<secs.length?`<button class="lnk" onclick="document.getElementById('s${i+1}').scrollIntoView({behavior:'smooth'})">Chapitre suivant ↓</button>`:""}</div></section>`}).join("")
+ +`<section class="lesson nextstep" id="nextstep"><h3><span>🚀</span>Et maintenant, entraîne-toi sur ${esc(L.name)}</h3><p class="muted">Tout ce qui existe dans l'appli sur ce sujet, du plus simple au plus concret :</p>${zoneActs(L.id).map((a,k)=>`<button class="tip ${k===0?"main":""}" onclick="${a[3]}"><span class="ti">${a[0]}</span><span class="tt"><b>${esc(a[1])}</b><small>${esc(a[2])}</small></span><span class="go">→</span></button>`).join("")}</section>`};
+
+// intro de zone : progression par chapitre
+const _levelIntroF=levelIntro;levelIntro=function(id){_levelIntroF(id);const box=document.querySelector(".chapters");if(!box)return;const secs=COURS[id]||[];
+ box.innerHTML=secs.map((s,i)=>{const r=S.sec[id+"-"+i];const n=secQs(id,i).length;return `<div class="chaprow"><button onclick="coursView(${id});setTimeout(()=>document.getElementById('s${i}').scrollIntoView(),40)">📖 ${esc(s.t)}</button>${n?`<button class="chq ${r&&r.best/r.n>=.8?"ok":""}" onclick="chapStart(${id},${i})">${r?`${r.best}/${r.n}`:"🎯 Quiz"}</button>`:""}</div>`}).join("")};
+
+// après une zone terminée : proposer la suite sur le même sujet
+const _finishF2=finish;finish=function(){const wasLevel=G&&G.quest&&G.mode==="level";const id=wasLevel?G.L.id:null;_finishF2();if(!wasLevel)return;
+ const acts=zoneActs(id).filter(a=>!a[3].startsWith("levelIntro")).slice(0,4);const card=document.querySelector(".card.end");if(!card)return;
+ card.insertAdjacentHTML("afterend",`<h2 class="sec">🚀 Pour aller plus loin sur ${esc(zoneOf(id).name)}</h2><div>${acts.map(a=>`<button class="tip" onclick="${a[3]}"><span class="ti">${a[0]}</span><span class="tt"><b>${esc(a[1])}</b><small>${esc(a[2])}</small></span><span class="go">→</span></button>`).join("")}</div>`)};
 
 home();
 </script>
